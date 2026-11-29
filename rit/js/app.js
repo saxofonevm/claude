@@ -562,6 +562,8 @@
   /* ---------- Notas-alvo: o acorde atual, o próximo e as notas em que mirar (js/alvos.js) ---------- */
   var NA = window.NotasAlvo, AL = { tl: -1, beat: -1, sym: null };
   var INST_ROT = { alto: 'Alto', tenor: 'Tenor', soprano: 'Soprano', concerto: 'Concerto' };
+  // Cifra com ♯ e ♭ de verdade (na fundamental e no baixo)
+  function bonita(sym) { return String(sym).replace(/^([A-G])#/, '$1♯').replace(/^([A-G])b/, '$1♭').replace(/\/([A-G])#/, '/$1♯').replace(/\/([A-G])b/, '/$1♭'); }
   function instAlvos() { return S.alvos.inst || ({ Mib: 'alto', Sib: 'tenor' }[S.sax] || 'concerto'); }
   // O próximo acorde diferente a partir de (tl, beat), respeitando o trecho em repetição
   function proximoAcorde(tl, beat, atual) {
@@ -582,14 +584,14 @@
     var cel = TL[tl] && TL[tl][beat], ch = cel && cel.ch;
     var inst = instAlvos(), prox = proximoAcorde(tl, beat, ch);
     // próximo acorde: atualiza a contagem a cada tempo
-    if (prox) { $('alv-prox').textContent = NA.transporCifra(prox.ch.sym, inst); $('alv-em').textContent = prox.em === 1 ? 'no próximo tempo' : 'em ' + prox.em + ' tempos'; }
+    if (prox) { $('alv-prox').textContent = bonita(NA.transporCifra(prox.ch.sym, inst)); $('alv-em').textContent = prox.em === 1 ? 'no próximo tempo' : 'em ' + prox.em + ' tempos'; }
     else { $('alv-prox').textContent = '—'; $('alv-em').textContent = ''; }
     var chave = (ch ? ch.sym : '') + '|' + inst + '|' + S.alvos.guia;
     if (!forcar && chave === AL.sym) return;
     var trocou = AL.sym !== null && AL.sym.split('|')[0] !== (ch ? ch.sym : '');
     AL.sym = chave;
     var r = ch ? NA.notasAlvo(ch.sym, inst) : null;
-    $('alv-cifra').textContent = r ? r.cifra : '—';
+    $('alv-cifra').textContent = r ? bonita(r.cifra) : '—';
     $('alv-cartoes').innerHTML = r ? r.notas.filter(function (n) { return !S.alvos.guia || n.guia; }).map(function (n) {
       return '<div class="alv-card' + (n.guia ? ' guia' : '') + '"><small>' + n.nome + '</small><strong>' + n.pt + '</strong><em>' + n.letra + '</em></div>';
     }).join('') : '';
@@ -725,9 +727,24 @@
   });
   $('countin').addEventListener('change', function () { S.countIn = this.checked; save(); });
   $('alv-abrir').addEventListener('click', function () { abrirAlvos($('alvos').hidden); });
-  $('alv-fechar').addEventListener('click', function () { abrirAlvos(false); });
+  $('alv-fechar').addEventListener('click', function () { gravarAlvos(false); abrirAlvos(false); });
   [].forEach.call(document.querySelectorAll('#alvos [data-inst]'), function (b) {
     b.addEventListener('click', function () { S.alvos.inst = b.dataset.inst; save(); renderAlvosControles(); renderAlvos(P ? AL.tl : -1, P ? AL.beat : 0, true); });
+  });
+  // Modo gravação: só o acorde, os cartões e o próximo; toque na tela toca ou pausa
+  function gravarAlvos(sim) {
+    document.body.classList.toggle('alv-gravando', sim);
+    try {
+      if (sim && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
+      if (!sim && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    } catch (e) { /* iPhone: fica só a tela limpa */ }
+    var d = $('alv-grav-dica'); d.classList.add('visivel'); clearTimeout(gravarAlvos.t); gravarAlvos.t = setTimeout(function () { d.classList.remove('visivel'); }, 2500);
+  }
+  $('alv-gravar').addEventListener('click', function (ev) { ev.stopPropagation(); gravarAlvos(true); });
+  $('alv-sair-grav').addEventListener('click', function (ev) { ev.stopPropagation(); gravarAlvos(false); });
+  $('alvos').addEventListener('click', function (ev) {
+    if (!document.body.classList.contains('alv-gravando') || ev.target.closest('#alv-sair-grav')) return;
+    if (P) stop(); else play(startBar);
   });
   $('alv-guia').addEventListener('change', function () { S.alvos.guia = this.checked; save(); renderAlvos(P ? AL.tl : -1, P ? AL.beat : 0, true); });
   $('fat-abrir').addEventListener('click', function () {
@@ -838,6 +855,7 @@
   });
   renderLoop();
   renderFat();
+  if (Q.notas === '1') setTimeout(function () { abrirAlvos(true); }, 0); // aberto pelo app já no painel
   $('ramp').value = S.ramp;
   $('fill').value = String(S.fill);
   renderSelects();

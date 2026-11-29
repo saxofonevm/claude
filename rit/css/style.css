@@ -389,3 +389,18 @@ body.fat-ligado .app { padding-bottom: 330px; }
 .troca { animation: alv-troca .38s cubic-bezier(.2, .9, .3, 1.2); }
 @keyframes alv-troca { from { transform: scale(.86); opacity: .35; filter: brightness(1.8); } to { transform: none; opacity: 1; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .troca { animation: none; } }
+
+/* Notas-alvo: modo gravação */
+.alv-gravar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px; font-weight: 700; }
+.alv-gravar small { font-weight: 500; opacity: .7; }
+.alv-sair-grav, .alv-grav-dica { display: none; }
+body.alv-gravando .alvos { bottom: 0 !important; z-index: 60; justify-content: center; gap: 4vh; cursor: pointer; }
+body.alv-gravando .alv-topo, body.alv-gravando .alv-guia, body.alv-gravando .alv-gravar { display: none; }
+body.alv-gravando .alv-cifra { font-size: min(26vw, 15vh); }
+body.alv-gravando .alv-rot, body.alv-gravando .alv-prox span { font-size: min(3.6vw, 2vh); }
+body.alv-gravando .alv-card { padding: 2.2vh 4px 1.8vh; }
+body.alv-gravando .alv-card strong { font-size: min(10vw, 5.6vh); }
+body.alv-gravando .alv-prox strong { font-size: min(8vw, 4.4vh); }
+body.alv-gravando .alv-sair-grav { display: flex; position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; align-items: center; justify-content: center; font-size: 1.6rem; color: #e9e2cf; background: rgb(255 255 255 / .06); opacity: .35; }
+body.alv-gravando .alv-grav-dica { display: block; position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; margin: 0; font-size: .9rem; color: #e9e2cf; opacity: 0; transition: opacity .4s; pointer-events: none; }
+body.alv-gravando .alv-grav-dica.visivel { opacity: .7; }

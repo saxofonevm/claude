@@ -2812,6 +2812,10 @@
   $("#af-fechar").addEventListener("click", () => dlgAf.close());
   dlgAf.addEventListener("close", desligarAfinador);
   $("#btn-afinador-inicio").addEventListener("click", abrirAfinador);
+  // Notas-alvo: abre o naipe rit já no painel, com o sax do aluno
+  $("#btn-alvos-inicio").addEventListener("click", () => {
+    if (window.NaipeBanda) window.NaipeBanda.abrir("🎯 Notas-alvo", new URLSearchParams({ notas: "1", sax: estado.sax || "" }), null);
+  });
   $("#met-afinador").addEventListener("click", () => { pararMetronomo(); dlgMet.close(); abrirAfinador(); });
 
   // ---------- Busca única ----------
