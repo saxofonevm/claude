@@ -2357,14 +2357,39 @@ dialog.dlg-beta::backdrop { background: var(--bg, #04170f); }
 .fat-ponto.um.ativo { background: var(--brass); box-shadow: 0 0 22px var(--brass); }
 .fat-ponto.bate { animation: fat-bate .18s ease-out; }
 @keyframes fat-bate { from { transform: scale(1.35); } to { transform: scale(1); } }
-.fat-ajuste-bpm { display: flex; align-items: center; gap: 20px; }
-.fat-redondo { width: 64px; height: 64px; border-radius: 50%; border: 0; font-size: 2rem; font-weight: 700; color: var(--text); background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
 .fat-play { width: 96px; height: 96px; border-radius: 50%; border: 0; font-size: 2.2rem; cursor: pointer; color: #2a1d0c; background: linear-gradient(145deg, #f6d27a, #d4a24c 55%, #a8772f); box-shadow: 0 10px 30px -10px #d4a24c; }
 .fat-play.tocando { font-size: 1.8rem; }
-.fat-redondo:active, .fat-play:active { transform: scale(.95); }
+.fat-play:active, .fat-ctl:active, .fat-mini:active { transform: scale(.95); }
 .fat-ajustes { margin: 0 16px; display: flex; flex-direction: column; gap: 12px; }
 .fat-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .95rem; }
 .fat-linha select { min-width: 96px; min-height: 40px; font-size: 1rem; }
 .fat-linha input[type=range] { flex: 1; max-width: 60%; }
 .fat-aviso-ios { margin: 12px 16px 0; }
 @media (prefers-reduced-motion: reduce) { .fat-ponto.bate { animation: none; } }
+
+/* Fatiador, etapa 2: degraus, progresso e controles */
+.fat-palco { gap: 14px; }
+.fat-status { margin: 0; min-height: 1.4em; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--muted); text-align: center; }
+.fat-status.chegou { color: #f6d27a; font-size: 1.25rem; animation: fat-brilho 1.6s ease-in-out infinite; }
+@keyframes fat-brilho { 50% { text-shadow: 0 0 18px rgb(246 210 122 / .7); } }
+.fat-progresso { width: 100%; max-width: 360px; }
+.fat-barra { height: 12px; border-radius: 99px; background: rgb(255 255 255 / .1); overflow: hidden; }
+.fat-barra span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #3f7d5c, #d4a24c); transition: width .4s ease; }
+.fat-limites { display: flex; justify-content: space-between; margin-top: 6px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fat-pontos.contagem .fat-ponto.ativo { background: #e9e2cf; box-shadow: 0 0 14px #e9e2cf; }
+.fat-contador { margin: 0; font-size: 1rem; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.fat-controles { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fat-ctl { min-height: 56px; padding: 8px 6px; border-radius: 16px; border: 0; cursor: pointer; font: inherit; font-size: .88rem; font-weight: 700; line-height: 1.2; color: var(--text); background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px var(--line); }
+.fat-ctl.ativo { color: #2a1d0c; background: #e9d29a; box-shadow: none; }
+.fat-ajustes { gap: 4px; }
+.fat-ajustes-tit { font-size: 1.05rem; margin: 0 0 4px; }
+.fat-passo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.fat-passo-rot { font-size: .92rem; }
+.fat-passo-ctl { display: flex; align-items: center; gap: 6px; flex: none; }
+.fat-passo-ctl output { min-width: 3ch; text-align: center; font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--brass-soft); }
+.fat-mini { width: 44px; height: 44px; border-radius: 12px; border: 0; cursor: pointer; font-size: 1.4rem; font-weight: 700; color: var(--text); background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px var(--line); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.fat-ajustes .fat-linha { padding-top: 6px; }
+/* Fatiador: tudo à vista sem rolar, mesmo em telas mais baixas */
+.fat-palco { padding: 16px 14px 16px; gap: 10px; }
+.fat-bpm span { font-size: clamp(4.8rem, 24vw, 7rem); }
+.fat-play { width: 84px; height: 84px; }
