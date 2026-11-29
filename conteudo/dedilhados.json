@@ -37,7 +37,8 @@
             "k4",
             "k5",
             "k6",
-            "siGrave"
+            "siGrave",
+            "doGrave"
           ],
           "quando": "",
           "revisado": false
@@ -77,7 +78,8 @@
             "k4",
             "k5",
             "k6",
-            "doSustGrave"
+            "doSustGrave",
+            "doGrave"
           ],
           "quando": "",
           "revisado": false
