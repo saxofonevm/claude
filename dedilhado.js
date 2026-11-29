@@ -6,9 +6,9 @@
   // Posições pensadas como no instrumento: mão esquerda em cima, direita embaixo, mínimos para fora.
   const CHAVES = {
     oitava:      { f: "c", x: 52,  y: 128, r: 9,  nome: "Chave de oitava (polegar)" },
-    palmRe:      { f: "p", x: 58,  y: 62,  w: 26, h: 11, a: -30, nome: "Ré de palma" },
-    palmMib:     { f: "p", x: 50,  y: 82,  w: 26, h: 11, a: -20, nome: "Mi♭ de palma" },
-    palmFa:      { f: "p", x: 76,  y: 46,  w: 22, h: 10, a: -45, nome: "Fá de palma" },
+    palmRe:      { f: "p", x: 58,  y: 62,  w: 26, h: 11, a: -30, nome: "Ré de palma (3 Marias)" },
+    palmMib:     { f: "p", x: 50,  y: 82,  w: 26, h: 11, a: -20, nome: "Mi♭ de palma (3 Marias)" },
+    palmFa:      { f: "p", x: 76,  y: 46,  w: 22, h: 10, a: -45, nome: "Fá de palma (3 Marias)" },
     frenteFa:    { f: "p", x: 110, y: 96,  w: 20, h: 9,  a: 0,   nome: "Fá de frente" },
     k1:          { f: "c", x: 110, y: 124, r: 13, nome: "1 (Si)" },
     bis:         { f: "c", x: 110, y: 146, r: 5,  nome: "Bis (Si♭)" },
@@ -21,7 +21,7 @@
     miLat:       { f: "p", x: 150, y: 262, w: 9,  h: 20, a: 0,   nome: "Mi agudo lateral" },
     doLat:       { f: "p", x: 150, y: 286, w: 9,  h: 20, a: 0,   nome: "Dó lateral" },
     sibLat:      { f: "p", x: 150, y: 310, w: 9,  h: 20, a: 0,   nome: "Si♭ lateral" },
-    fasAgudo:    { f: "p", x: 152, y: 340, w: 9,  h: 18, a: 0,   nome: "Fá♯ agudo" },
+    fasAgudo:    { f: "p", x: 164, y: 310, w: 9,  h: 18, a: 0,   nome: "Fá♯ agudo" },
     k4:          { f: "c", x: 110, y: 330, r: 13, nome: "4 (Fá)" },
     k5:          { f: "c", x: 110, y: 366, r: 13, nome: "5 (Mi)" },
     fasAlt:      { f: "c", x: 133, y: 385, r: 5,  nome: "Fá♯ alternativo" },
@@ -44,7 +44,7 @@
       <text x="40" y="131" text-anchor="end">8</text>
       <text x="128" y="128">1</text><text x="128" y="172">2</text><text x="128" y="208">3</text>
       <text x="92" y="334" text-anchor="end">4</text><text x="92" y="370" text-anchor="end">5</text><text x="92" y="406" text-anchor="end">6</text>
-      <text x="26" y="106">palma</text><text x="163" y="290">laterais</text><text x="36" y="292">mesinha</text>
+      <text x="14" y="106">3 Marias</text><text x="138" y="246">laterais</text><text x="36" y="292">mesinha</text>
     </g>` : "";
     return `<svg class="dd-sax" viewBox="0 0 210 490" role="img" aria-label="Dedilhado no saxofone">
       <g class="dd-corpo"><path d="M96 22 Q104 14 116 18 L124 34 L132 410 Q134 472 168 470 Q194 468 192 424 L190 392"/>

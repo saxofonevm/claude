@@ -16,9 +16,10 @@
             "k4",
             "k5",
             "k6",
-            "sibGrave"
+            "sibGrave",
+            "doGrave"
           ],
-          "quando": "A nota mais grave do sax. Mínimo esquerdo na chave do Si♭.",
+          "quando": "A nota mais grave do sax. Mínimo esquerdo na chave do Si♭ grave e mínimo direito na chave do Dó grave.",
           "revisado": false
         }
       ]
@@ -654,7 +655,7 @@
             "palmFa",
             "fasAgudo"
           ],
-          "quando": "Com a chave própria de Fá♯ agudo (nos saxes que têm).",
+          "quando": "Com as 3 Marias (as três chaves de palma) e a chavinha do Fá♯ agudo, ao lado das laterais. Só nos saxes que têm essa chave.",
           "revisado": false
         },
         {
