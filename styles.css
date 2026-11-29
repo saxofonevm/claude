@@ -2531,3 +2531,11 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .cic-niveis button { min-height: 52px; padding: 6px 4px; border-radius: 12px; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: .88rem; color: var(--text); background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .cic-niveis button small { font-weight: 600; font-size: .72rem; opacity: .7; }
 .cic-niveis button.ativo { color: #2a1d0c; background: #e9c46a; box-shadow: none; }
+
+/* ---------- Dedilhado na tela (dedilhado.js) ---------- */
+.dd-sax { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; }
+.dd-corpo path { fill: none; stroke: color-mix(in srgb, var(--brass) 55%, transparent); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.dd-corpo .dd-tudel { stroke-width: 10; }
+.dd-chave { fill: #12241c; stroke: #e9e2cf; stroke-width: 1.6; transition: fill .15s, stroke .15s; }
+.dd-chave.acesa { fill: #f2c14e; stroke: #fff3cf; filter: drop-shadow(0 0 6px rgb(242 193 78 / .8)); }
+.dd-rotulos text { font: 700 11px/1 var(--f-body, sans-serif); fill: #e9e2cf; opacity: .75; }

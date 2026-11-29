@@ -1,0 +1,674 @@
+{
+  "versao": 1,
+  "publicado": false,
+  "aviso": "Todos os dedilhados estão 'a revisar' (revisado: false). Nada vai para os alunos antes da aprovação do Tiago.",
+  "notas": [
+    {
+      "id": "Bb3",
+      "nome": "Si♭ grave",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "sibGrave"
+          ],
+          "quando": "A nota mais grave do sax. Mínimo esquerdo na chave do Si♭.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "nome": "Si grave",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "siGrave"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "nome": "Dó grave",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "doGrave"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "C#4",
+      "nome": "Dó♯ grave",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "doSustGrave",
+            "doGrave"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "nome": "Ré grave",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "Eb4",
+      "nome": "Mi♭ grave",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "mibGrave"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "nome": "Mi grave",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "nome": "Fá",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k4"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "F#4",
+      "nome": "Fá♯",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "k5"
+          ],
+          "quando": "",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 1",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "fasAlt"
+          ],
+          "quando": "Fá♯ alternativo: para trinados e passagens rápidas entre Fá e Fá♯.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "nome": "Sol",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "G#4",
+      "nome": "Sol♯",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2",
+            "k3",
+            "solSust"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "nome": "Lá",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "k2"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "Bb4",
+      "nome": "Si♭",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1",
+            "bis"
+          ],
+          "quando": "Si♭ de bis: o mais usado em tons de bemol, quando não há Si natural por perto.",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 1",
+          "chaves": [
+            "k1",
+            "sibLat"
+          ],
+          "quando": "Si♭ de chave lateral: em escalas cromáticas e quando vem do Si ou vai para o Si.",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 2",
+          "chaves": [
+            "k1",
+            "k4"
+          ],
+          "quando": "Si♭ \"1 e 1\": em passagens com Fá, Sol e Lá, sem tirar os dedos.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "nome": "Si",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k1"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "nome": "Dó",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "k2"
+          ],
+          "quando": "",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 1",
+          "chaves": [
+            "k1",
+            "doLat"
+          ],
+          "quando": "Dó de chave lateral: em trinados e passagens rápidas entre Si e Dó.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "C#5",
+      "nome": "Dó♯",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [],
+          "quando": "Todas as chaves abertas. A nota que mais desafina: confira no afinador.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "nome": "Ré",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "Eb5",
+      "nome": "Mi♭",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "mibGrave"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "nome": "Mi",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "nome": "Fá",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2",
+            "k3",
+            "k4"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "F#5",
+      "nome": "Fá♯",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2",
+            "k3",
+            "k5"
+          ],
+          "quando": "",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 1",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2",
+            "k3",
+            "fasAlt"
+          ],
+          "quando": "Fá♯ alternativo: para trinados entre Fá e Fá♯.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "nome": "Sol",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2",
+            "k3"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "G#5",
+      "nome": "Sol♯",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2",
+            "k3",
+            "solSust"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "nome": "Lá",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k2"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "Bb5",
+      "nome": "Si♭",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1",
+            "bis"
+          ],
+          "quando": "Si♭ de bis, como na região média.",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 1",
+          "chaves": [
+            "oitava",
+            "k1",
+            "sibLat"
+          ],
+          "quando": "Si♭ de chave lateral, como na região média.",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 2",
+          "chaves": [
+            "oitava",
+            "k1",
+            "k4"
+          ],
+          "quando": "Si♭ \"1 e 1\", como na região média.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "nome": "Si",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k1"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "nome": "Dó",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "k2"
+          ],
+          "quando": "",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 1",
+          "chaves": [
+            "oitava",
+            "k1",
+            "doLat"
+          ],
+          "quando": "Dó de chave lateral: em trinados e passagens rápidas entre Si e Dó.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "C#6",
+      "nome": "Dó♯",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava"
+          ],
+          "quando": "Só a chave de oitava.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "nome": "Ré agudo",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "palmRe"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "Eb6",
+      "nome": "Mi♭ agudo",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "palmRe",
+            "palmMib"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "nome": "Mi agudo",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "palmRe",
+            "palmMib",
+            "miLat"
+          ],
+          "quando": "",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "nome": "Fá agudo",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "palmRe",
+            "palmMib",
+            "palmFa",
+            "miLat"
+          ],
+          "quando": "",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 1",
+          "chaves": [
+            "oitava",
+            "frenteFa",
+            "k1"
+          ],
+          "quando": "Fá de frente: em passagens rápidas, sem levar a mão às chaves de palma.",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "F#6",
+      "nome": "Fá♯ agudo",
+      "dedilhados": [
+        {
+          "nome": "Padrão",
+          "chaves": [
+            "oitava",
+            "palmRe",
+            "palmMib",
+            "palmFa",
+            "fasAgudo"
+          ],
+          "quando": "Com a chave própria de Fá♯ agudo (nos saxes que têm).",
+          "revisado": false
+        },
+        {
+          "nome": "Alternativo 1",
+          "chaves": [
+            "oitava",
+            "frenteFa",
+            "k1",
+            "k3"
+          ],
+          "quando": "Sem a chave de Fá♯ agudo: para saxes que não têm essa chave.",
+          "revisado": false
+        }
+      ]
+    }
+  ]
+}
