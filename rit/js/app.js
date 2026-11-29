@@ -42,11 +42,13 @@
     timbre: {}, // timbre[família][função] = timbre escolhido
     mix: {},    // mix[ritmo][canal] = { v: volume, m: mudo }
     edits: {},  // edits[ritmo][canal] = padrão alterado
-    songs: []   // progressões criadas ou alteradas: { id, title, text }
+    songs: [],  // progressões criadas ou alteradas: { id, title, text }
+    fat: { on: false, alvo: 100, inicial: 80, passo: 2, voltas: 2 } // Fatiar: sobe o andamento aos poucos até o alvo
   };
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved === 'object') Object.keys(S).forEach(function (k) { if (k in saved) S[k] = saved[k]; });
+    S.fat = Object.assign({ on: false, alvo: 100, inicial: 80, passo: 2, voltas: 2 }, S.fat || {});
   } catch (e) { /* sem armazenamento: segue com o padrão */ }
   /* O Rit é independente: não lê nada de outro app. Quem o abre informa tudo pelo
      endereço (veja "Abrir já configurado" no README): sax, ritmo, cifra, acesso etc. */
@@ -167,6 +169,7 @@
     stop(true);
     var r = rhythm();
     var lp = loopPos();
+    FT.volta = 0;
     P = { bar: lp ? lp.lo : Math.max(0, ORDER.indexOf(fromBar || 0)), step: 0, count: (S.countIn && !noCount) ? r.beats * r.spb : 0, t: E.now() + 0.08 };
     timer = setInterval(tick, 25);
     tick();
@@ -259,7 +262,8 @@
       var lp = loopPos();
       if (P.bar >= n || (lp && P.bar > lp.hi)) {
         P.bar = lp ? lp.lo : 0;
-        if (S.ramp > 0) setBpm(S.bpm + S.ramp);
+        if (S.fat.on) fatiarVolta();
+        else if (S.ramp > 0) setBpm(S.bpm + S.ramp);
         if (S.tons) {
           // Nova volta em outro tom; a cifra é redesenhada quando o som chegar lá.
           S.transpose = ((S.transpose + S.tons + 17) % 12) - 5;
@@ -538,6 +542,35 @@
     $('bpm').value = S.bpm;
     $('bpm-val').textContent = S.bpm;
     save();
+    renderFat();
+  }
+
+  /* ---------- Fatiar: a banda sobe o andamento por degraus até o alvo ----------
+     O trecho é o de "Repetir trecho"; sem trecho marcado, cada volta é a música inteira. */
+  var FT = { volta: 0, segurar: false };
+  function fatiarVolta() {
+    FT.volta++;
+    if (FT.volta >= S.fat.voltas && !FT.segurar && S.bpm < S.fat.alvo) {
+      setBpm(Math.min(S.fat.alvo, S.bpm + S.fat.passo));
+      FT.volta = 0;
+    }
+    renderFat();
+  }
+  function fatiarReiniciar() { FT.volta = 0; FT.segurar = false; setBpm(S.fat.inicial); }
+  function renderFat() {
+    var box = $('fatiar');
+    if (!box) return;
+    $('fat-abrir').setAttribute('aria-pressed', String(S.fat.on));
+    $('fat-abrir').classList.toggle('on', S.fat.on);
+    $('fat-on').checked = S.fat.on;
+    ['alvo', 'inicial', 'passo', 'voltas'].forEach(function (k) { var i = $('fat-' + k); if (document.activeElement !== i) i.value = S.fat[k]; });
+    $('ramp').disabled = S.fat.on;
+    var chegou = S.fat.on && S.bpm >= S.fat.alvo;
+    var st = $('fat-status');
+    st.classList.toggle('chegou', chegou);
+    st.textContent = !S.fat.on ? 'Desligado: a banda toca no andamento escolhido.'
+      : chegou ? 'Chegou no andamento! (' + S.bpm + ' BPM)'
+      : S.bpm + ' BPM → alvo ' + S.fat.alvo + ' · volta ' + (FT.volta + 1) + ' de ' + S.fat.voltas + (FT.segurar ? ' · segurando' : '');
   }
 
   function refresh(restart) {
@@ -605,6 +638,26 @@
     renderChart();
   });
   $('countin').addEventListener('change', function () { S.countIn = this.checked; save(); });
+  $('fat-abrir').addEventListener('click', function () {
+    var b = $('fatiar'); b.hidden = !b.hidden;
+    b.style.bottom = (document.querySelector('.transport').offsetHeight + 10) + 'px'; // logo acima da barra de baixo
+    renderFat();
+  });
+  $('fat-fechar').addEventListener('click', function () { $('fatiar').hidden = true; });
+  $('fat-on').addEventListener('change', function () {
+    S.fat.on = this.checked; save();
+    if (S.fat.on) fatiarReiniciar(); else renderFat();
+  });
+  [['alvo', 40, 260], ['inicial', 40, 260], ['passo', 1, 5], ['voltas', 1, 8]].forEach(function (d) {
+    $('fat-' + d[0]).addEventListener('change', function () {
+      var v = Math.max(d[1], Math.min(d[2], Math.round(+this.value) || d[1]));
+      S.fat[d[0]] = v;
+      if (d[0] === 'alvo') S.fat.inicial = Math.max(40, Math.min(S.fat.inicial, v)); // o início nunca passa do alvo
+      if (d[0] === 'inicial') S.fat.inicial = Math.min(v, S.fat.alvo);
+      save();
+      if (S.fat.on && (d[0] === 'alvo' || d[0] === 'inicial') && !P) fatiarReiniciar(); else renderFat();
+    });
+  });
   $('fill').addEventListener('change', function () { S.fill = +this.value; save(); });
   $('ramp').addEventListener('change', function () {
     S.ramp = Math.max(0, Math.min(20, Math.round(+this.value) || 0));
@@ -689,6 +742,7 @@
     if (window.RitLevadas) window.RitLevadas.parar();
   });
   renderLoop();
+  renderFat();
   $('ramp').value = S.ramp;
   $('fill').value = String(S.fill);
   renderSelects();

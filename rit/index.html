@@ -81,6 +81,18 @@
   </details>
 </div>
 
+<section id="fatiar" class="fatiar" hidden aria-label="Fatiar">
+  <div class="fat-topo"><strong>✂ Fatiar</strong><span>a banda sobe o andamento aos poucos</span><button id="fat-fechar" type="button" class="ghost" aria-label="Fechar">×</button></div>
+  <label class="fat-liga"><input id="fat-on" type="checkbox"> Ligar o Fatiar</label>
+  <div class="fat-campos">
+    <label>Alvo <input id="fat-alvo" type="number" min="40" max="260" inputmode="numeric"></label>
+    <label>Começar em <input id="fat-inicial" type="number" min="40" max="260" inputmode="numeric"></label>
+    <label>Sobe <input id="fat-passo" type="number" min="1" max="5" inputmode="numeric"> BPM</label>
+    <label>A cada <input id="fat-voltas" type="number" min="1" max="8" inputmode="numeric"> voltas</label>
+  </div>
+  <p class="fat-status" id="fat-status"></p>
+  <p class="fat-dica">O trecho é o marcado em <b>Repetir trecho</b>. Sem trecho marcado, cada volta é a música inteira.</p>
+</section>
 <footer class="transport">
   <div class="transport-in">
     <button id="play" type="button" class="play" aria-label="Tocar">
@@ -101,6 +113,7 @@
       <label>Virada <select id="fill"><option value="0">não</option><option value="4">a cada 4</option><option value="8">a cada 8</option></select></label>
       <label>Tom por volta <select id="tons"><option value="0">fixo</option><option value="1">sobe ½ tom</option><option value="5">sobe uma quarta</option><option value="-2">desce 1 tom</option></select></label>
       <label title="Aumenta o andamento a cada volta da progressão">+<input id="ramp" type="number" min="0" max="20" value="0" inputmode="numeric"> BPM/volta</label>
+      <button id="fat-abrir" type="button" class="ghost fat-abrir" aria-pressed="false" aria-controls="fatiar">✂ Fatiar</button>
     </div>
   </div>
 </footer>
