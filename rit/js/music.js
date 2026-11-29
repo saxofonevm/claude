@@ -88,9 +88,23 @@
     if (m[3]) pc = (pc + 3) % 12; // menor: olha a relativa maior
     return !!TONS_SUST[pc];
   }
+  /* Para o sax (alto: sexta maior acima; tenor e soprano: segunda maior acima) a nota é
+     transposta pelo INTERVALO, preservando a grafia da cifra: Db7 no alto vira Bb7, nunca A#7.
+     Nas outras transposições vale a regra do tom (acima). */
+  var LETRAS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+  var PASSO_LETRA = { 9: 5, 2: 1 };
+  function porIntervalo(note, n) {
+    var letra = LETRAS[(LETRAS.indexOf(note[0]) + PASSO_LETRA[n]) % 7];
+    var pc = (notePc(note) + n) % 12, dif = ((pc - NATURAL[letra]) % 12 + 18) % 12 - 6;
+    if (dif >= -1 && dif <= 1) return letra + (dif === 1 ? '#' : dif === -1 ? 'b' : '');
+    return null; // dobrado: cai na regra do tom
+  }
   function transposeSymKey(sym, n, sharps) {
-    var nomes = sharps ? SUST : NOTES;
-    var tr = function (note) { return nomes[(notePc(note) + (n || 0) + 120) % 12]; };
+    var nomes = sharps ? SUST : NOTES, k = ((n || 0) % 12 + 12) % 12;
+    var tr = function (note) {
+      var v = PASSO_LETRA[k] !== undefined ? porIntervalo(note, k) : null;
+      return v || nomes[(notePc(note) + (n || 0) + 120) % 12];
+    };
     return String(sym)
       .replace(/^[A-G][#b]?/, tr)
       .replace(/\/([A-G][#b]?)$/, function (_, b) { return '/' + tr(b); });

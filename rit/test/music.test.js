@@ -61,4 +61,9 @@ assert.strictEqual(M.transposeSymKey('E7', 9, M.prefersSharps('| Am6 | E7 |', 9)
 assert.strictEqual(M.transposeSymKey('Bm7(b5)', 9, true), 'G#m7(b5)');
 assert.strictEqual(M.prefersSharps('| F7M | Gm7 | C7 |', 0), false); // Fá maior: bemóis
 assert.strictEqual(M.prefersSharps('| F7M | Gm7 | C7 |', 2), true);  // tenor: Sol maior, sustenidos
+// sax: transposição pelo intervalo, preservando a grafia (sem A# num contexto de bemóis)
+assert.strictEqual(M.transposeSymKey('Db7', 9, M.prefersSharps('| Dm7 | G7 | C7M |', 9)), 'Bb7');   // alto
+assert.strictEqual(M.transposeSymKey('Ab7M', 2, M.prefersSharps('| Dm7 | G7 | C7M |', 2)), 'Bb7M'); // tenor
+assert.strictEqual(M.transposeSymKey('Gb7', 9, true), 'Eb7');                                        // Garota de Ipanema no alto
+assert.strictEqual(M.transposeSymKey('C7/E', 9, false), 'A7/C#');
 console.log('grafia pelo tom: ok');
