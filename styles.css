@@ -2448,3 +2448,50 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .fatiador.gravacao .fat-banda-btn { display: none; }
 .rb-fatiar { flex-direction: column; gap: 1px; }
 .rb-fatiar small { font-size: .74rem; font-weight: 600; opacity: .8; }
+
+/* ---------- Partitura desenhada (pauta.js) ---------- */
+.pt-papel { background: #fbf8f1; border-radius: 12px; padding: 6px 8px; color: #1d1a14; }
+.pt-pauta { display: block; width: 100%; height: auto; max-height: 110px; }
+.pt-linhas line { stroke: #3b352a; stroke-width: 1; }
+.pt-clave { fill: #1d1a14; }
+.pt-formula { font: 800 19px/1 Georgia, "Times New Roman", serif; fill: #1d1a14; }
+.pt-barra, .pt-sup { stroke: #1d1a14; stroke-width: 1.2; }
+.pt-cabeca { fill: #1d1a14; stroke: #1d1a14; stroke-width: 1.4; transition: fill .12s, stroke .12s; }
+.pt-cabeca.oca { fill: #fbf8f1; }
+.pt-cabeca.ativa { fill: #c47d16; stroke: #c47d16; }
+.pt-haste, .pt-colchete { stroke: #1d1a14; stroke-width: 1.4; }
+.pt-ligacao { stroke: #1d1a14; stroke-width: 4.5; }
+.pt-ponto, .pt-pausa { fill: #1d1a14; stroke: #1d1a14; }
+.pt-ac { font: 16px/1 Georgia, "Times New Roman", serif; fill: #1d1a14; }
+
+/* Início: bloco Ferramentas */
+.ferramentas-tit { grid-column: 1 / -1; margin: 0 0 2px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Ouça · Cante · Toque ---------- */
+.ciclo { padding-bottom: 24px; --cic: #9fb7a8; }
+.cic-palco { margin: 6px 16px 14px; padding: 16px 14px 18px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--cic) 26%, transparent), transparent 70%), var(--surface); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cic) 45%, transparent); transition: box-shadow .3s, background .3s; }
+.cic-palco.fase-ouca { --cic: #4fb383; }
+.cic-palco.fase-cante { --cic: #e9b949; }
+.cic-palco.fase-toque { --cic: #c9773f; }
+.cic-palco.contagem { --cic: #e9e2cf; }
+.cic-ciclo { margin: 0; font-size: .9rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cic-palavra { font-family: var(--f-display); font-weight: 900; font-size: clamp(3.6rem, 19vw, 6rem); line-height: 1; letter-spacing: .02em; color: var(--cic); transition: color .25s; }
+.cic-acao { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.cic-barra { width: 100%; max-width: 360px; height: 12px; border-radius: 99px; background: rgb(255 255 255 / .1); overflow: hidden; }
+.cic-barra span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--cic); transition: width .15s linear; }
+.cic-fases { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.cic-f { padding: 4px 10px; border-radius: 99px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; color: var(--muted); background: rgb(255 255 255 / .06); }
+.cic-f.atual { color: #1d1a14; }
+.cic-f.atual.fase-ouca { background: #4fb383; } .cic-f.atual.fase-cante { background: #e9b949; } .cic-f.atual.fase-toque { background: #c9773f; }
+.cic-frase, .cic-ajustes { margin: 0 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+.cic-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .95rem; }
+.cic-linha select { flex: 1; max-width: 70%; min-height: 42px; font-size: 1rem; }
+.cic-info { margin: 0; font-size: .85rem; }
+.cic-orig { align-self: flex-end; margin-top: -6px; font-size: .82rem; }
+.cic-sax { display: flex; gap: 4px; }
+.cic-sax button { min-height: 40px; padding: 6px 12px; border-radius: 10px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: .85rem; color: var(--text); background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px var(--line); }
+.cic-sax button.ativo { color: #2a1d0c; background: #e9c46a; box-shadow: none; }
+.cic-check { display: flex; align-items: center; gap: 10px; font-size: .95rem; min-height: 32px; }
+.cic-check input { width: 22px; height: 22px; accent-color: #e9c46a; }
+@media (max-height: 700px) { .cic-palavra { font-size: 3.4rem; } .cic-palco { gap: 8px; padding: 12px; } }

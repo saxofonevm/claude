@@ -32,7 +32,8 @@
       const midi = midiDe(m[1]);
       if (midi === null) { erros.push(`"${m[1]}" não é um nome de nota válido (use C, D, E, F, G, A, B, com # ou b e a oitava: C5, Bb4).`); return; }
       if (midi < EXTENSAO.min || midi > EXTENSAO.max) erros.push(`${m[1]} está fora da extensão do sax (de Bb3 a F#6, nota escrita).`);
-      eventos.push({ midi, inicio: t, dur }); t += dur;
+      const nm = /^([A-G])([#b]?)(\d)$/.exec(m[1]);
+      eventos.push({ midi, inicio: t, dur, letra: nm[1], acidente: nm[2], oitava: Number(nm[3]) }); t += dur;
     });
     if (t > inicioCompasso) fecharCompasso();
     compassos.forEach((d, i) => { if (Math.abs(d - beatsPorCompasso) > 1e-6) erros.push(`O compasso ${i + 1} tem ${d} tempos; deveria ter ${beatsPorCompasso}.`); });

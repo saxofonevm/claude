@@ -1,0 +1,230 @@
+// Ouça · Cante · Toque: o ciclo do método Naipe. O app toca a frase (sax virtual), o aluno canta e depois toca.
+// Usa o motor comum (motor.js), o desenho de partitura (pauta.js) e as frases de conteudo/frases.json.
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const app = () => window.NaipeApp;
+  const MT = () => window.NaipeMotor;
+  const CHAVE = "naipe.ciclo.v1";
+  const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const NOMES = { ouca: "OUÇA", cante: "CANTE", toque: "TOQUE" };
+  const ACAO = { ouca: "Ouça a frase", cante: "Cante a frase", toque: "Toque no sax" };
+  const PILAR = { escuta: "Escuta", ritmo: "Figuras Rítmicas", melodia: "Estudos Melódicos", articulacao: "Articulações", dinamica: "Dinâmicas", ornamentos: "Ornamentos" };
+  const SAX = [["alto", "Alto"], ["tenor", "Tenor"], ["soprano", "Soprano"]];
+
+  // ---------- Ajustes salvos ----------
+  const saxDoApp = () => { const s = app() && app().estado().sax; return s === "Sib" ? "tenor" : "alto"; };
+  const padrao = { frase: "f01", bpms: {}, sax: null, pularCante: false, ouvirDuas: false, volClique: 0.6, volSax: 0.9 };
+  let cfg = { ...padrao };
+  try { cfg = { ...padrao, ...JSON.parse(localStorage.getItem(CHAVE) || "{}") }; } catch { /* sem armazenamento */ }
+  const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(cfg)); } catch { /* sem armazenamento */ } };
+
+  // ---------- Frases ----------
+  let FRASES = null, carregandoFrases = null;
+  function carregarFrases() {
+    if (FRASES) return Promise.resolve(FRASES);
+    if (!carregandoFrases) carregandoFrases = fetch("conteudo/frases.json", { cache: "no-cache" }).then(r => r.json()).then(d => (FRASES = d.frases || [])).catch(() => (FRASES = []));
+    return carregandoFrases;
+  }
+  const frase = () => (FRASES || []).find(f => f.id === cfg.frase) || (FRASES || [])[0];
+  const beatsDe = f => Number(String(f.compasso || "4/4").split("/")[0]) || 4;
+  const bpmDe = f => cfg.bpms[f.id] || f.bpm;
+  const sax = () => cfg.sax || saxDoApp();
+  let lida = null; // frase lida: { eventos, ... }
+  function lerFrase() { const f = frase(); lida = f ? MT().notas.lerNotas(f.notas, beatsDe(f)) : null; }
+
+  // ---------- Fases do ciclo ----------
+  const fases = () => ["ouca", ...(cfg.ouvirDuas ? ["ouca"] : []), ...(cfg.pularCante ? [] : ["cante"]), "toque"];
+
+  // ---------- Motor: agendamento antecipado ----------
+  let ctx = null, canalClique = null, canalSax = null, relogio = null, tocando = false, proxima = 0, fila = [], pos = null, bpm = 80;
+  let notasPendentes = []; // notas da frase esperando a hora de entrar no relógio de áudio
+  let tela = { fase: null, faseIdx: 0, beat: 0, total: 1, ciclo: 1, contagem: false, nota: -1 };
+
+  function agendar() {
+    const f = frase(), beats = beatsDe(f), spb = 60 / bpm, lista = fases(), total = beats * f.compassos;
+    const horizonte = () => ctx.currentTime + MT().ADIANTE;
+    const soltarNotas = () => {
+      while (notasPendentes.length && notasPendentes[0].t < horizonte()) {
+        const n = notasPendentes.shift();
+        MT().notaSax(sax(), n.midi, n.t, n.dur, canalSax, 0.85);
+        fila.push({ t: n.t, nota: n.i });
+      }
+    };
+    soltarNotas();
+    while (proxima < horizonte()) {
+      const p = pos;
+      if (p.contagem) {
+        MT().clique(proxima, p.beat === 0 ? "um" : "conta", canalClique);
+        fila.push({ t: proxima, contagem: true, beat: p.beat, beatsCompasso: beats });
+        p.beat++;
+        if (p.beat >= beats) { pos = { contagem: false, faseIdx: 0, beat: 0, ciclo: 1 }; }
+      } else {
+        const fase = lista[p.faseIdx];
+        MT().clique(proxima, p.beat % beats === 0 ? "um" : "normal", canalClique);
+        // Começo do OUÇA: agenda a frase inteira no sax virtual
+        if (fase === "ouca" && p.beat === 0 && lida) {
+          lida.eventos.forEach((e, i) => { if (e.midi !== null) notasPendentes.push({ t: proxima + e.inicio * spb, dur: e.dur * spb * 0.94, midi: e.midi, i }); });
+          soltarNotas();
+        }
+        fila.push({ t: proxima, fase, faseIdx: p.faseIdx, beat: p.beat, total, ciclo: p.ciclo, beatsCompasso: beats });
+        p.beat++;
+        if (p.beat >= total) {
+          p.beat = 0; p.faseIdx++;
+          if (p.faseIdx >= lista.length) { p.faseIdx = 0; p.ciclo++; }
+        }
+      }
+      proxima += spb;
+      fila.sort((a, b) => a.t - b.t);
+    }
+  }
+
+  async function tocar() {
+    const M = MT();
+    if (!M || !M.liberar()) { app() && app().avisar("Este navegador não tem suporte a áudio."); return; }
+    ctx = M.contexto();
+    if (!canalClique) canalClique = M.canal(cfg.volClique);
+    canalSax = M.canal(cfg.volSax); // um canal novo a cada play: ao pausar, o anterior é desligado
+    const f = frase(); if (!f) return;
+    tocando = true; pintar("Carregando o sax…");
+    try { await M.carregarSax(sax()); } catch { tocando = false; app() && app().avisar("Não foi possível carregar o som do sax. Confira a internet."); pintar(); return; }
+    if (!tocando) return;
+    lerFrase(); bpm = bpmDe(f); fila = []; notasPendentes = [];
+    pos = { contagem: true, beat: 0 };
+    proxima = ctx.currentTime + 0.1;
+    agendar();
+    relogio = setInterval(agendar, M.INTERVALO);
+    M.telaAcesa("ciclo", true);
+    requestAnimationFrame(acompanhar);
+    pintar();
+  }
+  function pausar() {
+    tocando = false;
+    clearInterval(relogio); relogio = null; fila = [];
+    tela = { ...tela, fase: null, contagem: false, nota: -1 };
+    if (MT()) MT().telaAcesa("ciclo", false);
+    notasPendentes = [];
+    if (canalSax && ctx) { const c = canalSax; c.gain.setTargetAtTime(0, ctx.currentTime, 0.02); setTimeout(() => c.disconnect(), 200); canalSax = null; }
+    pintar();
+  }
+
+  function acompanhar() {
+    if (!tocando) return;
+    const agora = ctx.currentTime;
+    let mudou = false;
+    while (fila.length && fila[0].t <= agora) {
+      const ev = fila.shift();
+      if (ev.nota !== undefined) { tela.nota = ev.nota; mudou = true; continue; }
+      if (ev.contagem) tela = { ...tela, contagem: true, fase: null, beat: ev.beat, beatsCompasso: ev.beatsCompasso, nota: -1 };
+      else tela = { ...tela, contagem: false, fase: ev.fase, faseIdx: ev.faseIdx, beat: ev.beat, total: ev.total, ciclo: ev.ciclo, beatsCompasso: ev.beatsCompasso, nota: ev.fase === "ouca" ? tela.nota : -1 };
+      mudou = true;
+    }
+    if (mudou) pintar();
+    requestAnimationFrame(acompanhar);
+  }
+
+  // ---------- Tela ----------
+  function render() {
+    const el = $("#ciclo-conteudo");
+    if (!el) return;
+    if (!FRASES) { el.innerHTML = `<p class="vazio-mini" style="margin:24px 16px">Carregando as frases…</p>`; carregarFrases().then(render); return; }
+    const f = frase();
+    if (!f) { el.innerHTML = `<p class="vazio-mini" style="margin:24px 16px">Nenhuma frase cadastrada.</p>`; return; }
+    if (!tocando) lerFrase();
+    const grupos = {};
+    FRASES.forEach(x => (grupos[x.pilar] = grupos[x.pilar] || []).push(x));
+    el.innerHTML = `<div class="ciclo">
+      <header class="cabecalho cic-topo">
+        <a class="btn-voltar" href="#/inicio">${app() ? app().icone("voltar") : ""}Início</a>
+        <p class="sobretitulo">Ferramenta</p><h1>Ouça · Cante · Toque</h1>
+        <p class="mudo">Primeiro ouça, depois cante, só então toque.</p>
+      </header>
+      <section class="cic-palco" id="cic-palco">
+        <p class="cic-ciclo" id="cic-ciclo"></p>
+        <div class="cic-palavra" id="cic-palavra">PRONTO</div>
+        <p class="cic-acao" id="cic-acao"></p>
+        <div class="cic-barra"><span id="cic-barra"></span></div>
+        <div class="cic-fases" id="cic-fases"></div>
+        <button type="button" class="fat-play cic-play" data-cic="play" id="cic-play" aria-label="Tocar">▶</button>
+      </section>
+      <section class="cartao cic-frase">
+        <label class="cic-linha"><span>Frase</span>
+          <select id="cic-frase">${Object.entries(grupos).map(([p, l]) => `<optgroup label="${esc(PILAR[p] || p)}">${l.map(x => `<option value="${esc(x.id)}"${x.id === f.id ? " selected" : ""}>${esc(x.titulo)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+        <div class="pt-papel cic-pauta" id="cic-pauta">${window.NaipePauta && lida ? window.NaipePauta.partitura(lida.eventos, beatsDe(f)) : ""}</div>
+        <p class="cic-info">${esc(f.compasso)} · ${f.compassos} ${f.compassos === 1 ? "compasso" : "compassos"} · ${esc(PILAR[f.pilar] || f.pilar)}${f.dica ? `<br><span class="mudo">${esc(f.dica)}</span>` : ""}</p>
+      </section>
+      <section class="cartao cic-ajustes">
+        <div class="cic-linha"><span>Andamento</span>
+          <span class="fat-passo-ctl"><button type="button" class="fat-mini" data-cic="menos" aria-label="Mais devagar">−</button><output id="cic-bpm">${bpmDe(f)}</output><button type="button" class="fat-mini" data-cic="mais" aria-label="Mais rápido">+</button></span></div>
+        ${bpmDe(f) !== f.bpm ? `<button type="button" class="link-acao cic-orig" data-cic="original">Voltar ao original (${f.bpm})</button>` : ""}
+        <div class="cic-linha"><span>Timbre do sax</span>
+          <span class="cic-sax" role="group">${SAX.map(([v, r]) => `<button type="button" data-cic-sax="${v}" aria-pressed="${sax() === v}" class="${sax() === v ? "ativo" : ""}">${r}</button>`).join("")}</span></div>
+        <label class="cic-check"><input type="checkbox" id="cic-pular"${cfg.pularCante ? " checked" : ""}> Pular o CANTE</label>
+        <label class="cic-check"><input type="checkbox" id="cic-duas"${cfg.ouvirDuas ? " checked" : ""}> OUÇA duas vezes</label>
+        <label class="fat-linha"><span>Volume do clique</span><input type="range" id="cic-vol-clique" min="0" max="1" step="0.05" value="${cfg.volClique}"></label>
+        <label class="fat-linha"><span>Volume do sax</span><input type="range" id="cic-vol-sax" min="0" max="1" step="0.05" value="${cfg.volSax}"></label>
+        <p class="vazio-mini">Antes de começar, toca 1 compasso de contagem. Cada fase dura o tamanho da frase.</p>
+      </section>
+    </div>`;
+    pintar();
+    // deixa o som do sax pronto antes do primeiro toque
+    if (MT()) MT().carregarSax(sax()).catch(() => {});
+  }
+
+  function pintar(aviso) {
+    if (!$("#cic-palavra")) return;
+    const f = frase(), lista = fases();
+    const palco = $("#cic-palco");
+    const fase = tocando ? tela.fase : null;
+    palco.className = "cic-palco" + (fase ? " fase-" + fase : tocando && tela.contagem ? " contagem" : "");
+    $("#cic-palavra").textContent = aviso ? "…" : !tocando ? "PRONTO" : tela.contagem ? String((tela.beat || 0) + 1) : NOMES[fase] || "";
+    $("#cic-acao").textContent = aviso || (!tocando ? "Toque no play para começar" : tela.contagem ? "Contagem" : ACAO[fase] || "");
+    const prog = tocando && fase ? (tela.beat + 1) / tela.total : 0;
+    $("#cic-barra").style.width = `${Math.round(prog * 100)}%`;
+    $("#cic-ciclo").textContent = tocando && fase ? `Ciclo ${tela.ciclo} · ${bpm} BPM` : `${bpmDe(f)} BPM`;
+    $("#cic-fases").innerHTML = lista.map((x, i) => `<span class="cic-f fase-${x}${tocando && fase && i === tela.faseIdx ? " atual" : ""}">${NOMES[x]}</span>`).join("");
+    const p = $("#cic-play");
+    p.textContent = tocando ? "❚❚" : "▶"; p.setAttribute("aria-label", tocando ? "Pausar" : "Tocar"); p.classList.toggle("tocando", tocando);
+    // nota que está soando, acesa na partitura
+    document.querySelectorAll("#cic-pauta .pt-cabeca").forEach(c => c.classList.toggle("ativa", tocando && fase === "ouca" && Number(c.dataset.i) === tela.nota));
+  }
+
+  // ---------- Ações ----------
+  function mudarBpm(n) {
+    const f = frase(); if (!f) return;
+    const v = limitar(Math.round(n), 40, 220);
+    if (v === f.bpm) delete cfg.bpms[f.id]; else cfg.bpms[f.id] = v;
+    guardar();
+    if (tocando) { pausar(); render(); tocar(); } else render();
+  }
+  document.addEventListener("click", ev => {
+    const s = ev.target.closest("[data-cic-sax]");
+    if (s) { cfg.sax = s.dataset.cicSax; guardar(); const t = tocando; if (t) pausar(); render(); if (t) tocar(); return; }
+    const b = ev.target.closest("[data-cic]");
+    if (!b) return;
+    const a = b.dataset.cic, f = frase();
+    if (a === "play") { if (tocando) pausar(); else tocar(); }
+    if (a === "mais") mudarBpm(bpmDe(f) + 2);
+    if (a === "menos") mudarBpm(bpmDe(f) - 2);
+    if (a === "original") mudarBpm(f.bpm);
+  });
+  document.addEventListener("change", ev => {
+    const id = ev.target.id;
+    if (!/^cic-/.test(id)) return;
+    const t = tocando;
+    if (id === "cic-frase") { cfg.frase = ev.target.value; guardar(); if (t) pausar(); render(); }
+    if (id === "cic-pular") { cfg.pularCante = ev.target.checked; guardar(); if (t) pausar(); pintar(); }
+    if (id === "cic-duas") { cfg.ouvirDuas = ev.target.checked; guardar(); if (t) pausar(); pintar(); }
+  });
+  document.addEventListener("input", ev => {
+    if (ev.target.id === "cic-vol-clique") { cfg.volClique = Number(ev.target.value); guardar(); if (canalClique) canalClique.gain.setTargetAtTime(cfg.volClique, ctx.currentTime, 0.02); }
+    if (ev.target.id === "cic-vol-sax") { cfg.volSax = Number(ev.target.value); guardar(); if (canalSax && ctx) canalSax.gain.setTargetAtTime(cfg.volSax, ctx.currentTime, 0.02); }
+  });
+  // Ao sair da tela, para
+  window.addEventListener("hashchange", () => { if (!/^#\/ciclo/.test(location.hash) && tocando) pausar(); });
+  if (/^#\/ciclo/.test(location.hash)) render();
+
+  window.NaipeCiclo = { render, parar: pausar, estado: () => ({ tocando, ...tela, bpm, frase: cfg.frase, sax: sax(), fases: fases() }) };
+})();

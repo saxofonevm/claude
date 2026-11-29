@@ -64,6 +64,7 @@
           </div>
         </div>
         <div class="cartao ferramentas-inicio">
+          <h2 class="ferramentas-tit">Ferramentas</h2>
           <button class="btn-metronomo" id="btn-metronomo-inicio" type="button">
             <span class="btn-metronomo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21L9.6 3.5h4.8L18 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="pendulo" d="M12 17L12 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle class="pendulo" cx="12" cy="9.5" r="1.7" fill="currentColor"/><path d="M8 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
             <span class="btn-metronomo-texto"><strong>Metrônomo</strong><small>Toque para marcar o tempo do estudo</small></span>
@@ -75,6 +76,10 @@
           <a class="btn-afinador btn-fatiador" id="btn-fatiador-inicio" href="#/fatiador">
             <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 15l3-3-3-3M18 12h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 0)"/></svg></span>
             <span><strong>Fatiador</strong><small>Um trecho em loop, subindo o andamento aos poucos</small></span>
+          </a>
+          <a class="btn-afinador btn-fatiador" id="btn-ciclo-inicio" href="#/ciclo">
+            <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4M7 8v8M10 11v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13 9c1.5 1 1.5 5 0 6M15.5 7c2.7 2 2.7 8 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19.5" cy="12" r="1.6" fill="currentColor"/></svg></span>
+            <span><strong>Ouça · Cante · Toque</strong><small>Ouça a frase, cante e depois toque</small></span>
           </a>
         </div>
         <div class="ajuda-linha">
@@ -170,6 +175,11 @@
     <!-- FATIADOR (metrônomo em loop com subida de andamento) -->
     <section id="tela-fatiador" class="tela">
       <div id="fatiador-conteudo"></div>
+    </section>
+
+    <!-- OUÇA · CANTE · TOQUE -->
+    <section id="tela-ciclo" class="tela">
+      <div id="ciclo-conteudo"></div>
     </section>
 
     <!-- MÉTODOS (biblioteca e detalhe de um método) -->
@@ -582,5 +592,7 @@
   <script src="evolucao.js"></script>
   <script src="motor.js"></script>
   <script src="fatiador.js"></script>
+  <script src="pauta.js"></script>
+  <script src="ciclo.js"></script>
 </body>
 </html>
