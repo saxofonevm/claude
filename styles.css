@@ -2533,9 +2533,10 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .cic-niveis button.ativo { color: #2a1d0c; background: #e9c46a; box-shadow: none; }
 
 /* ---------- Dedilhado na tela (dedilhado.js) ---------- */
-.dd-sax { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; }
-.dd-corpo path { fill: none; stroke: color-mix(in srgb, var(--brass) 55%, transparent); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
-.dd-corpo .dd-tudel { stroke-width: 10; }
-.dd-chave { fill: #12241c; stroke: #e9e2cf; stroke-width: 1.6; transition: fill .15s, stroke .15s; }
-.dd-chave.acesa { fill: #f2c14e; stroke: #fff3cf; filter: drop-shadow(0 0 6px rgb(242 193 78 / .8)); }
-.dd-rotulos text { font: 700 11px/1 var(--f-body, sans-serif); fill: #e9e2cf; opacity: .75; }
+.dd-sax { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; overflow: visible; }
+.dd-copo { fill: #6e5221; stroke: #e7c97f; stroke-width: 1; }
+.dd-chave { stroke: #4a3512; stroke-width: .8; }
+.dd-tecla.acesa .dd-copo { fill: #8a5a00; stroke: #ffe08a; stroke-width: 1.5; }
+.dd-chave.acesa { stroke: #fff3c4; stroke-width: 1.2; }
+.dd-halo { fill: rgb(255 200 60 / .28); stroke: #ffd24d; stroke-width: 2; filter: drop-shadow(0 0 5px rgb(255 200 60 / .9)); }
+.dd-rotulos text { font: 700 11px/1 var(--f-body, sans-serif); fill: #e9e2cf; opacity: .8; }
