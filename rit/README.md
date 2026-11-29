@@ -79,3 +79,9 @@ Para acrescentar um ritmo, adicione um item à lista `RHYTHMS` em `js/music.js`.
 - Variações e viradas por ritmo; mais levadas (frevo, xote, partido-alto, marcha-rancho).
 - Repetições, casas de 1ª/2ª vez e coda na cifra; compassos mistos.
 - Exportar/importar progressões; versão instalável (PWA) ou app nativo.
+
+## Fatiar pelo endereço
+
+`index.html?fatiar=1&alvo=120&inicial=100&passo=2&voltas=2` abre o Rit com o Fatiar ligado: a banda começa no andamento inicial e sobe `passo` BPM a cada `voltas` voltas até o alvo. Pode ser combinado com `ritmo`, `prog`, `cifra` e `sax`.
+
+Quando o Rit está num quadro do mesmo site, a cada volta completa ele envia `{ naipeRit: 'fatiou', bpm, alvo }` para quem o abriu, com o andamento em que a volta foi tocada. O Rit não lê nada de quem o abriu.

@@ -188,6 +188,7 @@
           <button type="button" class="fat-ctl" data-fat="voltar">Voltar um degrau</button>
           <button type="button" class="fat-ctl" data-fat="reiniciar">Reiniciar</button>
         </div>
+        <button type="button" class="fat-banda-btn" data-fat="banda">🎷 Usar a banda no lugar do clique <small>escolha o ritmo e a cifra no naipe rit</small></button>
         <button type="button" class="fat-gravar-btn" data-fat="gravacao">● Modo gravação <small>tela limpa para gravar vídeo</small></button>
         <button type="button" class="fat-sair-grav" data-fat="sair-gravacao" aria-label="Sair do modo gravação">×</button>
         <p class="fat-grav-dica" id="fat-grav-dica">Toque na tela para tocar ou pausar</p>
@@ -284,6 +285,7 @@
     if (acao === "retomar") { const uv = ultimaVez(); if (uv) { cfg.inicial = Math.min(uv.bpm, cfg.alvo); guardar(); reiniciar(); render(); } }
     if (acao === "fechar") fechar();
     if (acao === "gravacao") modoGravacao(true);
+    if (acao === "banda") usarBanda();
     if (acao === "sair-gravacao") modoGravacao(false);
   });
 
@@ -342,20 +344,52 @@
     if (avulso) { cfg.alvo = avulso.alvo; cfg.inicial = avulso.inicial; }
     contexto = null; avulso = null; maxAlcancado = 0;
     reiniciar();
-    // Exercício dos pilares: oferece atualizar o "Meu andamento atual" (nada muda sem o aluno querer)
-    const m = ctx && /^ex:(.+)$/.exec(ctx.chave);
-    if (m && alcancado && app() && app().andamentoAtual) {
-      const atual = app().andamentoAtual(m[1]);
-      if (alcancado > atual && await app().confirmar("Atualizar o seu andamento?", `No Fatiador você chegou a ${alcancado} BPM. O seu andamento atual neste exercício é ${atual} BPM.`, `Atualizar para ${alcancado}`)) {
-        app().salvarAndamento(m[1], alcancado);
-      }
+    if (ctx) { await oferecerAtualizar(ctx.chave, alcancado); atualizarBotoes(ctx.chave); }
+  }
+
+  // Exercício dos pilares: oferece atualizar o "Meu andamento atual" (nada muda sem o aluno querer)
+  async function oferecerAtualizar(chave, alcancado, comBanda = false) {
+    const m = /^ex:(.+)$/.exec(chave || "");
+    if (!m || !alcancado || !app() || !app().andamentoAtual) return;
+    const atual = app().andamentoAtual(m[1]);
+    if (alcancado > atual && await app().confirmar("Atualizar o seu andamento?", `${comBanda ? "Com a banda" : "No Fatiador"} você chegou a ${alcancado} BPM. O seu andamento atual neste exercício é ${atual} BPM.`, `Atualizar para ${alcancado}`)) {
+      app().salvarAndamento(m[1], alcancado);
     }
-    // Atualiza só o "Última vez" dos botões, sem redesenhar a tela (não interrompe uma sessão do plano)
-    const uv = ctx && registros()[ctx.chave];
-    if (uv) document.querySelectorAll(`[data-fatiar="${CSS.escape(ctx.chave)}"]`).forEach(b => {
+  }
+  // Atualiza só o "Última vez" dos botões, sem redesenhar a tela (não interrompe uma sessão do plano)
+  function atualizarBotoes(chave) {
+    const uv = registros()[chave];
+    if (!uv) return;
+    document.querySelectorAll(`[data-fatiar="${CSS.escape(chave)}"], .rb-fatiar[data-chave="${CSS.escape(chave)}"]`).forEach(b => {
       let sm = b.querySelector("small"); if (!sm) { sm = document.createElement("small"); b.appendChild(sm); }
       sm.textContent = `Última vez: ${uv.bpm} BPM`;
     });
+    if ($("#fat-bpm")) render(); // o Fatiador aberto mostra o novo "Última vez"
+  }
+
+  // ---------- Banda do naipe rit no lugar do clique ----------
+  // Ajustes que o Fatiador passa para o naipe rit (o alvo vem de quem abriu; passo e voltas são os do Fatiador)
+  function parametros(alvo, chave) {
+    const a = limitar(Math.round(alvo || cfg.alvo), 40, 260);
+    const uv = chave ? registros()[chave] : null;
+    const ini = uv && uv.bpm < a ? uv.bpm : Math.max(40, a - 20); // retoma de onde parou
+    return { alvo: a, inicial: Math.min(ini, a), passo: cfg.passo, voltas: cfg.voltas };
+  }
+  // A banda fechou: guarda o andamento alcançado como "Última vez"
+  async function registrarBanda(chave, bpm, alvo) {
+    if (!chave || !bpm || !app()) return;
+    registros()[chave] = { bpm, alvo, d: app().hojeISO(), banda: true };
+    app().salvar();
+    await oferecerAtualizar(chave, bpm, true);
+    atualizarBotoes(chave);
+  }
+  function usarBanda() {
+    if (!window.NaipeBanda) { app() && app().avisar("A banda não está disponível agora."); return; }
+    if (tocando) pausar();
+    const chave = chaveProgresso();
+    const f = { alvo: cfg.alvo, inicial: sessao.bpm < cfg.alvo ? sessao.bpm : cfg.inicial, passo: cfg.passo, voltas: cfg.voltas };
+    const q = new URLSearchParams({ fatiar: "1", alvo: f.alvo, inicial: f.inicial, passo: f.passo, voltas: f.voltas, sax: (app() && app().estado().sax) || "" });
+    window.NaipeBanda.abrir(contexto ? contexto.titulo : "Fatiador", q, { chave, alvo: f.alvo });
   }
   document.addEventListener("click", ev => {
     const b = ev.target.closest("[data-fatiar]");
@@ -383,6 +417,6 @@
   // Se o app abriu direto em #/fatiador, a tela foi montada antes deste arquivo: desenha agora
   if (/^#\/fatiador/.test(location.hash)) render();
 
-  window.NaipeFatiador = { render, parar: pausar, abrir, fechar,
+  window.NaipeFatiador = { render, parar: pausar, abrir, fechar, parametros, registrarBanda,
     ultima: chave => (registros()[chave] || null), estado: () => ({ tocando, bpm: tocando ? tela.bpm : sessao.bpm, fase: tela.fase, volta: tela.volta, compasso: tela.compasso, chegou: tela.chegou, segurar: sessao.segurar, cfg: { ...cfg } }) };
 })();

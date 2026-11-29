@@ -2440,3 +2440,11 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
   .fat-ponto { width: 22px; height: 22px; }
   .fat-ctl { min-height: 50px; }
 }
+
+/* Fatiador: banda do naipe rit no lugar do clique */
+.fat-banda-btn { width: 100%; min-height: 52px; border: 0; border-radius: 14px; cursor: pointer; font: inherit; font-weight: 800; font-size: .95rem; color: #2a1d0c;
+  background: linear-gradient(145deg, #f6d27a, #d4a24c); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.fat-banda-btn small { font-weight: 600; font-size: .76rem; opacity: .75; }
+.fatiador.gravacao .fat-banda-btn { display: none; }
+.rb-fatiar { flex-direction: column; gap: 1px; }
+.rb-fatiar small { font-size: .74rem; font-weight: 600; opacity: .8; }

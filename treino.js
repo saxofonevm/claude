@@ -112,12 +112,16 @@
       </div>
       <div class="rb-botoes">
         <button type="button" class="btn primario rb-tocar" data-treino="banda" data-k="${k}">▶ Tocar com a banda</button>
+        ${!lv && bpm ? `<button type="button" class="btn rb-fatiar" data-treino="banda-fatiar" data-k="${k}" data-chave="${esc(chaveBloco(b))}">✂ Fatiar com a banda${(() => { const uv = window.NaipeFatiador && window.NaipeFatiador.ultima(chaveBloco(b)); return uv ? `<small>Última vez: ${uv.bpm} BPM</small>` : ""; })()}</button>` : ""}
         ${texto ? `<button type="button" class="link-acao" data-treino="cifra" data-k="${k}" aria-expanded="${!!cifraVisivel[k]}">${cifraVisivel[k] ? "Esconder a cifra" : "Ver a cifra"}</button>` : ""}
       </div>
       ${texto && cifraVisivel[k] ? `<div class="rb-cifra" aria-label="Cifra">${htmlCifra(texto, sax)}</div><small class="rb-nota">${sax ? `Cifra escrita para o seu sax (${sax === "Mib" ? "Mi♭" : "Si♭"}). A banda soa no tom real.` : "Cifra em som real (Dó). Escolha o seu sax acima para ver a cifra transposta."}</small>` : ""}
     </div>`;
   }
-  function abrirBanda(b) {
+  // Chave do progresso do Fatiador para um bloco do treino (a mesma do exercício, método ou música)
+  const chaveBloco = b => b.exercicio ? `ex:${b.exercicio}` : b.material ? `livro:${b.material.livro}` : b.musica ? `musica:${b.musica}` : `treino:${b.titulo}`;
+
+  function abrirBanda(b, fatiar = false) {
     const r = b.rit, q = new URLSearchParams();
     if (r.levada) q.set("levada", r.levada);
     if (r.ritmo) q.set("ritmo", r.ritmo);
@@ -125,20 +129,44 @@
     if (r.prog) q.set("prog", r.prog);
     if (r.cifra) { q.set("cifra", r.cifra); q.set("titulo", r.titulo || b.titulo); }
     q.set("sax", app().estado().sax || "");
+    let fat = null;
+    if (fatiar && r.bpm && window.NaipeFatiador) {
+      const f = window.NaipeFatiador.parametros(r.bpm, chaveBloco(b));
+      ["alvo", "inicial", "passo", "voltas"].forEach(k => q.set(k, f[k]));
+      q.set("fatiar", "1"); q.delete("bpm");
+      fat = { chave: chaveBloco(b), alvo: f.alvo, titulo: b.titulo };
+    }
+    window.NaipeBanda.abrir(b.titulo, q, fat);
+  }
+
+  // ---------- Janela da banda (naipe rit num quadro), usada pelo Treino e pelo Fatiador ----------
+  let bandaFat = null; // { chave, alvo, max } quando a banda abre no modo Fatiar
+  window.addEventListener("message", ev => {
+    if (ev.origin !== location.origin || !ev.data || ev.data.naipeRit !== "fatiou" || !bandaFat) return;
+    bandaFat.max = Math.max(bandaFat.max || 0, Number(ev.data.bpm) || 0);
+  });
+  function abrirBandaQuadro(titulo, q, fat) {
+    bandaFat = fat ? { ...fat, max: 0 } : null;
     let d = document.getElementById("dlg-banda");
     if (!d) {
       d = document.createElement("dialog"); d.id = "dlg-banda"; d.className = "dlg-banda";
       d.innerHTML = `<div class="banda-topo"><strong id="banda-titulo"></strong><button type="button" class="link-acao" id="banda-fechar">Fechar</button></div><iframe id="banda-quadro" title="Naipe Rit: tocar com a banda" allow="autoplay"></iframe>`;
       document.body.appendChild(d);
-      const fechar = () => { document.getElementById("banda-quadro").src = "about:blank"; if (d.open) d.close(); };
+      const fechar = () => {
+        document.getElementById("banda-quadro").src = "about:blank"; if (d.open) d.close();
+        // Andamento alcançado com a banda: entra no "Última vez" (e oferece atualizar o andamento do exercício)
+        const f = bandaFat; bandaFat = null;
+        if (f && f.max && window.NaipeFatiador) window.NaipeFatiador.registrarBanda(f.chave, f.max, f.alvo);
+      };
       d.querySelector("#banda-fechar").addEventListener("click", fechar);
       d.addEventListener("cancel", ev => { ev.preventDefault(); fechar(); });
       window.addEventListener("hashchange", fechar);
     }
-    d.querySelector("#banda-titulo").textContent = b.titulo;
+    d.querySelector("#banda-titulo").textContent = (fat ? "✂ " : "") + titulo;
     d.querySelector("#banda-quadro").src = `rit/index.html?${q.toString()}`;
     d.showModal();
   }
+  window.NaipeBanda = { abrir: abrirBandaQuadro };
 
   // O bloco aberto: o que o aluno tocou por último; depois de marcar um bloco (aberto = null), o próximo não feito.
   function blocoAberto(dia, t) {
@@ -226,6 +254,7 @@
     if (acao === "abrir") { aberto = blocoAberto(dia, t) === k ? -1 : k; render(); return; }
     if (acao === "cifra") { cifraVisivel[k] = !cifraVisivel[k]; render(); return; }
     if (acao === "banda") { abrirBanda(t.blocos[k]); return; }
+    if (acao === "banda-fatiar") { abrirBanda(t.blocos[k], true); return; }
     if (acao === "feito") {
       const i = dia.feitos.indexOf(k);
       if (i >= 0) dia.feitos.splice(i, 1); else { dia.feitos.push(k); aberto = null; } // ao marcar, abre o próximo

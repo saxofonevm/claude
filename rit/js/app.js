@@ -77,6 +77,16 @@
     S.songId = doLink.id;
   }
   if (LINK) S.transpose = 0;
+  // Fatiar pelo endereço: ?fatiar=1&alvo=120&inicial=100&passo=2&voltas=2 (começa no andamento inicial)
+  if (Q.fatiar === '1') {
+    var num = function (v, a, b, d) { var n = Math.round(+v); return n >= a && n <= b ? n : d; };
+    S.fat.on = true;
+    S.fat.alvo = num(Q.alvo, 40, 260, S.fat.alvo);
+    S.fat.inicial = Math.min(num(Q.inicial, 40, 260, S.fat.alvo - 20), S.fat.alvo);
+    S.fat.passo = num(Q.passo, 1, 5, S.fat.passo);
+    S.fat.voltas = num(Q.voltas, 1, 8, S.fat.voltas);
+    S.bpm = S.fat.inicial;
+  }
   // a versão grátis vale também para o que veio pelo endereço
   if (!liberado(S.rhythmId)) S.rhythmId = 'samba';
   if (!musicaLiberada(S.songId)) S.songId = 'p-samba';
@@ -552,11 +562,15 @@
   var FT = { volta: 0, segurar: false };
   function fatiarVolta() {
     FT.volta++;
+    avisarFatiar(); // completou uma volta neste andamento
     if (FT.volta >= S.fat.voltas && !FT.segurar && S.bpm < S.fat.alvo) {
       setBpm(Math.min(S.fat.alvo, S.bpm + S.fat.passo));
       FT.volta = 0;
     }
     renderFat();
+  }
+  function avisarFatiar() {
+    try { if (window.parent !== window) window.parent.postMessage({ naipeRit: 'fatiou', bpm: S.bpm, alvo: S.fat.alvo }, location.origin); } catch (e) { /* fora do Naipe */ }
   }
   function fatiarReiniciar() { FT.volta = 0; FT.segurar = false; setBpm(S.fat.inicial); }
   function renderFat() {
