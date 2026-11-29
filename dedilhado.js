@@ -21,7 +21,7 @@
     miLat:       { f: "p", x: 150, y: 262, w: 9,  h: 20, a: 0,   nome: "Mi agudo lateral" },
     doLat:       { f: "p", x: 150, y: 286, w: 9,  h: 20, a: 0,   nome: "Dó lateral" },
     sibLat:      { f: "p", x: 150, y: 310, w: 9,  h: 20, a: 0,   nome: "Si♭ lateral" },
-    fasAgudo:    { f: "p", x: 164, y: 310, w: 9,  h: 18, a: 0,   nome: "Fá♯ agudo" },
+    fasAgudo:    { f: "p", x: 138, y: 310, w: 9,  h: 18, a: 0,   nome: "Fá♯ agudo" },
     k4:          { f: "c", x: 110, y: 330, r: 13, nome: "4 (Fá)" },
     k5:          { f: "c", x: 110, y: 366, r: 13, nome: "5 (Mi)" },
     fasAlt:      { f: "c", x: 133, y: 385, r: 5,  nome: "Fá♯ alternativo" },
