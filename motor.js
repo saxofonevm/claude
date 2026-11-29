@@ -92,6 +92,16 @@
   function telaAcesa(dono, sim) { if (sim) donos.add(dono); else donos.delete(dono); sincronizarTrava(); }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && donos.size) sincronizarTrava(); });
 
+  // ---------- Um som por vez ----------
+  // Cada ferramenta que toca (metrônomo, Ouça · Cante · Toque, Fatiador, Dedilhado, banda, pulso)
+  // avisa aqui ao dar play, com a função que a faz parar. As outras que estavam tocando param sozinhas.
+  const sons = new Map();
+  function assumirSom(dono, parar) {
+    for (const [d, f] of [...sons]) if (d !== dono) { sons.delete(d); try { f(); } catch { /* segue */ } }
+    if (parar) sons.set(dono, parar);
+  }
+  function soltarSom(dono) { sons.delete(dono); }
+
   // ---------- Sax virtual (gravações FluidR3_GM, em rit/samples) ----------
   const ARQ = { alto: "saxA", tenor: "saxT", soprano: "saxS" };
   const bancos = {}, carregando = {};
@@ -139,5 +149,5 @@
     return true;
   }
 
-  raiz.NaipeMotor = { contexto, liberar, canal, clique, telaAcesa, carregarSax, notaSax, notas, ADIANTE: 0.12, INTERVALO: 25, agora: () => (ctx ? ctx.currentTime : 0) };
+  raiz.NaipeMotor = { contexto, liberar, canal, clique, telaAcesa, assumirSom, soltarSom, carregarSax, notaSax, notas, ADIANTE: 0.12, INTERVALO: 25, agora: () => (ctx ? ctx.currentTime : 0) };
 })(typeof window !== "undefined" ? window : globalThis);

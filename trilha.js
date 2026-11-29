@@ -1724,8 +1724,9 @@
   // ---------- Pulso (metrônomo das lições) ----------
   const bpmAtual = () => Math.min(208, Math.max(40, Number(prog.bpm) || 60));
   const pulso = { t: 0, prox: 0, n: 0 };
-  function pararPulso() { clearInterval(pulso.t); pulso.t = 0; const b = $("#tr-pulso-liga"); if (b) { b.textContent = "▶ Ouvir o pulso"; b.classList.remove("ativo"); } }
+  function pararPulso() { if (window.NaipeMotor) window.NaipeMotor.soltarSom("pulso"); clearInterval(pulso.t); pulso.t = 0; const b = $("#tr-pulso-liga"); if (b) { b.textContent = "▶ Ouvir o pulso"; b.classList.remove("ativo"); } }
   function ligarPulso() {
+    if (window.NaipeMotor) window.NaipeMotor.assumirSom("pulso", pararPulso);
     const a = audio(); pulso.prox = a.currentTime + 0.12; pulso.n = 0;
     pulso.t = setInterval(() => {
       const bt = 60 / bpmAtual();

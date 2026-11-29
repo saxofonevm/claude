@@ -904,13 +904,15 @@
   // (pasta rit/, aberto num quadro dentro da aba).
   const quadroRit = () => document.querySelector(".rit-quadro");
   // Para o som do naipe rit (ao ligar o metrônomo ou a rádio)
-  const pararBase = () => { const f = quadroRit(); try { if (f) f.contentWindow.postMessage({ naipe: "parar" }, location.origin); } catch {} };
+  // (vale para o naipe rit da aba e para a banda aberta por cima, no Treino, no Fatiador e nas Notas-alvo)
+  const pararBase = () => [quadroRit(), document.getElementById("banda-quadro")].forEach(f => { try { if (f && f.contentWindow) f.contentWindow.postMessage({ naipe: "parar" }, location.origin); } catch {} });
   // Ao sair da aba, fecha o naipe rit
   const fecharRit = () => { const f = quadroRit(); if (f) f.remove(); document.body.classList.remove("com-rit"); };
   window.addEventListener("message", ev => {
     if (ev.origin !== location.origin || !ev.data || ev.data.naipeRit !== "tocar") return;
     if (radio.tocando || radio.carregando) pausarRadio();
     if (met.tocando) pararMetronomo();
+    if (window.NaipeMotor) window.NaipeMotor.assumirSom("banda", pararBase);
   });
 
   // Favoritos e "Em estudo" nos play-alongs (guardados no aparelho)
@@ -1495,6 +1497,7 @@
 
   function tocarMetronomo() {
     pararBase();
+    if (window.NaipeMotor) window.NaipeMotor.assumirSom("metronomo", pararMetronomo);
     try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
     const a = elementoMetronomo();
     met.tocando = true;
@@ -1531,6 +1534,7 @@
         estado.metronomo.bpm !== estado.andamentos[met.exId]) salvarAndamento(met.exId, estado.metronomo.bpm, true);
     met.inicioToque = 0;
     met.tocando = false;
+    if (window.NaipeMotor) window.NaipeMotor.soltarSom("metronomo");
     clearTimeout(refazerT);
     if (audioMet) { met.trocando = true; try { audioMet.pause(); } catch {} met.trocando = false; }
     try { if ("mediaSession" in navigator) navigator.mediaSession.metadata = null; } catch {}

@@ -89,7 +89,7 @@
   }
   async function tocar() {
     if (tocando) return;
-    tocando = true; pintarPassagem("Carregando o sax…");
+    tocando = true; if (MT()) MT().assumirSom("dedilhado", pausar); pintarPassagem("Carregando o sax…");
     if (!(await prepararAudio()) || !tocando) { tocando = false; pintarPassagem(); return; }
     fila = []; passo = 0; contagem = 0;
     proxima = ctx.currentTime + 0.1;
@@ -101,6 +101,7 @@
   }
   function pausar() {
     tocando = false;
+    if (MT()) MT().soltarSom("dedilhado");
     clearInterval(relogio); relogio = null; fila = [];
     if (canalSax && ctx) { const c = canalSax; c.gain.setTargetAtTime(0, ctx.currentTime, 0.02); setTimeout(() => c.disconnect(), 200); canalSax = null; }
     if (MT() && !gravando) MT().telaAcesa("dedilhado", false);

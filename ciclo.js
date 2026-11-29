@@ -106,7 +106,7 @@
     if (!canalClique) canalClique = M.canal(cfg.volClique);
     canalSax = M.canal(cfg.volSax); // um canal novo a cada play: ao pausar, o anterior é desligado
     const f = frase(); if (!f) return;
-    tocando = true; pintar("Carregando o sax…");
+    tocando = true; M.assumirSom("ciclo", pausar); pintar("Carregando o sax…");
     try { await M.carregarSax(sax()); } catch { tocando = false; app() && app().avisar("Não foi possível carregar o som do sax. Confira a internet."); pintar(); return; }
     if (!tocando) return;
     lerFrase(); fila = []; notasPendentes = [];
@@ -126,6 +126,7 @@
   function pausar() {
     if (tocando && cfg.subir && maxAlcancado) { cfg.ultima[frase().id] = maxAlcancado; guardar(); }
     tocando = false;
+    if (MT()) MT().soltarSom("ciclo");
     clearInterval(relogio); relogio = null; fila = [];
     tela = { ...tela, fase: null, contagem: false, nota: -1 };
     if (MT()) MT().telaAcesa("ciclo", false);
@@ -315,4 +316,6 @@
   const frasePara = pilar => { const l = FRASES || []; return (l.find(f => f.pilar === pilar) || l[0] || { id: "f01" }).id; };
 
   window.NaipeCiclo = { render, parar: pausar, frasePara, estado: () => ({ tocando, ...tela, bpm, frase: cfg.frase, sax: sax(), fases: fases() }) };
+  // O app abriu direto num exercício: a tela foi montada antes deste arquivo, então desenha de novo com o botão do ciclo
+  if (/^#\/ex\//.test(location.hash) && app()) carregarFrases().then(() => app().atualizar());
 })();

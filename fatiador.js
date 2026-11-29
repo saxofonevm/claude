@@ -80,6 +80,7 @@
   function tocar() {
     if (!liberarAudio()) { app() && app().avisar("Este navegador não tem suporte a áudio."); return; }
     tocando = true; fila = [];
+    MT.assumirSom("fatiador", pausar);
     agendado = { fase: "contagem", beat: 0, compasso: 0, volta: 0 };
     proxima = ctx.currentTime + 0.08;
     agendar();
@@ -91,6 +92,7 @@
   function pausar() {
     if (tocando) registrarProgresso();
     tocando = false;
+    MT.soltarSom("fatiador");
     clearInterval(relogio); relogio = null; fila = [];
     tela = { ...tela, fase: "parado", beat: -1 };
     manterTelaAcesa(false);
