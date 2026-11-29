@@ -2495,3 +2495,26 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .cic-check { display: flex; align-items: center; gap: 10px; font-size: .95rem; min-height: 32px; }
 .cic-check input { width: 22px; height: 22px; accent-color: #e9c46a; }
 @media (max-height: 700px) { .cic-palavra { font-size: 3.4rem; } .cic-palco { gap: 8px; padding: 12px; } }
+.cic-ciclo.chegou { color: #f6d27a; }
+.cic-subida { margin: -4px 0 0 32px; display: flex; flex-direction: column; gap: 8px; }
+.cic-subida .mudo { margin: 0; font-size: .85rem; }
+.cic-subida output { min-width: 4.5ch; text-align: center; font-weight: 800; color: var(--brass-soft); }
+.cic-retomar { align-self: flex-start; min-height: 40px; }
+
+/* Ouça · Cante · Toque: modo gravação */
+.ciclo .fat-gravar-btn { margin-top: 4px; }
+.cic-sair, .cic-dica { display: none; }
+.ciclo.gravacao { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: radial-gradient(90% 60% at 50% 40%, #163d2d 0%, #0b2219 55%, #07160f 100%); }
+.ciclo.gravacao > :not(.cic-palco) { display: none !important; }
+.ciclo.gravacao .cic-palco { margin: 0; width: 100%; height: 100%; justify-content: center; gap: 4vh; background: radial-gradient(70% 50% at 50% 42%, color-mix(in srgb, var(--cic) 22%, transparent), transparent 70%); box-shadow: none; border-radius: 0; padding: 8vh 8vw; }
+.ciclo.gravacao .cic-play, .ciclo.gravacao .fat-gravar-btn { display: none; }
+.ciclo.gravacao .cic-palavra { font-size: min(24vw, 16vh); }
+.ciclo.gravacao .cic-acao { font-size: min(5.5vw, 3.2vh); }
+.ciclo.gravacao .cic-ciclo { font-size: min(4.5vw, 2.6vh); }
+.ciclo.gravacao .cic-barra { height: 16px; max-width: 80vw; }
+.ciclo.gravacao .cic-f { font-size: min(3.6vw, 2vh); padding: 6px 14px; }
+.ciclo.gravacao .cic-sair { display: flex; position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; align-items: center; justify-content: center; font-size: 1.6rem; color: #e9e2cf; background: rgb(255 255 255 / .06); opacity: .35; cursor: pointer; }
+.ciclo.gravacao .cic-dica { display: flex; position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); left: 0; right: 0; justify-content: center; margin: 0; font-size: .9rem; color: #e9e2cf; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.ciclo.gravacao .cic-dica.visivel { opacity: .7; }
+.btn-ciclo { margin-top: 10px; }

@@ -1154,6 +1154,7 @@
         ${ex.passos?.length ? `<div class="cartao">
           <h2>${icone("nota")}Como fazer</h2>
           <ol class="passos">${ex.passos.map(p => `<li><span>${escapar(p)}</span></li>`).join("")}</ol>
+          ${CICLO_EX.has(id) && window.NaipeCiclo ? `<a class="btn largo btn-ciclo" href="#/ciclo/${encodeURIComponent(window.NaipeCiclo.frasePara(raiz.id))}">🎶 Treinar com Ouça · Cante · Toque</a>` : ""}
           ${ex.guia ? htmlGuiaEscalas(ex.guia) : ""}
           ${(ex.secoes || []).map(sc => `<section class="ex-secao"><h3>${escapar(sc.titulo)}</h3>${sc.itens ? `<ul>${sc.itens.map(i => `<li>${escapar(i)}</li>`).join("")}</ul>` : ""}${sc.texto ? `<p class="mudo">${escapar(sc.texto)}</p>` : ""}</section>`).join("")}
           ${(ex.partituras || []).map(pt => `<figure class="tb-partitura"><a href="${escapar(pt.src)}" target="_blank" rel="noopener" aria-label="Ampliar a partitura"><img src="${escapar(pt.src)}" alt="Exemplo em partitura: ${escapar(ex.titulo)}" loading="lazy"></a>${pt.legenda ? `<figcaption>${escapar(pt.legenda)}</figcaption>` : ""}</figure>`).join("")}
@@ -1242,6 +1243,9 @@
     ev.preventDefault();
     salvarAndamento(rotaAtual.id, Number($("#inp-andamento").value));
   });
+
+  // Exercícios em que o aluno canta a frase antes de tocar: ganham o botão do Ouça · Cante · Toque
+  const CICLO_EX = new Set(["esc-06", "esc-07", "rit-03", "rit-04", "rit-06", "mel-01", "mel-03", "mel-07", "mel-04", "art-08"]);
 
   // Botão "Fatiar": abre o Fatiador por cima, já com o andamento alvo (fatiador.js)
   function botaoFatiar(chave, titulo, alvo) {
