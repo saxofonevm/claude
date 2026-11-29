@@ -50,11 +50,14 @@
       x += 12;
     });
     const largura = x;
+    const lim = { min: TOPO - 14, max: TOPO + 4 * ESP + 14 }; // a pauta com folga
+    const marca = (...ys) => ys.forEach(y => { lim.min = Math.min(lim.min, y); lim.max = Math.max(lim.max, y); });
     // linhas suplementares, acidentes, cabeças e pontos
     cabecas.forEach(c => {
       for (let q = 28; q >= c.p; q -= 2) if (q <= 28) partes.push(`<line class="pt-sup" x1="${c.x - 9}" x2="${c.x + 9}" y1="${yDe(q)}" y2="${yDe(q)}"/>`);
       for (let q = 40; q <= c.p; q += 2) partes.push(`<line class="pt-sup" x1="${c.x - 9}" x2="${c.x + 9}" y1="${yDe(q)}" y2="${yDe(q)}"/>`);
       if (c.ac) partes.push(`<text class="pt-ac" x="${c.x - 15}" y="${c.y + 5}">${SIMB[c.ac]}</text>`);
+      marca(c.y - 8, c.y + 8, c.ac ? c.y - 12 : c.y);
       const oca = c.f.base >= 2;
       partes.push(`<ellipse class="pt-cabeca${oca ? " oca" : ""}${c.e.idx === destaque ? " ativa" : ""}" data-i="${c.e.idx}" cx="${c.x}" cy="${c.y}" rx="6.2" ry="4.4" transform="rotate(-20 ${c.x} ${c.y})"/>`);
       if (c.f.ponto) partes.push(`<circle class="pt-ponto" cx="${c.x + 11}" cy="${c.p % 2 === 0 ? c.y - 4 : c.y}" r="1.8"/>`);
@@ -74,6 +77,7 @@
       if (g.itens.length === 1 || !g.curto) {
         g.itens.forEach(c => {
           const fim = sobe ? c.y - 34 : c.y + 34;
+          marca(fim + (sobe ? -4 : 4));
           partes.push(`<line class="pt-haste" x1="${c.x + dx}" y1="${c.y}" x2="${c.x + dx}" y2="${fim}"/>`);
           if (c.f.base <= 0.5) {
             const n = c.f.base === 0.25 ? 2 : 1;
@@ -83,6 +87,7 @@
         return;
       }
       const ext = sobe ? Math.min(...g.itens.map(c => c.y)) - 30 : Math.max(...g.itens.map(c => c.y)) + 30;
+      marca(ext + (sobe ? -10 : 10));
       g.itens.forEach(c => partes.push(`<line class="pt-haste" x1="${c.x + dx}" y1="${c.y}" x2="${c.x + dx}" y2="${ext}"/>`));
       const x0 = g.itens[0].x + dx, x1 = g.itens[g.itens.length - 1].x + dx;
       partes.push(`<line class="pt-ligacao" x1="${x0}" y1="${ext}" x2="${x1}" y2="${ext}"/>`);
@@ -100,7 +105,7 @@
     const linhasPauta = [0, 1, 2, 3, 4].map(i => `<line x1="4" x2="${largura}" y1="${TOPO + i * ESP}" y2="${TOPO + i * ESP}"/>`).join("");
     const form = formula ? `<text class="pt-formula" x="44" y="${TOPO + 17}">${beats}</text><text class="pt-formula" x="44" y="${TOPO + 37}">4</text>` : "";
     const svg = `<g class="pt-linhas">${linhasPauta}</g><path class="pt-clave" transform="translate(10 13.5) scale(1.42)" d="${CLAVE}"/>${form}<g class="pt-notas">${partes.join("")}</g>`;
-    return { svg, largura };
+    return { svg, largura, lim };
   }
 
   // Partitura inteira: até 2 compassos por linha. eventos = lerNotas(...).eventos
@@ -112,8 +117,12 @@
     const linhas = [];
     for (let i = 0; i < comp.length; i += porLinha) linhas.push(linha(comp.slice(i, i + porLinha), beats, { formula: i === 0, destaque: opcoes.destaque }));
     const larg = Math.max(...linhas.map(l => l.largura));
+    // altura de cada linha: do ponto mais alto ao mais baixo desenhado (notas agudas e graves não são cortadas)
     // escala fixa: frases curtas não ficam gigantes (no máximo ~1 px por unidade)
-    return linhas.map(l => `<svg class="pt-pauta" viewBox="0 6 ${larg + 4} 92" style="width:${Math.round((larg + 4) * 0.86)}px;max-width:100%" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Partitura">${l.svg}</svg>`).join("");
+    return linhas.map(l => {
+      const y0 = Math.floor(l.lim.min - 4), alt = Math.ceil(l.lim.max - l.lim.min + 8);
+      return `<svg class="pt-pauta" viewBox="0 ${y0} ${larg + 4} ${alt}" style="width:${Math.round((larg + 4) * 0.86)}px;max-width:100%" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Partitura">${l.svg}</svg>`;
+    }).join("");
   }
 
   window.NaipePauta = { partitura };

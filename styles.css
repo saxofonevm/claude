@@ -2451,7 +2451,7 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 
 /* ---------- Partitura desenhada (pauta.js) ---------- */
 .pt-papel { background: #fbf8f1; border-radius: 12px; padding: 6px 8px; color: #1d1a14; }
-.pt-pauta { display: block; width: 100%; height: auto; max-height: 110px; }
+.pt-pauta { display: block; width: 100%; height: auto; }
 .pt-linhas line { stroke: #3b352a; stroke-width: 1; }
 .pt-clave { fill: #1d1a14; }
 .pt-formula { font: 800 19px/1 Georgia, "Times New Roman", serif; fill: #1d1a14; }
