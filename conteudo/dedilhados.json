@@ -20,7 +20,7 @@
             "doGrave"
           ],
           "quando": "A nota mais grave do sax. Mínimo esquerdo na chave do Si♭ grave e mínimo direito na chave do Dó grave.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -41,7 +41,7 @@
             "doGrave"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -61,7 +61,7 @@
             "doGrave"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -82,7 +82,7 @@
             "doGrave"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -101,7 +101,7 @@
             "k6"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -121,7 +121,7 @@
             "mibGrave"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -139,7 +139,7 @@
             "k5"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -156,7 +156,7 @@
             "k4"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -173,18 +173,7 @@
             "k5"
           ],
           "quando": "",
-          "revisado": false
-        },
-        {
-          "nome": "Alternativo 1",
-          "chaves": [
-            "k1",
-            "k2",
-            "k3",
-            "fasAlt"
-          ],
-          "quando": "Fá♯ alternativo: para trinados e passagens rápidas entre Fá e Fá♯.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -200,7 +189,7 @@
             "k3"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -217,7 +206,7 @@
             "solSust"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -232,7 +221,7 @@
             "k2"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -247,7 +236,7 @@
             "bis"
           ],
           "quando": "Si♭ (ou Lá♯) de bis: dedo 1 + a chavinha pequena logo abaixo dele. O mais usado em tons de bemol, quando não há Si natural por perto.",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 1",
@@ -257,7 +246,7 @@
             "sibLat"
           ],
           "quando": "Si♭ (ou Lá♯) de chave lateral: dedos do Lá + chave lateral. Em escalas cromáticas e quando vem do Si ou vai para o Si.",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 2",
@@ -266,7 +255,7 @@
             "k4"
           ],
           "quando": "Si♭ \"1 e 1\": em passagens com Fá, Sol e Lá, sem tirar os dedos.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -280,7 +269,7 @@
             "k1"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -294,7 +283,7 @@
             "k2"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 1",
@@ -303,7 +292,7 @@
             "doLat"
           ],
           "quando": "Dó de chave lateral: em trinados e passagens rápidas entre Si e Dó.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -315,7 +304,7 @@
           "nome": "Padrão",
           "chaves": [],
           "quando": "Todas as chaves abertas. A nota que mais desafina: confira no afinador.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -335,7 +324,7 @@
             "k6"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -356,7 +345,7 @@
             "mibGrave"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -375,7 +364,7 @@
             "k5"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -393,7 +382,7 @@
             "k4"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -411,7 +400,7 @@
             "k5"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 1",
@@ -423,7 +412,7 @@
             "fasAlt"
           ],
           "quando": "Fá♯ alternativo: para trinados entre Fá e Fá♯.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -440,7 +429,7 @@
             "k3"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -458,7 +447,7 @@
             "solSust"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -474,7 +463,7 @@
             "k2"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -490,7 +479,7 @@
             "bis"
           ],
           "quando": "Si♭ (ou Lá♯) de bis, como na região média.",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 1",
@@ -501,7 +490,7 @@
             "sibLat"
           ],
           "quando": "Si♭ (ou Lá♯) de chave lateral, como na região média: dedos do Lá + chave lateral.",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 2",
@@ -511,7 +500,7 @@
             "k4"
           ],
           "quando": "Si♭ \"1 e 1\", como na região média.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -526,7 +515,7 @@
             "k1"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -541,7 +530,7 @@
             "k2"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 1",
@@ -551,7 +540,7 @@
             "doLat"
           ],
           "quando": "Dó de chave lateral: em trinados e passagens rápidas entre Si e Dó.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -565,7 +554,7 @@
             "oitava"
           ],
           "quando": "Só a chave de oitava.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -596,7 +585,7 @@
             "palmMib"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -630,7 +619,7 @@
             "palmFa"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 1",
@@ -640,7 +629,7 @@
             "k1"
           ],
           "quando": "Fá de frente: em passagens rápidas, sem levar a mão às chaves de palma.",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -658,17 +647,17 @@
             "fasAgudo"
           ],
           "quando": "Com as 3 Marias (as três chaves de palma) e a chavinha do Fá♯ agudo, ao lado das laterais. Só nos saxes que têm essa chave.",
-          "revisado": false
+          "revisado": true
         },
         {
           "nome": "Alternativo 1",
           "chaves": [
             "oitava",
             "frenteFa",
-            "k1",
-            "k3"
+            "k3",
+            "sibLat"
           ],
-          "quando": "Sem a chave de Fá♯ agudo: para saxes que não têm essa chave.",
+          "quando": "Sem a chave de Fá♯ agudo: chave de oitava, Fá de frente (acima do 1), dedo 3 e a chave lateral do Si♭/Lá♯.",
           "revisado": false
         }
       ]

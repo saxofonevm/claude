@@ -1,14 +1,15 @@
 // Desenho do saxofone com todas as chaves (SVG), para o Dedilhado na tela.
 // As chaves acesas (em dourado) vêm de conteudo/dedilhados.json. Também roda no Node (verificador).
-// Posição das chaves como nos diagramas dos métodos: mão esquerda em cima, direita embaixo,
-// mesinha à esquerda, laterais à direita, 3 Marias (palma) no alto à esquerda.
+// Sax visto de frente (como nos diagramas dos métodos): mão esquerda em cima, direita embaixo,
+// mesinha à direita, laterais à esquerda, 3 Marias no alto à direita (Ré embaixo, Mi♭ no meio, Fá em cima).
+// As coordenadas abaixo são do desenho antes de espelhar; o svg() espelha tudo na hora de desenhar.
 (function (raiz) {
   "use strict";
   // Cada chave: forma (c = círculo com pérola, p = espátula), posição, tamanho e o nome para o aluno.
   const CHAVES = {
     oitava:      { f: "c", x: 50,  y: 132, r: 9,  nome: "Chave de oitava (polegar)" },
-    palmRe:      { f: "p", x: 66,  y: 70,  w: 24, h: 11, a: -35, nome: "Ré de palma (3 Marias)" },
-    palmMib:     { f: "p", x: 60,  y: 92,  w: 24, h: 11, a: -20, nome: "Mi♭ de palma (3 Marias)" },
+    palmRe:      { f: "p", x: 60,  y: 92,  w: 24, h: 11, a: -20, nome: "Ré de palma (3 Marias)" },
+    palmMib:     { f: "p", x: 66,  y: 70,  w: 24, h: 11, a: -35, nome: "Mi♭ de palma (3 Marias)" },
     palmFa:      { f: "p", x: 82,  y: 52,  w: 20, h: 10, a: -50, nome: "Fá de palma (3 Marias)" },
     frenteFa:    { f: "p", x: 111, y: 100, w: 20, h: 9,  a: 0,   nome: "Fá de frente" },
     k1:          { f: "c", x: 111, y: 126, r: 12, nome: "1 (Si)" },
@@ -89,13 +90,13 @@
     const on = new Set(acesas || []);
     const partes = Object.entries(CHAVES).map(([id, k]) => forma(id, k, on.has(id))).join("");
     const rot = opcoes.rotulos ? `<g class="dd-rotulos">
-      <text x="31" y="136" text-anchor="end">8</text>
-      <text x="134" y="130">1</text><text x="134" y="172">2</text><text x="134" y="206">3</text>
-      <text x="88" y="334" text-anchor="end">4</text><text x="88" y="368" text-anchor="end">5</text><text x="88" y="402" text-anchor="end">6</text>
-      <text x="14" y="114">3 Marias</text><text x="138" y="244">laterais</text><text x="38" y="296">mesinha</text>
+      <text x="188" y="136">8</text>
+      <text x="82" y="130" text-anchor="end">1</text><text x="82" y="172" text-anchor="end">2</text><text x="82" y="206" text-anchor="end">3</text>
+      <text x="128" y="334">4</text><text x="128" y="368">5</text><text x="128" y="402">6</text>
+      <text x="212" y="114" text-anchor="end">3 Marias</text><text x="78" y="244" text-anchor="end">laterais</text><text x="134" y="296">mesinha</text>
     </g>` : "";
     return `<svg class="dd-sax" viewBox="0 0 216 496" role="img" aria-label="Dedilhado no saxofone">
-      ${DEFS}${CORPO}${rot}${partes}</svg>`;
+      ${DEFS}<g transform="translate(216 0) scale(-1 1)">${CORPO}${partes}</g>${rot}</svg>`;
   }
 
   const api = { CHAVES, svg };
