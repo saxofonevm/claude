@@ -113,7 +113,9 @@
     const comp = []; let atual = [], soma = 0;
     eventos.forEach((e, i) => { atual.push({ ...e, idx: i }); soma += e.dur; if (soma >= beats - 1e-6) { comp.push(atual); atual = []; soma = 0; } });
     if (atual.length) comp.push(atual);
-    const porLinha = comp.length > 2 ? 2 : comp.length;
+    // compassos cheios (muitas notas, como semicolcheias) vão um por linha, para não ficarem miúdos
+    const cheio = comp.some(c => c.length > 9);
+    const porLinha = cheio ? 1 : comp.length > 2 ? 2 : comp.length;
     const linhas = [];
     for (let i = 0; i < comp.length; i += porLinha) linhas.push(linha(comp.slice(i, i + porLinha), beats, { formula: i === 0, destaque: opcoes.destaque }));
     const larg = Math.max(...linhas.map(l => l.largura));

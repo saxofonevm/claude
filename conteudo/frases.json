@@ -4,6 +4,7 @@
     {
       "id": "f01",
       "titulo": "Escala com salto",
+      "nivel": 1,
       "pilar": "melodia",
       "compasso": "4/4",
       "compassos": 2,
@@ -12,8 +13,119 @@
       "dica": "Sobe pela escala de Sol, salta e volta descendo. Cante os nomes das notas."
     },
     {
+      "id": "f06",
+      "titulo": "Frase longa de balada",
+      "nivel": 1,
+      "pilar": "dinamica",
+      "compasso": "4/4",
+      "compassos": 4,
+      "bpm": 66,
+      "notas": "E5/2 D5/4 C5/4 | B4/2. G4/4 | A4/4 B4/4 C5/4 E5/4 | D5/1",
+      "dica": "Cresça até o terceiro compasso e diminua na nota longa do final."
+    },
+    {
+      "id": "f08",
+      "titulo": "Pergunta e resposta",
+      "nivel": 1,
+      "pilar": "escuta",
+      "compasso": "4/4",
+      "compassos": 4,
+      "bpm": 84,
+      "notas": "G4/4 B4/4 D5/2 | C5/4 B4/8 A4/8 G4/2 | A4/4 C5/4 E5/2 | D5/8 C5/8 B4/8 A4/8 G4/2",
+      "dica": "Dois compassos perguntam, dois respondem. Repare onde a frase respira."
+    },
+    {
+      "id": "f09",
+      "titulo": "Três notas",
+      "nivel": 1,
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 70,
+      "notas": "G4/4 A4/4 B4/2 | A4/4 G4/4 G4/2",
+      "dica": "Só Sol, Lá e Si. Cante devagar, com o som bem ligado."
+    },
+    {
+      "id": "f10",
+      "titulo": "Descendo devagar",
+      "nivel": 1,
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 70,
+      "notas": "E5/4 D5/4 C5/4 B4/4 | A4/4 G4/4 G4/2",
+      "dica": "Desce a escala de Dó nota a nota e termina no Sol."
+    },
+    {
+      "id": "f11",
+      "titulo": "Pergunta curta",
+      "nivel": 1,
+      "pilar": "escuta",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 72,
+      "notas": "C5/4 D5/4 E5/2 | D5/4 C5/4 D5/2",
+      "dica": "O primeiro compasso pergunta, o segundo responde."
+    },
+    {
+      "id": "f12",
+      "titulo": "Colcheias na escala",
+      "nivel": 1,
+      "pilar": "ritmo",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 72,
+      "notas": "G4/8 A4/8 B4/8 C5/8 D5/2 | C5/8 B4/8 A4/8 B4/8 G4/2",
+      "dica": "Quatro colcheias iguais e uma nota longa. Conte \"1 e 2 e\"."
+    },
+    {
+      "id": "f13",
+      "titulo": "Valsinha",
+      "nivel": 1,
+      "pilar": "melodia",
+      "compasso": "3/4",
+      "compassos": 2,
+      "bpm": 84,
+      "notas": "G4/2 B4/4 | D5/2.",
+      "dica": "Compasso de três: o 1 é o mais forte."
+    },
+    {
+      "id": "f14",
+      "titulo": "Nota longa e resposta",
+      "nivel": 1,
+      "pilar": "dinamica",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 66,
+      "notas": "D5/1 | C5/4 B4/4 A4/2",
+      "dica": "Segure o Ré inteiro com o som firme até o fim."
+    },
+    {
+      "id": "f15",
+      "titulo": "Ligado em Fá",
+      "nivel": 1,
+      "pilar": "articulacao",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 72,
+      "notas": "F4/4 G4/4 A4/4 Bb4/4 | C5/2 A4/2",
+      "dica": "Tudo ligado, sem a língua no meio. Atenção ao Si bemol."
+    },
+    {
+      "id": "f16",
+      "titulo": "Ritmo de marcha",
+      "nivel": 1,
+      "pilar": "ritmo",
+      "compasso": "2/4",
+      "compassos": 2,
+      "bpm": 92,
+      "notas": "C5/8 C5/8 E5/4 | D5/8 D5/8 C5/4",
+      "dica": "Duas colcheias e uma semínima, como uma marcha."
+    },
+    {
       "id": "f02",
       "titulo": "Arpejo que canta",
+      "nivel": 2,
       "pilar": "melodia",
       "compasso": "4/4",
       "compassos": 2,
@@ -24,6 +136,7 @@
     {
       "id": "f03",
       "titulo": "Síncope do samba",
+      "nivel": 2,
       "pilar": "ritmo",
       "compasso": "2/4",
       "compassos": 2,
@@ -34,6 +147,7 @@
     {
       "id": "f04",
       "titulo": "Frase de baião",
+      "nivel": 2,
       "pilar": "ritmo",
       "compasso": "2/4",
       "compassos": 2,
@@ -42,28 +156,9 @@
       "dica": "A célula do baião (pontuada e semicolcheia) na melodia."
     },
     {
-      "id": "f05",
-      "titulo": "Frase de choro",
-      "pilar": "articulacao",
-      "compasso": "2/4",
-      "compassos": 2,
-      "bpm": 66,
-      "notas": "D5/16 E5/16 F5/16 A5/16 D6/8 C6/8 | A5/16 G5/16 F5/16 E5/16 D5/4",
-      "dica": "Semicolcheias leves e destacadas, sem cortar o ar."
-    },
-    {
-      "id": "f06",
-      "titulo": "Frase longa de balada",
-      "pilar": "dinamica",
-      "compasso": "4/4",
-      "compassos": 4,
-      "bpm": 66,
-      "notas": "E5/2 D5/4 C5/4 | B4/2. G4/4 | A4/4 B4/4 C5/4 E5/4 | D5/1",
-      "dica": "Cresça até o terceiro compasso e diminua na nota longa do final."
-    },
-    {
       "id": "f07",
       "titulo": "Blues em Fá",
+      "nivel": 2,
       "pilar": "ornamentos",
       "compasso": "4/4",
       "compassos": 2,
@@ -72,14 +167,202 @@
       "dica": "Escala blues. Depois de cantar, toque com um bend na nota mais aguda."
     },
     {
-      "id": "f08",
-      "titulo": "Pergunta e resposta",
+      "id": "f17",
+      "titulo": "Pontuada e síncope",
+      "nivel": 2,
+      "pilar": "ritmo",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 84,
+      "notas": "G4/4. A4/8 B4/4 G4/4 | C5/8 B4/4 A4/8 G4/2",
+      "dica": "A semínima pontuada e a síncope do segundo compasso."
+    },
+    {
+      "id": "f18",
+      "titulo": "Arpejo de Fá",
+      "nivel": 2,
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 80,
+      "notas": "F4/8 A4/8 C5/8 F5/8 E5/4 C5/4 | D5/8 Bb4/8 G4/8 E4/8 F4/2",
+      "dica": "Sobe o arpejo de Fá maior e volta passando pelo de Sol menor."
+    },
+    {
+      "id": "f19",
+      "titulo": "Bossa em Ré menor",
+      "nivel": 2,
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 92,
+      "notas": "D5/4. F5/8 E5/4 D5/4 | C#5/8 D5/8 E5/8 A4/8 D5/2",
+      "dica": "O Dó sustenido puxa para o Ré: é a sensível da escala menor."
+    },
+    {
+      "id": "f20",
+      "titulo": "Xote",
+      "nivel": 2,
+      "pilar": "ritmo",
+      "compasso": "2/4",
+      "compassos": 2,
+      "bpm": 76,
+      "notas": "E5/8 D5/16 C5/16 D5/8 E5/8 | G5/8. E5/16 D5/4",
+      "dica": "Balanço do xote: as semicolcheias leves, o Sol bem marcado."
+    },
+    {
+      "id": "f21",
+      "titulo": "Aproximação cromática",
+      "nivel": 2,
+      "pilar": "ornamentos",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 88,
+      "notas": "B4/8 C5/8 C#5/8 D5/8 G5/4 F#5/8 G5/8 | E5/8 D5/8 B4/8 A#4/8 B4/2",
+      "dica": "Chegue nas notas importantes pelo meio tom de baixo."
+    },
+    {
+      "id": "f22",
+      "titulo": "Frase de blues",
+      "nivel": 2,
+      "pilar": "articulacao",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 92,
+      "notas": "C5/8 Eb5/8 F5/8 F#5/8 G5/4 Bb5/4 | G5/8 F5/8 Eb5/8 C5/8 C5/2",
+      "dica": "Escala blues de Dó. Ligue o contratempo ao tempo, como no jazz."
+    },
+    {
+      "id": "f23",
+      "titulo": "Terças",
+      "nivel": 2,
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 84,
+      "notas": "C5/8 E5/8 D5/8 F5/8 E5/8 G5/8 F5/8 A5/8 | G5/4 E5/4 C5/2",
+      "dica": "A escala de Dó em terças: cante cada intervalo."
+    },
+    {
+      "id": "f24",
+      "titulo": "Balada em Mi bemol",
+      "nivel": 2,
+      "pilar": "dinamica",
+      "compasso": "4/4",
+      "compassos": 4,
+      "bpm": 69,
+      "notas": "Bb4/4 Eb5/4 G5/4. F5/8 | Eb5/2 C5/2 | D5/4 F5/4 Bb5/4. Ab5/8 | G5/1",
+      "dica": "Frase longa: respire só no fim do segundo compasso."
+    },
+    {
+      "id": "f25",
+      "titulo": "Pergunta e resposta em Lá menor",
+      "nivel": 2,
       "pilar": "escuta",
       "compasso": "4/4",
       "compassos": 4,
       "bpm": 84,
-      "notas": "G4/4 B4/4 D5/2 | C5/4 B4/8 A4/8 G4/2 | A4/4 C5/4 E5/2 | D5/8 C5/8 B4/8 A4/8 G4/2",
-      "dica": "Dois compassos perguntam, dois respondem. Repare onde a frase respira."
+      "notas": "A4/4 C5/4 E5/2 | D5/8 C5/8 B4/8 C5/8 A4/2 | B4/4 D5/4 F5/2 | E5/8 D5/8 C5/8 B4/8 A4/2",
+      "dica": "A resposta repete o desenho da pergunta um tom acima."
+    },
+    {
+      "id": "f05",
+      "titulo": "Frase de choro",
+      "nivel": 3,
+      "pilar": "articulacao",
+      "compasso": "2/4",
+      "compassos": 2,
+      "bpm": 66,
+      "notas": "D5/16 E5/16 F5/16 A5/16 D6/8 C6/8 | A5/16 G5/16 F5/16 E5/16 D5/4",
+      "dica": "Semicolcheias leves e destacadas, sem cortar o ar."
+    },
+    {
+      "id": "f26",
+      "titulo": "Linha de bebop",
+      "nivel": 3,
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 120,
+      "notas": "D5/8 E5/8 F5/8 F#5/8 G5/8 B5/8 A5/8 G5/8 | F5/8 E5/8 Eb5/8 D5/8 C5/8 B4/8 C5/4",
+      "dica": "Colcheias corridas com cromatismo. Toque com swing."
+    },
+    {
+      "id": "f27",
+      "titulo": "Choro em semicolcheias",
+      "nivel": 3,
+      "pilar": "articulacao",
+      "compasso": "2/4",
+      "compassos": 2,
+      "bpm": 76,
+      "notas": "G4/16 B4/16 D5/16 G5/16 F#5/16 E5/16 D5/16 C5/16 | B4/16 C5/16 D5/16 B4/16 G4/8 p/8",
+      "dica": "Arpejo de Sol e escala descendo: língua leve e notas iguais."
+    },
+    {
+      "id": "f28",
+      "titulo": "Arpejos em semicolcheias",
+      "nivel": 3,
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 92,
+      "notas": "C5/16 E5/16 G5/16 C6/16 B5/16 G5/16 E5/16 B4/16 A4/16 C5/16 E5/16 A5/16 G5/16 E5/16 C5/16 G4/16 | F4/16 A4/16 C5/16 F5/16 E5/16 C5/16 A4/16 E4/16 D4/16 F4/16 A4/16 D5/16 C5/4",
+      "dica": "Dó, Lá menor, Fá e Ré menor: cada tempo é um acorde."
+    },
+    {
+      "id": "f29",
+      "titulo": "Envolvendo a nota",
+      "nivel": 3,
+      "pilar": "ornamentos",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 104,
+      "notas": "D5/8 B4/8 C5/4 F5/8 D#5/8 E5/4 | A5/8 F#5/8 G5/8 E5/8 C5/2",
+      "dica": "Antes da nota-alvo, a de cima e a de baixo. Recurso clássico do jazz."
+    },
+    {
+      "id": "f30",
+      "titulo": "Frevo",
+      "nivel": 3,
+      "pilar": "ritmo",
+      "compasso": "2/4",
+      "compassos": 2,
+      "bpm": 132,
+      "notas": "C5/16 D5/16 E5/16 C5/16 G5/8 G5/8 | A5/16 G5/16 F5/16 E5/16 D5/8 p/8",
+      "dica": "Rápido e leve, com o acento nas colcheias."
+    },
+    {
+      "id": "f31",
+      "titulo": "Salto de oitava",
+      "nivel": 3,
+      "pilar": "dinamica",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 88,
+      "notas": "G4/8 G5/8 F#5/8 E5/8 D5/8 D6/8 C6/8 B5/8 | A5/16 B5/16 A5/16 G5/16 F#5/8 A5/8 G5/2",
+      "dica": "Saltos de oitava sem mudar o som: o ar é o mesmo nas duas notas."
+    },
+    {
+      "id": "f32",
+      "titulo": "Baião rápido",
+      "nivel": 3,
+      "pilar": "ritmo",
+      "compasso": "2/4",
+      "compassos": 4,
+      "bpm": 116,
+      "notas": "A4/16 C5/8 D5/16 E5/8 G5/8 | A5/8. G5/16 E5/8 D5/8 | C5/16 D5/8 C5/16 A4/8 G4/8 | A4/4 p/4",
+      "dica": "Síncopes do baião em sequência. Bata o pé no tempo."
+    },
+    {
+      "id": "f33",
+      "titulo": "Blues avançado",
+      "nivel": 3,
+      "pilar": "ornamentos",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 112,
+      "notas": "F5/8 Ab5/8 F5/8 Eb5/8 C5/8 Bb4/8 B4/8 C5/8 | Eb5/16 F5/16 Eb5/16 C5/16 Bb4/8 G4/8 F4/2",
+      "dica": "Blues em Fá com nota de passagem e um floreio em semicolcheias."
     }
   ]
 }

@@ -13,6 +13,7 @@
   const ACAO = { ouca: "Ouça a frase", cante: "Cante a frase", toque: "Toque no sax" };
   const PILAR = { escuta: "Escuta", ritmo: "Figuras Rítmicas", melodia: "Estudos Melódicos", articulacao: "Articulações", dinamica: "Dinâmicas", ornamentos: "Ornamentos" };
   const SAX = [["alto", "Alto"], ["tenor", "Tenor"], ["soprano", "Soprano"]];
+  const NIVEIS = [[1, "Básico"], [2, "Intermediário"], [3, "Avançado"]];
 
   // ---------- Ajustes salvos ----------
   const saxDoApp = () => { const s = app() && app().estado().sax; return s === "Sib" ? "tenor" : "alto"; };
@@ -157,8 +158,8 @@
     const f = frase();
     if (!f) { el.innerHTML = `<p class="vazio-mini" style="margin:24px 16px">Nenhuma frase cadastrada.</p>`; return; }
     if (!tocando) lerFrase();
-    const grupos = {};
-    FRASES.forEach(x => (grupos[x.pilar] = grupos[x.pilar] || []).push(x));
+    const nivel = f.nivel || 1, grupos = {};
+    FRASES.filter(x => (x.nivel || 1) === nivel).forEach(x => (grupos[x.pilar] = grupos[x.pilar] || []).push(x));
     el.innerHTML = `<div class="ciclo">
       <header class="cabecalho cic-topo">
         ${deExercicio ? `<button type="button" class="btn-voltar" data-cic="voltar">${app() ? app().icone("voltar") : ""}Voltar ao exercício</button>` : `<a class="btn-voltar" href="#/inicio">${app() ? app().icone("voltar") : ""}Início</a>`}
@@ -177,10 +178,11 @@
         <p class="fat-grav-dica cic-dica" id="cic-grav-dica">Toque na tela para tocar ou pausar</p>
       </section>
       <section class="cartao cic-frase">
+        <div class="cic-niveis" role="group" aria-label="Nível">${NIVEIS.map(([n, r]) => `<button type="button" data-cic-nivel="${n}" aria-pressed="${n === nivel}" class="${n === nivel ? "ativo" : ""}">${r}<small>${FRASES.filter(x => (x.nivel || 1) === n).length} frases</small></button>`).join("")}</div>
         <label class="cic-linha"><span>Frase</span>
           <select id="cic-frase">${Object.entries(grupos).map(([p, l]) => `<optgroup label="${esc(PILAR[p] || p)}">${l.map(x => `<option value="${esc(x.id)}"${x.id === f.id ? " selected" : ""}>${esc(x.titulo)}</option>`).join("")}</optgroup>`).join("")}</select></label>
         <div class="pt-papel cic-pauta" id="cic-pauta">${window.NaipePauta && lida ? window.NaipePauta.partitura(lida.eventos, beatsDe(f)) : ""}</div>
-        <p class="cic-info">${esc(f.compasso)} · ${f.compassos} ${f.compassos === 1 ? "compasso" : "compassos"} · ${esc(PILAR[f.pilar] || f.pilar)}${f.dica ? `<br><span class="mudo">${esc(f.dica)}</span>` : ""}</p>
+        <p class="cic-info">${esc((NIVEIS.find(x => x[0] === nivel) || [0, ""])[1])} · ${esc(f.compasso)} · ${f.compassos} ${f.compassos === 1 ? "compasso" : "compassos"} · ${esc(PILAR[f.pilar] || f.pilar)}${f.dica ? `<br><span class="mudo">${esc(f.dica)}</span>` : ""}</p>
       </section>
       <section class="cartao cic-ajustes">
         <div class="cic-linha"><span>Andamento</span>
@@ -239,6 +241,12 @@
     if (tocando) { pausar(); render(); tocar(); } else render();
   }
   document.addEventListener("click", ev => {
+    const nv = ev.target.closest("[data-cic-nivel]");
+    if (nv) {
+      const n = Number(nv.dataset.cicNivel), prim = (FRASES || []).find(x => (x.nivel || 1) === n);
+      if (prim && (frase().nivel || 1) !== n) { cfg.frase = prim.id; guardar(); if (tocando) pausar(); render(); }
+      return;
+    }
     const s = ev.target.closest("[data-cic-sax]");
     if (s) { cfg.sax = s.dataset.cicSax; guardar(); const t = tocando; if (t) pausar(); render(); if (t) tocar(); return; }
     const b = ev.target.closest("[data-cic]");

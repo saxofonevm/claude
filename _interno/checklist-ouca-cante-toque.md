@@ -21,7 +21,7 @@ Faça no **iPhone** e no **Android**. Antes: feche o app e abra duas vezes.
 - [ ] O Fatiador continua funcionando (ele usa o mesmo motor de áudio).
 
 ## Para você avaliar
-- [ ] As 8 frases: notas, ritmo e se servem para o aluno.
+- [ ] As 33 frases (11 básicas, 13 intermediárias, 9 avançadas): notas, ritmo, nível e se servem para o aluno.
 - [ ] O som do sax virtual: serve como exemplo para ouvir e cantar?
 
 Anote para cada problema: aparelho, versão do sistema, app instalado ou navegador, e o que aconteceu.

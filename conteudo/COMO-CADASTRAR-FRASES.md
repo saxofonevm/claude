@@ -8,6 +8,7 @@ As frases ficam no arquivo **`conteudo/frases.json`**. Não precisa gravar áudi
 {
   "id": "f09",
   "titulo": "Nome que o aluno vê",
+  "nivel": 1,
   "pilar": "melodia",
   "compasso": "4/4",
   "compassos": 2,
@@ -21,6 +22,7 @@ As frases ficam no arquivo **`conteudo/frases.json`**. Não precisa gravar áudi
 |---|---|
 | `id` | Código único (f09, f10…). Não mude depois de publicado. |
 | `titulo` | O nome da frase. |
+| `nivel` | `1` básico, `2` intermediário ou `3` avançado. O aluno escolhe o nível antes da frase. |
 | `pilar` | `escuta`, `ritmo`, `melodia`, `articulacao`, `dinamica` ou `ornamentos`. |
 | `compasso` | `2/4`, `3/4` ou `4/4`. |
 | `compassos` | Quantos compassos a frase tem (de 1 a 4). |
@@ -39,6 +41,12 @@ Cada nota é **nome + oitava + / + duração**, separadas por espaço. Escreva *
 - **Barra:** `|` separa os compassos. Serve para o verificador conferir se cada compasso tem os tempos certos.
 
 Exemplo: `G4/8 A4/8 B4/4 | C5/2` = Sol e Lá em colcheias, Si semínima, Dó mínima.
+
+## Os níveis
+
+- **1 · Básico:** semínimas, mínimas e colcheias; graus conjuntos; Dó, Sol e Fá; região média do sax.
+- **2 · Intermediário:** pontuadas, síncopes, saltos de terça e quinta, cromatismo simples, tons com até 3 acidentes.
+- **3 · Avançado:** semicolcheias, arpejos rápidos, bebop, notas envolvendo a nota-alvo, regiões grave e aguda.
 
 ## Antes de publicar
 

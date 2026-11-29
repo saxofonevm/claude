@@ -21,6 +21,7 @@ const problemas = [], ids = new Set();
   else if (ids.has(f.id)) problemas.push(`${onde}: o id "${f.id}" está repetido.`);
   ids.add(f.id);
   if (!f.titulo) problemas.push(`${onde}: falta o "titulo".`);
+  if (![1, 2, 3].includes(f.nivel)) problemas.push(`${onde}: "nivel" deve ser 1 (básico), 2 (intermediário) ou 3 (avançado).`);
   if (!pilares.has(f.pilar)) problemas.push(`${onde}: o pilar "${f.pilar}" não existe. Use: ${[...pilares].join(", ")}.`);
   const m = /^(2|3|4)\/4$/.exec(f.compasso || "");
   if (!m) problemas.push(`${onde}: "compasso" deve ser 2/4, 3/4 ou 4/4.`);
