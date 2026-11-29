@@ -2405,3 +2405,38 @@ dialog.dlg-beta::backdrop { background: var(--bg, #04170f); }
 .fat-ultima small { color: var(--muted); }
 .fat-ultima .btn { min-height: 40px; padding: 6px 14px; }
 .fat-dica-alvo { margin: 8px 0 0; font-size: .88rem; color: #f6d27a; }
+
+/* Fatiador, etapa 4: modo gravação (tela limpa) */
+.fat-gravar-btn { width: 100%; min-height: 48px; border: 0; border-radius: 14px; cursor: pointer; font: inherit; font-weight: 700; font-size: .92rem; color: #f3d9a4; background: rgb(212 162 76 / .1); box-shadow: inset 0 0 0 1px rgb(212 162 76 / .35); display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.fat-gravar-btn small { font-weight: 500; color: var(--muted); }
+.fat-sair-grav, .fat-grav-dica { display: none; }
+body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !important; }
+.fatiador.gravacao { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 0; overflow: hidden;
+  background: radial-gradient(90% 60% at 50% 38%, #163d2d 0%, #0b2219 55%, #07160f 100%); }
+.fatiador.gravacao > :not(.fat-palco) { display: none !important; }
+.fatiador.gravacao .fat-palco { margin: 0; width: 100%; height: 100%; justify-content: center; gap: 6vh; background: none; box-shadow: none; border-radius: 0; padding: 8vh 8vw; }
+.fatiador.gravacao .fat-palco > * { display: none; }
+.fatiador.gravacao .fat-bpm, .fatiador.gravacao .fat-pontos, .fatiador.gravacao .fat-progresso, .fatiador.gravacao .fat-sair-grav, .fatiador.gravacao .fat-grav-dica { display: flex; }
+.fatiador.gravacao .fat-progresso { display: block; max-width: 80vw; }
+.fatiador.gravacao .fat-bpm { flex-direction: column; align-items: center; gap: 1vh; }
+.fatiador.gravacao .fat-bpm span { font-size: min(38vw, 30vh); color: #f3cf7a; text-shadow: 0 0 40px rgb(243 207 122 / .25); }
+.fatiador.gravacao .fat-bpm small { font-size: min(5vw, 3vh); letter-spacing: .3em; color: #e9e2cf; opacity: .7; }
+.fatiador.gravacao .fat-pontos { gap: 5vw; }
+.fatiador.gravacao .fat-ponto { width: min(9vw, 6vh); height: min(9vw, 6vh); }
+.fatiador.gravacao .fat-barra { height: 14px; }
+.fatiador.gravacao .fat-limites { font-size: min(4vw, 2.4vh); color: #e9e2cf; opacity: .75; }
+.fatiador.gravacao .fat-sair-grav { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; align-items: center; justify-content: center; font-size: 1.6rem; color: #e9e2cf; background: rgb(255 255 255 / .06); opacity: .35; cursor: pointer; }
+.fatiador.gravacao .fat-grav-dica { position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); left: 0; right: 0; justify-content: center; margin: 0; font-size: .9rem; color: #e9e2cf; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.fatiador.gravacao .fat-grav-dica.visivel { opacity: .7; }
+.dlg-fatiador:has(.fatiador.gravacao) { overflow: hidden; }
+
+/* Fatiador em telas baixas (iPhone SE): tudo cabe sem rolar */
+@media (max-height: 700px) {
+  .fat-topo h1 { font-size: 1.5rem; }
+  .fat-topo .sobretitulo { margin-bottom: 0; }
+  .fat-bpm span { font-size: 4.4rem; }
+  .fat-palco { gap: 8px; padding: 12px; margin-top: 2px; }
+  .fat-play { width: 72px; height: 72px; font-size: 1.9rem; }
+  .fat-ponto { width: 22px; height: 22px; }
+  .fat-ctl { min-height: 50px; }
+}

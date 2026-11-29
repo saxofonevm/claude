@@ -188,6 +188,9 @@
           <button type="button" class="fat-ctl" data-fat="voltar">Voltar um degrau</button>
           <button type="button" class="fat-ctl" data-fat="reiniciar">Reiniciar</button>
         </div>
+        <button type="button" class="fat-gravar-btn" data-fat="gravacao">● Modo gravação <small>tela limpa para gravar vídeo</small></button>
+        <button type="button" class="fat-sair-grav" data-fat="sair-gravacao" aria-label="Sair do modo gravação">×</button>
+        <p class="fat-grav-dica" id="fat-grav-dica">Toque na tela para tocar ou pausar</p>
       </section>
       <section class="cartao fat-ajustes">
         <h2 class="fat-ajustes-tit">Ajustes</h2>
@@ -204,6 +207,7 @@
       </section>
       <p class="vazio-mini fat-aviso-ios" id="fat-aviso-ios" hidden>No iPhone, se não ouvir o clique, desligue a chave do silencioso.</p>
     </div>`;
+    if (gravando) el.querySelector(".fatiador").classList.add("gravacao");
     $("#fat-aviso-ios").hidden = !(/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.audioSession);
     pintar();
   }
@@ -279,7 +283,30 @@
     if (acao === "reiniciar") reiniciar();
     if (acao === "retomar") { const uv = ultimaVez(); if (uv) { cfg.inicial = Math.min(uv.bpm, cfg.alvo); guardar(); reiniciar(); render(); } }
     if (acao === "fechar") fechar();
+    if (acao === "gravacao") modoGravacao(true);
+    if (acao === "sair-gravacao") modoGravacao(false);
   });
+
+  // ---------- Modo gravação: só BPM, pulsação e progresso, para gravar a tela ----------
+  let gravando = false;
+  function modoGravacao(sim) {
+    gravando = sim;
+    document.body.classList.toggle("fat-gravando", sim);
+    const f = document.querySelector(".fatiador"); if (f) f.classList.toggle("gravacao", sim);
+    try {
+      if (sim && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      if (!sim && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch { /* tela cheia não suportada (iPhone): segue só com a tela limpa */ }
+    const dica = $("#fat-grav-dica");
+    if (dica) { dica.classList.add("visivel"); clearTimeout(modoGravacao.t); modoGravacao.t = setTimeout(() => dica.classList.remove("visivel"), 2500); }
+  }
+  // No modo gravação, um toque em qualquer lugar toca ou pausa
+  document.addEventListener("click", ev => {
+    if (!gravando || ev.target.closest("[data-fat]")) return;
+    if (!ev.target.closest(".fatiador.gravacao")) return;
+    if (tocando) pausar(); else tocar();
+  });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && gravando && /Android/.test(navigator.userAgent)) modoGravacao(false); });
 
   // ---------- Janela por cima (aberta pelo botão "Fatiar") ----------
   function dialogo() {
@@ -307,6 +334,7 @@
     if (!d.open) d.showModal();
   }
   async function fechar() {
+    if (gravando) modoGravacao(false);
     if (tocando) pausar();
     const ctx = contexto, alcancado = maxAlcancado;
     const d = $("#dlg-fatiador"); if (d && d.open) d.close();
@@ -347,6 +375,7 @@
 
   // Ao sair da tela, o Fatiador para
   window.addEventListener("hashchange", () => {
+    if (gravando) modoGravacao(false);
     if (contexto) { fechar(); return; }
     if (!/^#\/fatiador/.test(location.hash) && tocando) pausar();
   });
