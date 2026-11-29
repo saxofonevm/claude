@@ -11,6 +11,9 @@
     maracatu: ['#ff5c8a', '#a78bfa'], ijexa: ['#ffd23f', '#ff9a3c'], afro: ['#3ddc97', '#2ec4f1'],
     swing: ['#a78bfa', '#2ec4f1'], valsa: ['#a78bfa', '#ff5c8a'], funk: ['#ff5c8a', '#ff9a3c'],
     pop: ['#2ec4f1', '#3ddc97'], reggae: ['#3ddc97', '#ffd23f'], balada: ['#2ec4f1', '#ff5c8a'],
+    partido: ['#ffd23f', '#ff5c8a'], maxixe: ['#ff9a3c', '#3ddc97'], shuffle: ['#2ec4f1', '#ff9a3c'],
+    ballad: ['#a78bfa', '#3ddc97'], bolero: ['#ff5c8a', '#ffd23f'], latin: ['#ff9a3c', '#a78bfa'],
+    salsa: ['#ff5c8a', '#3ddc97'], cumbia: ['#3ddc97', '#ff9a3c'], gospel: ['#ffd23f', '#a78bfa'],
     metro: ['#a78bfa', '#2ec4f1']
   };
   // Timbres gravados disponíveis para cada função da harmonia: [arquivo, nome].
@@ -25,10 +28,12 @@
   var KITS = {
     br: { bass: 'bassA', keys: 'piano', gtr: 'nylon', acc: 'acc' },
     jazz: { bass: 'bassA', keys: 'piano', gtr: 'jazzg' },
-    pop: { bass: 'bassE', keys: 'ep', gtr: 'clean' }
+    pop: { bass: 'bassE', keys: 'ep', gtr: 'clean' },
+    gospel: { bass: 'bassE', keys: 'organ', gtr: 'clean' }
   };
-  var KIT_DE = { swing: 'jazz', valsa: 'jazz', metro: 'jazz', funk: 'pop', pop: 'pop', reggae: 'pop', balada: 'pop' };
-  var COM_SANFONA = { baiao: 1, xote: 1, frevo: 1 };
+  var KIT_DE = { swing: 'jazz', valsa: 'jazz', metro: 'jazz', funk: 'pop', pop: 'pop', reggae: 'pop', balada: 'pop',
+    ballad: 'jazz', latin: 'jazz', salsa: 'jazz', shuffle: 'pop', gospel: 'gospel' };
+  var COM_SANFONA = { baiao: 1, xote: 1, frevo: 1, cumbia: 1 };
   var GRUPO = { 'Percussão': '#ff5c8a', 'Bateria': '#2ec4f1', 'Harmonia': '#ffd23f', 'Metrônomo': '#a78bfa' };
 
   /* ---------- Estado ---------- */

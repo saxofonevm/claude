@@ -35,7 +35,7 @@ const INST = {
   band: ['fluid', 'tango_accordion', MID, 3, -9],
   harm: ['fluid', 'reed_organ', MID, 3, -9]
 };
-const DRUMS = [35, 36, 37, 38, 40, 41, 42, 51, 54, 56, 60, 61, 63, 64, 65, 67, 68, 70, 76, 77, 80, 81];
+const DRUMS = [35, 36, 37, 38, 40, 41, 42, 51, 54, 56, 60, 61, 63, 64, 65, 67, 68, 70, 73, 74, 75, 76, 77, 80, 81];
 
 async function baixar(url, arq) {
   if (fs.existsSync(arq)) return;

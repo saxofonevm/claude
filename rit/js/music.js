@@ -322,6 +322,82 @@
         { name: 'Chimbal', voice: 'hh', group: B, pat: 'XxxXxxXxxXxx' }
       ],
       bass: 'r-----r--5--', comp: 'x--x--x--x--' },
+    { id: 'partido', name: 'Partido-alto', fill: 'caixa', sig: '2/4', beats: 2, spb: 4, bars: 2, bpm: 92,
+      tracks: [
+        { name: 'Surdo aberto', voice: 'surdoO', group: P, pat: '----X---' },
+        { name: 'Surdo abafado', voice: 'surdoM', group: P, pat: 'x-------' },
+        { name: 'Pandeiro', voice: 'pandJ', group: P, pat: 'XooXXooX' },
+        { name: 'Pandeiro (grave)', voice: 'pandT', group: P, pat: 'x-------x--x----' },
+        { name: 'Tamborim (partido)', voice: 'tamb', group: P, pat: 'x-x--x-x-x--x-x-', v: 0.6 },
+        { name: 'Ganzá', voice: 'ganza', group: P, pat: 'XoxoXoxo', v: 0.5, off: 1 }
+      ],
+      bass: 'r--55--N', comp: 'x-x--x-x-x--x-x-' },
+    { id: 'maxixe', name: 'Maxixe', fill: 'pandJ', sig: '2/4', beats: 2, spb: 4, bars: 1, bpm: 100,
+      tracks: [
+        { name: 'Pandeiro', voice: 'pandJ', group: P, pat: 'XoxXXoxo' },
+        { name: 'Pandeiro (grave)', voice: 'pandT', group: P, pat: 'X--xX---' },
+        { name: 'Caixa', voice: 'caixa', group: P, pat: 'x-xx-x-x', v: 0.4, off: 1 },
+        { name: 'Ganzá', voice: 'ganza', group: P, pat: 'XoxoXoxo', v: 0.5, off: 1 }
+      ],
+      bass: 'r--r5-5-', comp: 'x-xx-x-x' },
+    { id: 'shuffle', name: 'Blues Shuffle', fill: 'snare', sig: '4/4', beats: 4, spb: 3, bars: 1, bpm: 100,
+      tracks: [
+        { name: 'Bumbo', voice: 'kick', group: B, pat: 'x-----x-----' },
+        { name: 'Caixa', voice: 'snare', group: B, pat: '---x-----x--' },
+        { name: 'Chimbal', voice: 'hh', group: B, pat: 'x-xx-xx-xx-x' }
+      ],
+      bass: 'r-r5-57-75-5', comp: '---x-x---x-x' },
+    { id: 'ballad', name: 'Jazz Ballad', fill: 'brushHit', sig: '4/4', beats: 4, spb: 3, bars: 1, bpm: 60,
+      tracks: [
+        { name: 'Vassourinha (varrida)', voice: 'brush', group: B, pat: 'x--x--x--x--', v: 0.5 },
+        { name: 'Vassourinha (batida)', voice: 'brushHit', group: B, pat: '---x-----x--', v: 0.6 },
+        { name: 'Chimbal (pé)', voice: 'hh', group: B, pat: '---x-----x--', v: 0.4 },
+        { name: 'Bumbo', voice: 'kick', group: B, pat: 'o-----------', v: 0.3 }
+      ],
+      bass: 'r-----5-----', comp: 'x-----x-----' },
+    { id: 'bolero', name: 'Bolero', fill: 'bongoH', sig: '4/4', beats: 4, spb: 2, bars: 1, bpm: 84,
+      tracks: [
+        { name: 'Bongô agudo', voice: 'bongoH', group: P, pat: 'xxxXxxxX', v: 0.6 },
+        { name: 'Bongô grave', voice: 'bongoL', group: P, pat: '-x---x--', v: 0.7 },
+        { name: 'Maracas', voice: 'ganza', group: P, pat: 'XxXxXxXx', v: 0.5 },
+        { name: 'Claves', voice: 'clave', group: P, pat: 'x--x--x-', v: 0.5, off: 1 }
+      ],
+      bass: 'r---5-r-', comp: 'x-xxx-x-' },
+    { id: 'latin', name: 'Latin Jazz', fill: 'congaH', sig: '4/4', beats: 4, spb: 2, bars: 2, bpm: 150,
+      tracks: [
+        { name: 'Aro (clave)', voice: 'rim', group: B, pat: 'x--x---x--x-x---' },
+        { name: 'Condução', voice: 'ride', group: B, pat: 'xxxxxxxx', v: 0.5 },
+        { name: 'Bumbo', voice: 'kick', group: B, pat: '---x---x', v: 0.6 },
+        { name: 'Conga aguda', voice: 'congaH', group: P, pat: '---x--xx' },
+        { name: 'Conga grave', voice: 'congaL', group: P, pat: '------x-', v: 0.8 }
+      ],
+      bass: '---5--r----5--r-', comp: 'x-xx-x-xx-x-x-x-' },
+    { id: 'salsa', name: 'Salsa', fill: 'congaH', sig: '4/4', beats: 4, spb: 2, bars: 2, bpm: 180,
+      tracks: [
+        { name: 'Clave 2-3', voice: 'clave', group: P, pat: '--x-x---x--x--x-' },
+        { name: 'Campana', voice: 'cow', group: P, pat: 'x-x-xxx-x-x-xxx-', v: 0.6 },
+        { name: 'Conga aguda', voice: 'congaH', group: P, pat: '---x--xx' },
+        { name: 'Conga grave', voice: 'congaL', group: P, pat: '------x-' },
+        { name: 'Güiro', voice: 'guiroL', group: P, pat: 'x-xxx-xx', v: 0.5 },
+        { name: 'Bongô', voice: 'bongoH', group: P, pat: 'xxxxxxxx', v: 0.4, off: 1 }
+      ],
+      bass: '---r--5----r--5-', comp: 'x-xx-xx-x-xx-xx-' },
+    { id: 'cumbia', name: 'Cumbia', fill: 'congaH', sig: '2/4', beats: 2, spb: 4, bars: 1, bpm: 92,
+      tracks: [
+        { name: 'Guacharaca', voice: 'guiro', group: P, pat: 'X-xxX-xx', v: 0.6 },
+        { name: 'Tambora', voice: 'zabL', group: P, pat: 'x-------' },
+        { name: 'Llamador', voice: 'congaL', group: P, pat: '--x---x-' },
+        { name: 'Alegre', voice: 'congaH', group: P, pat: 'x--x--xx', v: 0.6 },
+        { name: 'Maracas', voice: 'ganza', group: P, pat: 'XxXxXxXx', v: 0.4, off: 1 }
+      ],
+      bass: 'r---5---', comp: '--x---x-' },
+    { id: 'gospel', name: 'Gospel 6/8', fill: 'snare', sig: '6/8', beats: 2, spb: 3, bars: 2, bpm: 58,
+      tracks: [
+        { name: 'Bumbo', voice: 'kick', group: B, pat: 'x-----x--x--' },
+        { name: 'Caixa', voice: 'snare', group: B, pat: '---x-----x--' },
+        { name: 'Chimbal', voice: 'hh', group: B, pat: 'XxxXxx' }
+      ],
+      bass: 'r--5--r--5--', comp: 'x--x--x--x--' },
     { id: 'metro', name: 'Só metrônomo', sig: '4/4', beats: 4, spb: 1, bars: 1, bpm: 80,
       tracks: [
         { name: 'Clique forte', voice: 'clickH', group: 'Metrônomo', pat: 'x---' },
