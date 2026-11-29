@@ -1,7 +1,7 @@
 {
   "versao": 1,
-  "publicado": false,
-  "aviso": "Todos os dedilhados foram revisados e aprovados pelo Tiago (29/11/2026).",
+  "publicado": true,
+  "aviso": "Revisados e aprovados pelo Tiago (29/11/2026). Liberados para os alunos. Ao mudar um dedilhado, marque \"revisado\": false até o Tiago aprovar de novo.",
   "notas": [
     {
       "id": "Bb3",
