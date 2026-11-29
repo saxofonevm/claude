@@ -174,6 +174,7 @@
     timer = setInterval(tick, 25);
     tick();
     raf = requestAnimationFrame(draw);
+    renderFat();
     $('play').classList.add('on');
     $('play').setAttribute('aria-label', 'Parar');
     $('play-icon').setAttribute('d', 'M6 5h12v14H6z');
@@ -188,6 +189,7 @@
     P = null;
     if (wake) { wake.release().catch(function () {}); wake = null; }
     if (silent) return;
+    renderFat();
     $('play').classList.remove('on');
     $('play').setAttribute('aria-label', 'Tocar');
     $('play-icon').setAttribute('d', 'M7 4l14 8-14 8z');
@@ -566,6 +568,22 @@
     ['alvo', 'inicial', 'passo', 'voltas'].forEach(function (k) { var i = $('fat-' + k); if (document.activeElement !== i) i.value = S.fat[k]; });
     $('ramp').disabled = S.fat.on;
     var chegou = S.fat.on && S.bpm >= S.fat.alvo;
+    // Faixa acima da barra de baixo: progresso do início ao alvo e os controles
+    $('fat-faixa').hidden = !S.fat.on;
+    document.body.classList.toggle('fat-ligado', S.fat.on);
+    if (S.fat.on) {
+      var faixa = Math.max(1, S.fat.alvo - S.fat.inicial);
+      $('fat-barra').style.width = Math.max(0, Math.min(100, (S.bpm - S.fat.inicial) / faixa * 100)) + '%';
+      $('fat-ini-txt').textContent = 'Início ' + S.fat.inicial;
+      $('fat-alv-txt').textContent = 'Alvo ' + S.fat.alvo;
+      var fs = $('fat-st');
+      fs.classList.toggle('chegou', chegou);
+      fs.textContent = chegou ? 'Chegou no andamento!' : FT.segurar ? 'Segurando em ' + S.bpm + ' BPM' : 'Subindo até ' + S.fat.alvo + ' BPM';
+      $('fat-voltas-txt').textContent = P ? 'Volta ' + (FT.volta + 1) + (chegou || FT.segurar ? '' : ' de ' + S.fat.voltas) : '';
+      $('fat-segurar').setAttribute('aria-pressed', String(FT.segurar));
+      $('fat-segurar').textContent = FT.segurar ? 'Soltar' : 'Segurar aqui';
+      $('fat-segurar').classList.toggle('on', FT.segurar);
+    }
     var st = $('fat-status');
     st.classList.toggle('chegou', chegou);
     st.textContent = !S.fat.on ? 'Desligado: a banda toca no andamento escolhido.'
@@ -644,6 +662,9 @@
     renderFat();
   });
   $('fat-fechar').addEventListener('click', function () { $('fatiar').hidden = true; });
+  $('fat-segurar').addEventListener('click', function () { FT.segurar = !FT.segurar; if (!FT.segurar) FT.volta = 0; renderFat(); });
+  $('fat-voltar').addEventListener('click', function () { FT.volta = 0; setBpm(Math.max(S.fat.inicial, S.bpm - S.fat.passo)); });
+  $('fat-reiniciar').addEventListener('click', function () { if (P) stop(); fatiarReiniciar(); });
   $('fat-on').addEventListener('change', function () {
     S.fat.on = this.checked; save();
     if (S.fat.on) fatiarReiniciar(); else renderFat();
