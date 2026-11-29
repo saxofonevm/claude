@@ -837,6 +837,7 @@
       </header>
       <div class="corpo-metodos">
         ${href ? `<a class="btn primario largo" href="${escapar(href)}" target="_blank" rel="noopener">${icone("pdf")}Abrir o PDF</a>` : ""}
+        ${botaoFatiar("livro:" + chave, l.titulo, 0)}
         ${(() => {
           const usos = (window.NaipeTrilha && window.NaipeTrilha.usos) ? window.NaipeTrilha.usos(chave) : [];
           if (!usos.length) return "";
@@ -1135,6 +1136,7 @@
           <button class="btn" type="submit">Salvar</button>
         </form>
         <button class="btn primario largo" id="ex-metronomo">${icone("metronomo")}Abrir metrônomo a ${atual} bpm</button>
+        ${botaoFatiar("ex:" + id, ex.titulo, alvo)}
       </div>`;
     }
 
@@ -1239,6 +1241,13 @@
     ev.preventDefault();
     salvarAndamento(rotaAtual.id, Number($("#inp-andamento").value));
   });
+
+  // Botão "Fatiar": abre o Fatiador por cima, já com o andamento alvo (fatiador.js)
+  function botaoFatiar(chave, titulo, alvo) {
+    const uv = window.NaipeFatiador && window.NaipeFatiador.ultima(chave);
+    return `<button type="button" class="btn largo btn-fatiar" data-fatiar="${escapar(chave)}" data-fatiar-titulo="${escapar(titulo)}" data-fatiar-alvo="${alvo || ""}">✂ Fatiar um trecho${uv ? `<small>Última vez: ${uv.bpm} BPM</small>` : ""}</button>`;
+  }
+  window.NaipeBotaoFatiar = botaoFatiar;
 
   function salvarAndamento(exId, bpm, auto = false) {
     const ex = EXERCICIO[exId]?.ex;
@@ -3058,6 +3067,8 @@
     metaSemana: () => estado.metaSemanal,
     atualizar: () => renderTela(),
     urlArquivo: id => urlSegura(urlArquivo(id)),
+    andamentoAtual: exId => estado.andamentos[exId] || EXERCICIO[exId]?.ex.andamento?.inicial || 0,
+    salvarAndamento: (exId, bpm) => salvarAndamento(exId, bpm),
     definirSax: sax => { estado.sax = sax; salvar(); },
     registrarPratica: (minutos, notas) => {
       const antes = resumoMetas();

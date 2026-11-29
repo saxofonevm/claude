@@ -12,7 +12,21 @@
   let cfg = { ...padrao };
   try { cfg = { ...padrao, ...JSON.parse(localStorage.getItem(CHAVE) || "{}") }; } catch { /* sem armazenamento */ }
   delete cfg.bpm; // versão anterior guardava "bpm"
-  const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(cfg)); } catch { /* sem armazenamento */ } };
+  // Aberto por um exercício, bloco do plano ou método: o alvo vem dele e não muda os ajustes do Fatiador avulso
+  let contexto = null, avulso = null, maxAlcancado = 0;
+  const guardar = () => {
+    const g = { ...cfg }; if (contexto && avulso) { g.alvo = avulso.alvo; g.inicial = avulso.inicial; }
+    try { localStorage.setItem(CHAVE, JSON.stringify(g)); } catch { /* sem armazenamento */ }
+  };
+  const chaveProgresso = () => (contexto ? contexto.chave : "avulso");
+  const registros = () => { const e = app() && app().estado(); if (!e) return {}; e.fatiador = e.fatiador || {}; return e.fatiador; };
+  const ultimaVez = () => registros()[chaveProgresso()] || null;
+  // Guarda o maior andamento alcançado nesta sessão (no mesmo armazenamento do app, que entra no backup)
+  function registrarProgresso() {
+    if (!maxAlcancado || !app()) return;
+    registros()[chaveProgresso()] = { bpm: maxAlcancado, alvo: cfg.alvo, d: app().hojeISO() };
+    app().salvar();
+  }
 
   // ---------- Estado da sessão ----------
   // "agendado" é o que o motor já mandou para o relógio de áudio; "tela" é o que está soando agora.
@@ -96,6 +110,7 @@
     pintar();
   }
   function pausar() {
+    if (tocando) registrarProgresso();
     tocando = false;
     clearInterval(relogio); relogio = null; fila = [];
     tela = { ...tela, fase: "parado", beat: -1 };
@@ -134,6 +149,7 @@
     if (atual) {
       const chegouAgora = atual.chegou && !tela.chegou;
       tela = { fase: atual.fase, beat: atual.beat, compasso: atual.compasso, volta: atual.volta, bpm: atual.bpm, chegou: atual.chegou };
+      if (atual.fase === "loop") maxAlcancado = Math.max(maxAlcancado, atual.bpm);
       pintar();
       if (chegouAgora) { try { navigator.vibrate && navigator.vibrate(120); } catch { /* sem vibração */ } }
     }
@@ -141,18 +157,23 @@
   }
 
   // ---------- Tela ----------
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const passador = (id, rotulo, valor, sufixo = "") => `<div class="fat-passo"><span class="fat-passo-rot">${rotulo}</span>
     <span class="fat-passo-ctl"><button type="button" class="fat-mini" data-fat-menos="${id}" aria-label="Menos">−</button><output id="fat-${id}">${valor}${sufixo}</output><button type="button" class="fat-mini" data-fat-mais="${id}" aria-label="Mais">+</button></span></div>`;
 
   function render() {
-    const el = $("#fatiador-conteudo");
+    const el = contexto ? $("#fatiador-dlg") : $("#fatiador-conteudo");
     if (!el) return;
+    if (contexto) { const r = $("#fatiador-conteudo"); if (r) r.innerHTML = ""; }
+    const uv = ultimaVez();
     if (!tocando) { sessao.bpm = cfg.inicial; tela = { fase: "parado", beat: -1, compasso: 0, volta: 0, bpm: cfg.inicial, chegou: false }; }
     el.innerHTML = `<div class="fatiador">
       <header class="cabecalho fat-topo">
-        <a class="btn-voltar" href="#/inicio">${app() ? app().icone("voltar") : ""}Início</a>
-        <p class="sobretitulo">Ferramenta</p><h1>Fatiador</h1>
+        ${contexto ? `<button type="button" class="btn-voltar" data-fat="fechar">${app() ? app().icone("voltar") : ""}Fechar</button>` : `<a class="btn-voltar" href="#/inicio">${app() ? app().icone("voltar") : ""}Início</a>`}
+        <p class="sobretitulo">${contexto ? esc(contexto.titulo) : "Ferramenta"}</p><h1>Fatiador</h1>
         <p class="mudo">Comece devagar. Só suba quando a frase sair limpa.</p>
+        ${contexto && contexto.semAlvo && !uv ? `<p class="fat-dica-alvo">Ajuste o andamento alvo da música nos ajustes, mais abaixo.</p>` : ""}
+        ${uv ? `<div class="fat-ultima"><span>Última vez: <strong>${uv.bpm} BPM</strong>${uv.alvo ? ` <small>(alvo ${uv.alvo})</small>` : ""}</span>${uv.bpm > cfg.inicial && uv.bpm < cfg.alvo ? `<button type="button" class="btn" data-fat="retomar">Retomar de ${uv.bpm}</button>` : ""}</div>` : ""}
       </header>
       <section class="fat-palco">
         <p class="fat-status" id="fat-status"></p>
@@ -256,6 +277,63 @@
     if (acao === "segurar") { sessao.segurar = !sessao.segurar; if (!sessao.segurar && agendado) agendado = { ...agendado, volta: 0 }; pintar(); }
     if (acao === "voltar") voltarDegrau();
     if (acao === "reiniciar") reiniciar();
+    if (acao === "retomar") { const uv = ultimaVez(); if (uv) { cfg.inicial = Math.min(uv.bpm, cfg.alvo); guardar(); reiniciar(); render(); } }
+    if (acao === "fechar") fechar();
+  });
+
+  // ---------- Janela por cima (aberta pelo botão "Fatiar") ----------
+  function dialogo() {
+    let d = $("#dlg-fatiador");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.id = "dlg-fatiador"; d.className = "dlg-fatiador"; d.setAttribute("aria-label", "Fatiador");
+      d.innerHTML = '<div id="fatiador-dlg"></div>';
+      document.body.appendChild(d);
+      d.addEventListener("cancel", ev => { ev.preventDefault(); fechar(); }); // botão voltar do Android / Esc
+    }
+    return d;
+  }
+  function abrir(ctx) {
+    if (tocando) pausar();
+    avulso = { alvo: cfg.alvo, inicial: cfg.inicial };
+    contexto = ctx; maxAlcancado = 0;
+    const uv = ultimaVez();
+    cfg.alvo = limitar(Math.round(ctx.alvo || (uv && uv.alvo) || cfg.alvo), 40, 300);
+    cfg.inicial = limitar(cfg.alvo - 20, 30, cfg.alvo);
+    contexto.semAlvo = !ctx.alvo;
+    reiniciar();
+    const d = dialogo();
+    render();
+    if (!d.open) d.showModal();
+  }
+  async function fechar() {
+    if (tocando) pausar();
+    const ctx = contexto, alcancado = maxAlcancado;
+    const d = $("#dlg-fatiador"); if (d && d.open) d.close();
+    const dl = $("#fatiador-dlg"); if (dl) dl.innerHTML = "";
+    if (avulso) { cfg.alvo = avulso.alvo; cfg.inicial = avulso.inicial; }
+    contexto = null; avulso = null; maxAlcancado = 0;
+    reiniciar();
+    // Exercício dos pilares: oferece atualizar o "Meu andamento atual" (nada muda sem o aluno querer)
+    const m = ctx && /^ex:(.+)$/.exec(ctx.chave);
+    if (m && alcancado && app() && app().andamentoAtual) {
+      const atual = app().andamentoAtual(m[1]);
+      if (alcancado > atual && await app().confirmar("Atualizar o seu andamento?", `No Fatiador você chegou a ${alcancado} BPM. O seu andamento atual neste exercício é ${atual} BPM.`, `Atualizar para ${alcancado}`)) {
+        app().salvarAndamento(m[1], alcancado);
+      }
+    }
+    // Atualiza só o "Última vez" dos botões, sem redesenhar a tela (não interrompe uma sessão do plano)
+    const uv = ctx && registros()[ctx.chave];
+    if (uv) document.querySelectorAll(`[data-fatiar="${CSS.escape(ctx.chave)}"]`).forEach(b => {
+      let sm = b.querySelector("small"); if (!sm) { sm = document.createElement("small"); b.appendChild(sm); }
+      sm.textContent = `Última vez: ${uv.bpm} BPM`;
+    });
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-fatiar]");
+    if (!b) return;
+    ev.preventDefault();
+    abrir({ chave: b.dataset.fatiar, titulo: b.dataset.fatiarTitulo || "Trecho", alvo: Number(b.dataset.fatiarAlvo) || 0 });
   });
   document.addEventListener("change", ev => {
     if (ev.target.id === "fat-beats") { cfg.beats = Number(ev.target.value); guardar(); reiniciar(); }
@@ -268,10 +346,14 @@
   });
 
   // Ao sair da tela, o Fatiador para
-  window.addEventListener("hashchange", () => { if (!/^#\/fatiador/.test(location.hash) && tocando) pausar(); });
+  window.addEventListener("hashchange", () => {
+    if (contexto) { fechar(); return; }
+    if (!/^#\/fatiador/.test(location.hash) && tocando) pausar();
+  });
 
   // Se o app abriu direto em #/fatiador, a tela foi montada antes deste arquivo: desenha agora
   if (/^#\/fatiador/.test(location.hash)) render();
 
-  window.NaipeFatiador = { render, parar: pausar, estado: () => ({ tocando, bpm: tocando ? tela.bpm : sessao.bpm, fase: tela.fase, volta: tela.volta, compasso: tela.compasso, chegou: tela.chegou, segurar: sessao.segurar, cfg: { ...cfg } }) };
+  window.NaipeFatiador = { render, parar: pausar, abrir, fechar,
+    ultima: chave => (registros()[chave] || null), estado: () => ({ tocando, bpm: tocando ? tela.bpm : sessao.bpm, fase: tela.fase, volta: tela.volta, compasso: tela.compasso, chegou: tela.chegou, segurar: sessao.segurar, cfg: { ...cfg } }) };
 })();

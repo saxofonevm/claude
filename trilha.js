@@ -2368,7 +2368,7 @@
     if (it.inicio) { prog.bpm = it.inicio; salvar(); }
     moldura(`<p class="sobretitulo">Bloco ${p.k + 1} de ${nb} · cerca de ${p.min} min</p><h2>${esc(tr.nome)}</h2>
       <div class="tr-bloco"><span class="rotulo">${esc(l.autor || "Material de apoio")}</span><strong>${rep ? esc(l.titulo) : `<button type="button" class="tr-livro-link" data-ficha="${esc(it.livro)}">${esc(l.titulo)}</button>`}</strong><p class="tr-bloco-onde">${esc(rep ? fonteTxt(rep) || it.onde : it.onde)}</p><p>${esc(it.oque)}</p>${rep ? linksMusica(rep, true) : url ? `<a class="btn primario" href="${esc(url)}" target="_blank" rel="noopener">Abrir o PDF</a>` : ""}</div>
-      ${it.bpm ? `<p class="tr-meta-bpm">Comece em <b>${it.inicio}</b> · meta <b>${it.bpm[1]}</b>. Suba de 4 em 4 quando sair limpo.</p>${htmlPulso(true)}` : ""}
+      ${it.bpm ? `<p class="tr-meta-bpm">Comece em <b>${it.inicio}</b> · meta <b>${it.bpm[1]}</b>. Suba de 4 em 4 quando sair limpo.</p>${htmlPulso(true)}${window.NaipeBotaoFatiar ? window.NaipeBotaoFatiar(`plano:${it.livro}:${it.onde}`, `${l.titulo} · ${it.onde}`, it.bpm[1]) : ""}` : ""}
       <div class="tr-crono"><span id="tr-crono">00:00</span><small>de ${String(p.min).padStart(2, "0")}:00</small><button class="btn" id="tr-crono-btn" type="button">Iniciar o bloco</button></div>
       <p class="tr-hoje-titulo">Como foi?</p><div class="tr-opcoes tr-aval">${[3, 2, 1].map(v => `<button type="button" data-ev="${v}">${NOTAS_AV[v]}</button>`).join("")}</div>${it.bpm ? `<p class="mudo">O andamento marcado no pulso quando você avaliar é o que eu guardo como alcançado.</p>` : ""}`, { botao: "Avalie o bloco", pronto: false });
     ligarFichas(false);
