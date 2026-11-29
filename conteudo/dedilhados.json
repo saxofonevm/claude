@@ -76,8 +76,7 @@
             "k4",
             "k5",
             "k6",
-            "doSustGrave",
-            "doGrave"
+            "doSustGrave"
           ],
           "quando": "",
           "revisado": false
@@ -623,8 +622,7 @@
             "oitava",
             "palmRe",
             "palmMib",
-            "palmFa",
-            "miLat"
+            "palmFa"
           ],
           "quando": "",
           "revisado": false
