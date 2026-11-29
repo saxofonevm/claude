@@ -641,23 +641,11 @@
           "nome": "Padrão",
           "chaves": [
             "oitava",
-            "palmRe",
-            "palmMib",
-            "palmFa",
-            "fasAgudo"
-          ],
-          "quando": "Com as 3 Marias (as três chaves de palma) e a chavinha do Fá♯ agudo, ao lado das laterais. Só nos saxes que têm essa chave.",
-          "revisado": true
-        },
-        {
-          "nome": "Alternativo 1",
-          "chaves": [
-            "oitava",
             "frenteFa",
             "k3",
             "sibLat"
           ],
-          "quando": "Sem a chave de Fá♯ agudo: chave de oitava, Fá de frente (acima do 1), dedo 3 e a chave lateral do Si♭/Lá♯.",
+          "quando": "Chave de oitava, Fá de frente (acima do 1), dedo 3 e a chave lateral do Si♭/Lá♯.",
           "revisado": false
         }
       ]
