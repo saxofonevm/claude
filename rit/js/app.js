@@ -43,12 +43,14 @@
     mix: {},    // mix[ritmo][canal] = { v: volume, m: mudo }
     edits: {},  // edits[ritmo][canal] = padrão alterado
     songs: [],  // progressões criadas ou alteradas: { id, title, text }
-    fat: { on: false, alvo: 100, inicial: 80, passo: 2, voltas: 2 } // Fatiar: sobe o andamento aos poucos até o alvo
+    fat: { on: false, alvo: 100, inicial: 80, passo: 2, voltas: 2 }, // Fatiar: sobe o andamento aos poucos até o alvo
+    alvos: { inst: null, guia: false } // Notas-alvo: instrumento e "só guide tones"
   };
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved === 'object') Object.keys(S).forEach(function (k) { if (k in saved) S[k] = saved[k]; });
     S.fat = Object.assign({ on: false, alvo: 100, inicial: 80, passo: 2, voltas: 2 }, S.fat || {});
+    S.alvos = Object.assign({ inst: null, guia: false }, S.alvos || {});
   } catch (e) { /* sem armazenamento: segue com o padrão */ }
   /* O Rit é independente: não lê nada de outro app. Quem o abre informa tudo pelo
      endereço (veja "Abrir já configurado" no README): sax, ritmo, cifra, acesso etc. */
@@ -265,7 +267,7 @@
         if (sint) E.chord(notas, t, ch === 'X' ? Math.min(2.5, ate) : 0.24);
       }
     });
-    queue.push({ t: t, bar: ORDER[bar], step: idx, beat: beat });
+    queue.push({ t: t, bar: ORDER[bar], step: idx, beat: beat, tl: bar });
 
     P.step++;
     if (P.step >= spbar) {
@@ -321,7 +323,7 @@
       var e = queue.shift();
       if (e.redraw) { renderChart(); renderTranspose(); } else ev = e;
     }
-    if (ev) mark(ev.bar, ev.step, ev.beat);
+    if (ev) { mark(ev.bar, ev.step, ev.beat); if (ev.tl !== undefined) { AL.tl = ev.tl; AL.beat = ev.beat; renderAlvos(ev.tl, ev.beat); } }
     raf = requestAnimationFrame(draw);
   }
 
@@ -557,6 +559,57 @@
     renderFat();
   }
 
+  /* ---------- Notas-alvo: o acorde atual, o próximo e as notas em que mirar (js/alvos.js) ---------- */
+  var NA = window.NotasAlvo, AL = { tl: -1, beat: -1, sym: null };
+  var INST_ROT = { alto: 'Alto', tenor: 'Tenor', soprano: 'Soprano', concerto: 'Concerto' };
+  function instAlvos() { return S.alvos.inst || ({ Mib: 'alto', Sib: 'tenor' }[S.sax] || 'concerto'); }
+  // O próximo acorde diferente a partir de (tl, beat), respeitando o trecho em repetição
+  function proximoAcorde(tl, beat, atual) {
+    var n = TL.length, lp = loopPos(), lo = lp ? lp.lo : 0, hi = lp ? lp.hi : n - 1, beats = rhythm().beats;
+    var i = tl, b = beat, conta = 0;
+    for (var g = 0; g < n * beats + beats; g++) {
+      b++; conta++;
+      if (b >= beats) { b = 0; i++; if (i > hi || i >= n) i = lo; }
+      var c = TL[i] && TL[i][b];
+      if (c && c.start && c.ch && (!atual || c.ch.sym !== atual.sym)) return { ch: c.ch, em: conta };
+    }
+    return null;
+  }
+  function renderAlvos(tl, beat, forcar) {
+    var box = $('alvos');
+    if (!box || box.hidden || !NA || !TL.length) return;
+    if (tl === undefined || tl < 0) { var s0 = Math.max(0, ORDER.indexOf(startBar)); tl = s0; beat = 0; }
+    var cel = TL[tl] && TL[tl][beat], ch = cel && cel.ch;
+    var inst = instAlvos(), prox = proximoAcorde(tl, beat, ch);
+    // próximo acorde: atualiza a contagem a cada tempo
+    if (prox) { $('alv-prox').textContent = NA.transporCifra(prox.ch.sym, inst); $('alv-em').textContent = prox.em === 1 ? 'no próximo tempo' : 'em ' + prox.em + ' tempos'; }
+    else { $('alv-prox').textContent = '—'; $('alv-em').textContent = ''; }
+    var chave = (ch ? ch.sym : '') + '|' + inst + '|' + S.alvos.guia;
+    if (!forcar && chave === AL.sym) return;
+    var trocou = AL.sym !== null && AL.sym.split('|')[0] !== (ch ? ch.sym : '');
+    AL.sym = chave;
+    var r = ch ? NA.notasAlvo(ch.sym, inst) : null;
+    $('alv-cifra').textContent = r ? r.cifra : '—';
+    $('alv-cartoes').innerHTML = r ? r.notas.filter(function (n) { return !S.alvos.guia || n.guia; }).map(function (n) {
+      return '<div class="alv-card' + (n.guia ? ' guia' : '') + '"><small>' + n.nome + '</small><strong>' + n.pt + '</strong><em>' + n.letra + '</em></div>';
+    }).join('') : '';
+    if (trocou) [$('alv-cifra'), $('alv-cartoes')].forEach(function (e) { e.classList.remove('troca'); void e.offsetWidth; e.classList.add('troca'); });
+  }
+  function renderAlvosControles() {
+    var inst = instAlvos();
+    [].forEach.call(document.querySelectorAll('#alvos [data-inst]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.inst === inst)); b.classList.toggle('on', b.dataset.inst === inst); });
+    $('alv-guia').checked = S.alvos.guia;
+    $('alv-abrir').classList.toggle('on', !$('alvos').hidden);
+  }
+  function abrirAlvos(sim) {
+    $('alvos').hidden = !sim;
+    document.body.classList.toggle('alvos-aberto', sim);
+    $('alvos').style.bottom = (document.querySelector('.transport').offsetHeight) + 'px';
+    renderAlvosControles();
+    AL.sym = null;
+    if (sim) renderAlvos(P ? AL.tl : -1, P ? AL.beat : 0, true);
+  }
+
   /* ---------- Fatiar: a banda sobe o andamento por degraus até o alvo ----------
      O trecho é o de "Repetir trecho"; sem trecho marcado, cada volta é a música inteira. */
   var FT = { volta: 0, segurar: false };
@@ -606,6 +659,7 @@
   }
 
   function refresh(restart) {
+    setTimeout(function () { if ($('alvos') && !$('alvos').hidden && !P) { AL.sym = null; renderAlvos(-1, 0, true); } }, 0);
     rebuild();
     renderChart();
     renderMixer();
@@ -670,6 +724,12 @@
     renderChart();
   });
   $('countin').addEventListener('change', function () { S.countIn = this.checked; save(); });
+  $('alv-abrir').addEventListener('click', function () { abrirAlvos($('alvos').hidden); });
+  $('alv-fechar').addEventListener('click', function () { abrirAlvos(false); });
+  [].forEach.call(document.querySelectorAll('#alvos [data-inst]'), function (b) {
+    b.addEventListener('click', function () { S.alvos.inst = b.dataset.inst; save(); renderAlvosControles(); renderAlvos(P ? AL.tl : -1, P ? AL.beat : 0, true); });
+  });
+  $('alv-guia').addEventListener('change', function () { S.alvos.guia = this.checked; save(); renderAlvos(P ? AL.tl : -1, P ? AL.beat : 0, true); });
   $('fat-abrir').addEventListener('click', function () {
     var b = $('fatiar'); b.hidden = !b.hidden;
     b.style.bottom = (document.querySelector('.transport').offsetHeight + 10) + 'px'; // logo acima da barra de baixo

@@ -360,3 +360,32 @@ details.creditos em { font-style: normal; opacity: .8; }
 .fat-botoes button.on { color: #2a1d0c; background: #e9d29a; border-color: transparent; }
 body.fat-ligado .app { padding-bottom: 330px; }
 @media (prefers-reduced-motion: reduce) { .fat-st.chegou { animation: none; } }
+
+/* ---------- Notas-alvo ---------- */
+.alvos { position: fixed; left: 0; right: 0; top: 0; bottom: 150px; z-index: 25; overflow-y: auto; padding: max(12px, env(safe-area-inset-top)) 16px 14px;
+  background: radial-gradient(90% 60% at 50% 30%, #163d2d, #0b2219 70%); color: #eef0e9; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.alvos[hidden] { display: none; }
+.alv-topo { width: 100%; max-width: 560px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.alv-topo > strong { font-size: 1rem; }
+.alv-inst { display: flex; gap: 4px; flex: 1; justify-content: flex-end; }
+.alv-inst button { padding: 6px 9px; border-radius: 10px; font-size: .8rem; font-weight: 700; }
+.alv-inst button.on { color: #2a1d0c; background: #e9c46a; border-color: transparent; }
+.alv-topo #alv-fechar { padding: 0 10px; font-size: 1.4rem; line-height: 1; }
+.alv-agora { text-align: center; }
+.alv-rot, .alv-prox span { font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.alv-cifra { font-size: clamp(3.4rem, 18vw, 5.5rem); font-weight: 900; line-height: 1.05; letter-spacing: -.01em; color: #f6d27a; }
+.alv-cartoes { width: 100%; max-width: 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px; }
+.alv-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 4px 10px; border-radius: 16px; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.alv-card small { font-size: .75rem; font-weight: 800; opacity: .7; }
+.alv-card strong { font-size: clamp(1.6rem, 8vw, 2.3rem); font-weight: 900; line-height: 1.1; }
+.alv-card em { font-style: normal; font-size: .78rem; opacity: .5; }
+.alv-card.guia { background: rgb(233 196 106 / .18); box-shadow: inset 0 0 0 2px #e9c46a; }
+.alv-card.guia strong, .alv-card.guia small { color: #f6d27a; }
+.alv-prox { display: flex; align-items: baseline; gap: 10px; }
+.alv-prox strong { font-size: 1.6rem; font-weight: 800; }
+.alv-prox small { font-size: .85rem; opacity: .7; font-variant-numeric: tabular-nums; }
+.alv-guia { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
+.alv-guia input { width: 20px; height: 20px; accent-color: #e9c46a; }
+.troca { animation: alv-troca .38s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes alv-troca { from { transform: scale(.86); opacity: .35; filter: brightness(1.8); } to { transform: none; opacity: 1; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .troca { animation: none; } }

@@ -81,6 +81,15 @@
   </details>
 </div>
 
+<section id="alvos" class="alvos" hidden aria-label="Notas-alvo">
+  <div class="alv-topo"><strong>🎯 Notas-alvo</strong>
+    <div class="alv-inst" role="group" aria-label="Instrumento"><button type="button" data-inst="alto">Alto</button><button type="button" data-inst="tenor">Tenor</button><button type="button" data-inst="soprano">Soprano</button><button type="button" data-inst="concerto">Concerto</button></div>
+    <button id="alv-fechar" type="button" class="ghost" aria-label="Fechar">×</button></div>
+  <div class="alv-agora"><span class="alv-rot">Agora</span><div class="alv-cifra" id="alv-cifra">—</div></div>
+  <div class="alv-cartoes" id="alv-cartoes"></div>
+  <div class="alv-prox"><span>Próximo</span><strong id="alv-prox">—</strong><small id="alv-em"></small></div>
+  <label class="alv-guia"><input id="alv-guia" type="checkbox"> Só guide tones (3ª e 7ª)</label>
+</section>
 <section id="fatiar" class="fatiar" hidden aria-label="Fatiar">
   <div class="fat-topo"><strong>✂ Fatiar</strong><span>a banda sobe o andamento aos poucos</span><button id="fat-fechar" type="button" class="ghost" aria-label="Fechar">×</button></div>
   <label class="fat-liga"><input id="fat-on" type="checkbox"> Ligar o Fatiar</label>
@@ -124,6 +133,7 @@
       <label>Tom por volta <select id="tons"><option value="0">fixo</option><option value="1">sobe ½ tom</option><option value="5">sobe uma quarta</option><option value="-2">desce 1 tom</option></select></label>
       <label title="Aumenta o andamento a cada volta da progressão">+<input id="ramp" type="number" min="0" max="20" value="0" inputmode="numeric"> BPM/volta</label>
       <button id="fat-abrir" type="button" class="ghost fat-abrir" aria-pressed="false" aria-controls="fatiar">✂ Fatiar</button>
+      <button id="alv-abrir" type="button" class="ghost fat-abrir alv-abrir" aria-controls="alvos">🎯 Notas-alvo</button>
     </div>
   </div>
 </footer>
@@ -148,6 +158,7 @@
 </dialog>
 
 <script src="js/music.js"></script>
+<script src="js/alvos.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/app.js"></script>
 <script src="js/levadas.js"></script>
