@@ -2540,3 +2540,51 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .dd-chave.acesa { stroke: #fff3c4; stroke-width: 1.2; }
 .dd-halo { fill: rgb(255 200 60 / .28); stroke: #ffd24d; stroke-width: 2; filter: drop-shadow(0 0 5px rgb(255 200 60 / .9)); }
 .dd-rotulos text { font: 700 11px/1 var(--f-body, sans-serif); fill: #e9e2cf; opacity: .8; }
+
+/* ---------- Dedilhado na tela (dedilhado-tela.js) ---------- */
+.dedilhado { padding-bottom: 24px; }
+.dd-palco { margin: 6px 16px 14px; padding: 14px 12px 16px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  background: radial-gradient(120% 70% at 50% 30%, rgb(233 196 106 / .14), transparent 70%), var(--surface); box-shadow: inset 0 0 0 2px rgb(233 196 106 / .3); }
+.dd-cab { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dd-cab .fat-mini { font-size: 1.8rem; }
+.dd-nome-bloco { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dd-nome { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.05; color: #f3cf7a; }
+.dd-pauta { padding: 2px 10px; border-radius: 10px; }
+.dd-pauta .pt-pauta { width: 120px !important; height: auto; }
+.dd-abas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.dd-abas:empty { display: none; }
+.dd-abas button { min-height: 40px; padding: 6px 14px; border-radius: 99px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: .88rem; color: var(--text); background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px var(--line); }
+.dd-abas button.ativo { color: #2a1d0c; background: #e9c46a; box-shadow: none; }
+.dd-desenho { width: 100%; max-width: 250px; }
+.dd-desenho .dd-sax { max-width: 250px; }
+.dd-quando { margin: 0; max-width: 34ch; font-size: .95rem; color: var(--text); min-height: 1.2em; }
+.dd-seguinte { margin: 0; font-weight: 700; color: var(--brass-soft); min-height: 1.2em; }
+.dd-pulso { display: none; gap: 10px; }
+.dd-palco.passando .dd-pulso { display: flex; }
+.dd-pulso span { width: 14px; height: 14px; border-radius: 50%; background: rgb(255 255 255 / .12); transition: background .08s; }
+.dd-pulso span.on { background: #f3cf7a; box-shadow: 0 0 12px #f3cf7a; }
+.dd-ouvir { min-height: 46px; }
+.dd-notas, .dd-passagem { margin: 0 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+.dd-notas h3, .dd-passagem h3 { margin: 4px 0 0; font-size: 1rem; }
+.dd-passagem .mudo { margin: -4px 0 0; font-size: .88rem; }
+.dd-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+.dd-grade button { min-height: 52px; border-radius: 12px; border: 0; cursor: pointer; font: inherit; color: var(--text); background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 2px; }
+.dd-grade button b { font-size: .95rem; }
+.dd-grade button small { font-size: .7rem; color: var(--muted); }
+.dd-grade button.ativo { background: #e9c46a; color: #2a1d0c; box-shadow: 0 0 14px rgb(233 196 106 / .5); }
+.dd-grade button.ativo small { color: #5b4520; }
+.dd-play { align-self: center; }
+.dd-sair, .dd-dica { display: none; }
+/* modo gravação */
+.dedilhado.gravacao { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: radial-gradient(90% 60% at 50% 40%, #163d2d 0%, #0b2219 55%, #07160f 100%); }
+.dedilhado.gravacao > :not(.dd-palco) { display: none !important; }
+.dedilhado.gravacao .dd-palco { margin: 0; width: 100%; height: 100%; justify-content: center; gap: 2vh; background: none; box-shadow: none; border-radius: 0; padding: 5vh 6vw; }
+.dedilhado.gravacao .dd-cab .fat-mini, .dedilhado.gravacao .dd-ouvir, .dedilhado.gravacao .dd-abas { display: none; }
+.dedilhado.gravacao .dd-nome { font-size: min(11vw, 6vh); }
+.dedilhado.gravacao .dd-desenho, .dedilhado.gravacao .dd-desenho .dd-sax { max-width: min(70vw, 27vh); }
+.dedilhado.gravacao .dd-pauta .pt-pauta { width: min(26vw, 13vh) !important; }
+.dedilhado.gravacao .dd-seguinte { font-size: min(5vw, 2.8vh); }
+.dedilhado.gravacao .dd-sair { display: flex; position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; align-items: center; justify-content: center; font-size: 1.6rem; color: #e9e2cf; background: rgb(255 255 255 / .06); opacity: .35; cursor: pointer; }
+.dedilhado.gravacao .dd-dica { display: flex; position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); left: 0; right: 0; justify-content: center; margin: 0; font-size: .9rem; color: #e9e2cf; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.dedilhado.gravacao .dd-dica.visivel { opacity: .7; }

@@ -1,12 +1,12 @@
 // Service worker: permite usar o app offline.
 // Estratégia "rede primeiro": com internet, sempre busca a versão nova do servidor
 // (sem usar cópia velha do navegador); sem internet, usa a cópia salva.
-const CACHE = "cma-v150";
+const CACHE = "cma-v151";
 const ARQUIVOS = [
   "./",
   "index.html",
   "styles.css",
-  "app.js", "trilha.js", "repertorio.js", "mic.js", "treino.js", "conteudo/treinos.json", "materiais.js", "evolucao.js", "motor.js", "fatiador.js", "pauta.js", "ciclo.js", "conteudo/frases.json",
+  "app.js", "trilha.js", "repertorio.js", "mic.js", "treino.js", "conteudo/treinos.json", "materiais.js", "evolucao.js", "motor.js", "fatiador.js", "pauta.js", "ciclo.js", "conteudo/frases.json", "dedilhado.js", "dedilhado-tela.js", "conteudo/dedilhados.json",
   "icones.js",
   "conteudo.js",
   "metodos.js",

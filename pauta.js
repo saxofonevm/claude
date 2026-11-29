@@ -117,7 +117,7 @@
     const cheio = comp.some(c => c.length > 9);
     const porLinha = cheio ? 1 : comp.length > 2 ? 2 : comp.length;
     const linhas = [];
-    for (let i = 0; i < comp.length; i += porLinha) linhas.push(linha(comp.slice(i, i + porLinha), beats, { formula: i === 0, destaque: opcoes.destaque }));
+    for (let i = 0; i < comp.length; i += porLinha) linhas.push(linha(comp.slice(i, i + porLinha), beats, { formula: i === 0 && opcoes.formula !== false, destaque: opcoes.destaque }));
     const larg = Math.max(...linhas.map(l => l.largura));
     // altura de cada linha: do ponto mais alto ao mais baixo desenhado (notas agudas e graves não são cortadas)
     // escala fixa: frases curtas não ficam gigantes (no máximo ~1 px por unidade)
