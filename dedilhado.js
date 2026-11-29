@@ -1,7 +1,8 @@
 // Desenho do saxofone com todas as chaves (SVG), para o Dedilhado na tela.
 // As chaves acesas (em dourado) vêm de conteudo/dedilhados.json. Também roda no Node (verificador).
 // Sax visto por quem toca (destro), como nos diagramas dos métodos: campana à direita,
-// mão esquerda em cima, direita embaixo; 3 Marias e mesinha à esquerda; laterais à direita, junto do 4, 5 e 6.
+// mão esquerda em cima, direita embaixo; 3 Marias, mesinha e laterais à esquerda
+// (laterais junto do 4, 5 e 6, como o Tiago pediu, para ficar mais fácil de ver).
 // 3 Marias: Ré embaixo, Mi♭ no meio, Fá em cima.
 (function (raiz) {
   "use strict";
@@ -20,10 +21,10 @@
     doSustGrave: { f: "p", x: 58,  y: 251, w: 18, h: 11, a: 0,   nome: "Dó♯ grave (mínimo esquerdo)" },
     siGrave:     { f: "p", x: 81,  y: 251, w: 18, h: 11, a: 0,   nome: "Si grave (mínimo esquerdo)" },
     sibGrave:    { f: "p", x: 69,  y: 270, w: 22, h: 11, a: 0,   nome: "Si♭ grave (mínimo esquerdo)" },
-    miLat:       { f: "p", x: 150, y: 314, w: 9,  h: 20, a: 0,   nome: "Mi agudo lateral" },
-    doLat:       { f: "p", x: 150, y: 338, w: 9,  h: 20, a: 0,   nome: "Dó lateral" },
-    sibLat:      { f: "p", x: 150, y: 362, w: 9,  h: 20, a: 0,   nome: "Si♭ lateral" },
-    fasAgudo:    { f: "p", x: 137, y: 362, w: 8,  h: 18, a: 0,   nome: "Fá♯ agudo" },
+    miLat:       { f: "p", x: 72,  y: 314, w: 9,  h: 20, a: 0,   nome: "Mi agudo lateral" },
+    doLat:       { f: "p", x: 72,  y: 338, w: 9,  h: 20, a: 0,   nome: "Dó lateral" },
+    sibLat:      { f: "p", x: 72,  y: 362, w: 9,  h: 20, a: 0,   nome: "Si♭ lateral" },
+    fasAgudo:    { f: "p", x: 85,  y: 362, w: 8,  h: 18, a: 0,   nome: "Fá♯ agudo" },
     k4:          { f: "c", x: 111, y: 330, r: 12, nome: "4 (Fá)" },
     k5:          { f: "c", x: 111, y: 364, r: 12, nome: "5 (Mi)" },
     fasAlt:      { f: "c", x: 132, y: 382, r: 5,  nome: "Fá♯ alternativo" },
@@ -63,7 +64,7 @@
     <path d="M123 58 L130 60 L130 420" fill="none" stroke="#5c4319" stroke-width="2" opacity=".7"/>
     <path d="M90 226 L86 262 M90 238 L96 238" stroke="#8a6a2e" stroke-width="3" stroke-linecap="round"/>
     <rect x="44" y="222" width="52" height="58" rx="10" fill="#6b5020" opacity=".55"/>
-    <path d="M128 304 L158 302 L160 374 L128 374" fill="none" stroke="#8a6a2e" stroke-width="2"/>
+    <path d="M96 304 L64 302 L62 374 L96 374" fill="none" stroke="#8a6a2e" stroke-width="2"/>
     <path d="M122 420 Q160 418 160 458" fill="none" stroke="#8a6a2e" stroke-width="2.5"/>
     <path d="M100 82 Q80 66 76 48 M98 96 Q74 96 66 92" fill="none" stroke="#8a6a2e" stroke-width="2"/>
     <path d="M62 132 L98 132" stroke="#8a6a2e" stroke-width="2"/>
@@ -92,8 +93,8 @@
     const rot = opcoes.rotulos ? `<g class="dd-rotulos">
       <text x="31" y="136" text-anchor="end">8</text>
       <text x="134" y="130">1</text><text x="134" y="172">2</text><text x="134" y="206">3</text>
-      <text x="86" y="334" text-anchor="end">4</text><text x="86" y="368" text-anchor="end">5</text><text x="86" y="402" text-anchor="end">6</text>
-      <text x="14" y="114">3 Marias</text><text x="134" y="296">laterais</text><text x="38" y="296">mesinha</text>
+      <text x="134" y="334">4</text><text x="135" y="366">5</text><text x="134" y="406">6</text>
+      <text x="14" y="114">3 Marias</text><text x="40" y="392">laterais</text><text x="38" y="296">mesinha</text>
     </g>` : "";
     return `<svg class="dd-sax" viewBox="0 0 216 496" role="img" aria-label="Dedilhado no saxofone">
       ${DEFS}${CORPO}${rot}${partes}</svg>`;
