@@ -9,7 +9,7 @@ Gravações de instrumentos reais usadas pelo app. `drums.js` traz bateria e per
 | Baixo elétrico, guitarra limpa | Karoryfer Samples | domínio público |
 | Violão de aço | Universidade de Iowa (MIS) | uso livre |
 | Órgão | VSCO 2 Community Edition | CC0 |
-| Violão de nylon, harmônio (reed organ), baixo acústico, fretless e com palheta, guitarra de jazz, pianos elétricos, sanfona, bandoneon, bateria e percussão | FluidR3_GM, de Frank Wen | CC BY 3.0 |
+| Sax alto, tenor e soprano (Ouça · Cante · Toque), violão de nylon, harmônio (reed organ), baixo acústico, fretless e com palheta, guitarra de jazz, pianos elétricos, sanfona, bandoneon, bateria e percussão | FluidR3_GM, de Frank Wen | CC BY 3.0 |
 
 Os arquivos vêm dos repositórios `nbrosowsky/tonejs-instruments`, `Tonejs/audio`,
 `gleitz/midi-js-soundfonts` e `surikov/webaudiofontdata`. Para refazer ou acrescentar

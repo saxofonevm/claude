@@ -36,40 +36,19 @@
 
   // ---------- Motor de áudio: agendamento antecipado (lookahead) ----------
   // Um relógio leve acorda a cada 25 ms e agenda as batidas dos próximos 120 ms no AudioContext.
-  const ADIANTE = 0.12, INTERVALO = 25;
+  // O som vem do motor comum (motor.js): contexto, liberação no iPhone, clique e tela acesa.
+  const MT = window.NaipeMotor;
+  const ADIANTE = MT.ADIANTE, INTERVALO = MT.INTERVALO;
   let ctx = null, mestre = null, relogio = null, tocando = false, proxima = 0, fila = [];
 
-  function criarAudio() {
-    if (ctx) return ctx;
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return null;
-    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch { /* iOS 17+: toca com o silencioso */ }
-    ctx = new Ctx();
-    mestre = ctx.createGain();
-    mestre.gain.value = cfg.volume;
-    mestre.connect(ctx.destination);
-    return ctx;
-  }
   // Chamado dentro de um toque: libera o áudio no iPhone e no Android
   function liberarAudio() {
-    const c = criarAudio();
-    if (!c) return false;
-    if (c.state !== "running") c.resume();
-    const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0);
+    if (!MT.liberar()) return false;
+    ctx = MT.contexto();
+    if (!mestre) mestre = MT.canal(cfg.volume);
     return true;
   }
-
-  function clique(t, tipo) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "square";
-    o.frequency.value = tipo === "um" ? 1760 : tipo === "conta" ? 880 : 1100;
-    const pico = tipo === "um" ? 0.9 : 0.5;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(pico, t + 0.002);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + (tipo === "um" ? 0.06 : 0.04));
-    o.connect(g); g.connect(mestre);
-    o.start(t); o.stop(t + 0.08);
-  }
+  const clique = (t, tipo) => MT.clique(t, tipo, mestre);
 
   // Avança a posição agendada uma batida e aplica a regra dos degraus no fim de cada volta
   function proximaPosicao(p) {
@@ -130,15 +109,8 @@
     pintar();
   }
 
-  // ---------- Tela acesa (Wake Lock) ----------
-  let trava = null;
-  async function manterTelaAcesa(sim) {
-    try {
-      if (sim && "wakeLock" in navigator && !trava) { trava = await navigator.wakeLock.request("screen"); trava.addEventListener("release", () => { trava = null; }); }
-      if (!sim && trava) { await trava.release(); trava = null; }
-    } catch { /* sem suporte: segue sem travar a tela */ }
-  }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && tocando) manterTelaAcesa(true); });
+  // ---------- Tela acesa (Wake Lock, pelo motor comum) ----------
+  const manterTelaAcesa = sim => MT.telaAcesa("fatiador", sim);
 
   // ---------- A tela acompanha o relógio de áudio ----------
   function acompanhar() {

@@ -33,7 +33,11 @@ const INST = {
   organ: ['tone', 'organ', MID5, 3, -10],
   acc: ['fluid', 'accordion', MID, 3, -9],
   band: ['fluid', 'tango_accordion', MID, 3, -9],
-  harm: ['fluid', 'reed_organ', MID, 3, -9]
+  harm: ['fluid', 'reed_organ', MID, 3, -9],
+  // Sax virtual (Ouça · Cante · Toque): extensão real de cada sax, uma gravação a cada 3 semitons
+  saxA: ['fluid', 'alto_sax', [49, 52, 55, 58, 61, 64, 67, 70, 73, 76, 79], 3.5, -3],
+  saxT: ['fluid', 'tenor_sax', [44, 47, 50, 53, 56, 59, 62, 65, 68, 71, 74], 3.5, -3],
+  saxS: ['fluid', 'soprano_sax', [56, 59, 62, 65, 68, 71, 74, 77, 80, 83, 86], 3.5, -3]
 };
 const DRUMS = [35, 36, 37, 38, 40, 41, 42, 51, 54, 56, 60, 61, 63, 64, 65, 67, 68, 70, 73, 74, 75, 76, 77, 80, 81];
 

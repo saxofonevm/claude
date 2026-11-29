@@ -1,0 +1,85 @@
+{
+  "versao": 1,
+  "frases": [
+    {
+      "id": "f01",
+      "titulo": "Escala com salto",
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 80,
+      "notas": "G4/8 A4/8 B4/8 C5/8 D5/4 G5/4 | F#5/8 E5/8 D5/8 C5/8 B4/2",
+      "dica": "Sobe pela escala de Sol, salta e volta descendo. Cante os nomes das notas."
+    },
+    {
+      "id": "f02",
+      "titulo": "Arpejo que canta",
+      "pilar": "melodia",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 76,
+      "notas": "C5/4 E5/8 G5/8 C6/4 G5/4 | A5/8 G5/8 E5/8 C5/8 D5/2",
+      "dica": "Arpejo de Dó maior: ouça como cada nota do acorde soa diferente."
+    },
+    {
+      "id": "f03",
+      "titulo": "Síncope do samba",
+      "pilar": "ritmo",
+      "compasso": "2/4",
+      "compassos": 2,
+      "bpm": 72,
+      "notas": "G4/16 A4/8 G4/16 B4/8 D5/8 | C5/16 B4/8 A4/16 G4/4",
+      "dica": "Semicolcheia, colcheia, semicolcheia: cante batendo o pé no tempo."
+    },
+    {
+      "id": "f04",
+      "titulo": "Frase de baião",
+      "pilar": "ritmo",
+      "compasso": "2/4",
+      "compassos": 2,
+      "bpm": 88,
+      "notas": "D5/8. D5/16 C5/8 A4/8 | G4/8. A4/16 C5/4",
+      "dica": "A célula do baião (pontuada e semicolcheia) na melodia."
+    },
+    {
+      "id": "f05",
+      "titulo": "Frase de choro",
+      "pilar": "articulacao",
+      "compasso": "2/4",
+      "compassos": 2,
+      "bpm": 66,
+      "notas": "D5/16 E5/16 F5/16 A5/16 D6/8 C6/8 | A5/16 G5/16 F5/16 E5/16 D5/4",
+      "dica": "Semicolcheias leves e destacadas, sem cortar o ar."
+    },
+    {
+      "id": "f06",
+      "titulo": "Frase longa de balada",
+      "pilar": "dinamica",
+      "compasso": "4/4",
+      "compassos": 4,
+      "bpm": 66,
+      "notas": "E5/2 D5/4 C5/4 | B4/2. G4/4 | A4/4 B4/4 C5/4 E5/4 | D5/1",
+      "dica": "Cresça até o terceiro compasso e diminua na nota longa do final."
+    },
+    {
+      "id": "f07",
+      "titulo": "Blues em Fá",
+      "pilar": "ornamentos",
+      "compasso": "4/4",
+      "compassos": 2,
+      "bpm": 88,
+      "notas": "F4/8 Ab4/8 Bb4/8 B4/8 C5/4 Eb5/4 | C5/8 Bb4/8 Ab4/8 F4/8 p/2",
+      "dica": "Escala blues. Depois de cantar, toque com um bend na nota mais aguda."
+    },
+    {
+      "id": "f08",
+      "titulo": "Pergunta e resposta",
+      "pilar": "escuta",
+      "compasso": "4/4",
+      "compassos": 4,
+      "bpm": 84,
+      "notas": "G4/4 B4/4 D5/2 | C5/4 B4/8 A4/8 G4/2 | A4/4 C5/4 E5/2 | D5/8 C5/8 B4/8 A4/8 G4/2",
+      "dica": "Dois compassos perguntam, dois respondem. Repare onde a frase respira."
+    }
+  ]
+}
