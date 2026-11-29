@@ -61,11 +61,12 @@
     soltarNotas();
     while (proxima < horizonte()) {
       const p = pos;
-      if (p.contagem) {
+      if (p.prep) {
+        // 1 compasso de preparação antes de cada fase: mostra a próxima e conta para entrar
         MT().clique(proxima, p.beat === 0 ? "um" : "conta", canalClique);
-        fila.push({ t: proxima, contagem: true, beat: p.beat, beatsCompasso: beats });
+        fila.push({ t: proxima, prep: true, proxFase: lista[p.faseIdx], faseIdx: p.faseIdx, beat: p.beat, beatsCompasso: beats, ciclo: p.ciclo, bpm });
         p.beat++;
-        if (p.beat >= beats) { pos = { contagem: false, faseIdx: 0, beat: 0, ciclo: 1 }; }
+        if (p.beat >= beats) { p.prep = false; p.beat = 0; }
       } else {
         const fase = lista[p.faseIdx];
         MT().clique(proxima, p.beat % beats === 0 ? "um" : "normal", canalClique);
@@ -77,7 +78,7 @@
         fila.push({ t: proxima, fase, faseIdx: p.faseIdx, beat: p.beat, total, ciclo: p.ciclo, beatsCompasso: beats, bpm });
         p.beat++;
         if (p.beat >= total) {
-          p.beat = 0; p.faseIdx++;
+          p.beat = 0; p.faseIdx++; p.prep = true; // a próxima fase começa com 1 compasso de preparação
           if (p.faseIdx >= lista.length) {
             p.faseIdx = 0; p.ciclo++;
             // Subida: a cada N ciclos completos, sobe um degrau até o andamento da frase
@@ -112,7 +113,7 @@
     const ult = cfg.ultima[f.id];
     bpm = cfg.subir ? (retomar && ult && ult < alvo() ? ult : inicioSubida()) : bpmDe(f);
     retomar = false; maxAlcancado = bpm;
-    pos = { contagem: true, beat: 0 };
+    pos = { prep: true, faseIdx: 0, beat: 0, ciclo: 1 };
     proxima = ctx.currentTime + 0.1;
     agendar();
     relogio = setInterval(agendar, M.INTERVALO);
@@ -139,7 +140,7 @@
     while (fila.length && fila[0].t <= agora) {
       const ev = fila.shift();
       if (ev.nota !== undefined) { tela.nota = ev.nota; mudou = true; continue; }
-      if (ev.contagem) tela = { ...tela, contagem: true, fase: null, beat: ev.beat, beatsCompasso: ev.beatsCompasso, nota: -1 };
+      if (ev.prep) tela = { ...tela, contagem: true, fase: null, proxFase: ev.proxFase, faseIdx: ev.faseIdx, beat: ev.beat, beatsCompasso: ev.beatsCompasso, ciclo: ev.ciclo, bpm: ev.bpm, nota: -1 };
       else tela = { ...tela, contagem: false, fase: ev.fase, faseIdx: ev.faseIdx, beat: ev.beat, total: ev.total, ciclo: ev.ciclo, beatsCompasso: ev.beatsCompasso, bpm: ev.bpm, nota: ev.fase === "ouca" ? tela.nota : -1 };
       mudou = true;
     }
@@ -211,16 +212,18 @@
     const f = frase(), lista = fases();
     const palco = $("#cic-palco");
     const fase = tocando ? tela.fase : null;
-    palco.className = "cic-palco" + (fase ? " fase-" + fase : tocando && tela.contagem ? " contagem" : "");
-    $("#cic-palavra").textContent = aviso ? "…" : !tocando ? "PRONTO" : tela.contagem ? String((tela.beat || 0) + 1) : NOMES[fase] || "";
-    $("#cic-acao").textContent = aviso || (!tocando ? "Toque no play para começar" : tela.contagem ? "Contagem" : ACAO[fase] || "");
-    const prog = tocando && fase ? (tela.beat + 1) / tela.total : 0;
+    const prep = tocando && tela.contagem && tela.proxFase;
+    palco.className = "cic-palco" + (fase ? " fase-" + fase : prep ? " prep fase-" + tela.proxFase : "");
+    const falta = prep ? (tela.beatsCompasso || 4) - (tela.beat || 0) : 0;
+    $("#cic-palavra").textContent = aviso ? "…" : !tocando ? "PRONTO" : prep ? NOMES[tela.proxFase] : NOMES[fase] || "";
+    $("#cic-acao").textContent = aviso || (!tocando ? "Toque no play para começar" : prep ? `Prepare-se · ${falta}` : ACAO[fase] || "");
+    const prog = tocando && fase ? (tela.beat + 1) / tela.total : prep ? ((tela.beat || 0) + 1) / (tela.beatsCompasso || 4) : 0;
     $("#cic-barra").style.width = `${Math.round(prog * 100)}%`;
     const tocandoBpm = tela.bpm || bpm, chegou = cfg.subir && tocando && fase && tocandoBpm >= alvo();
-    $("#cic-ciclo").textContent = tocando && fase ? `Ciclo ${tela.ciclo} · ${tocandoBpm} BPM${cfg.subir ? (chegou ? " · Chegou no andamento!" : ` → ${alvo()}`) : ""}`
+    $("#cic-ciclo").textContent = tocando && (fase || prep) ? `Ciclo ${tela.ciclo} · ${tocandoBpm} BPM${cfg.subir ? (chegou ? " · Chegou no andamento!" : ` → ${alvo()}`) : ""}`
       : cfg.subir ? `${inicioSubida()} → ${alvo()} BPM` : `${bpmDe(f)} BPM`;
     $("#cic-ciclo").classList.toggle("chegou", !!chegou);
-    $("#cic-fases").innerHTML = lista.map((x, i) => `<span class="cic-f fase-${x}${tocando && fase && i === tela.faseIdx ? " atual" : ""}">${NOMES[x]}</span>`).join("");
+    $("#cic-fases").innerHTML = lista.map((x, i) => `<span class="cic-f fase-${x}${tocando && (fase || prep) && i === tela.faseIdx ? (prep ? " proxima" : " atual") : ""}">${NOMES[x]}</span>`).join("");
     const p = $("#cic-play");
     p.textContent = tocando ? "❚❚" : "▶"; p.setAttribute("aria-label", tocando ? "Pausar" : "Tocar"); p.classList.toggle("tocando", tocando);
     // nota que está soando, acesa na partitura
