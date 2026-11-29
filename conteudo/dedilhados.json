@@ -235,7 +235,7 @@
     },
     {
       "id": "Bb4",
-      "nome": "Si♭",
+      "nome": "Si♭ / Lá♯",
       "dedilhados": [
         {
           "nome": "Padrão",
@@ -243,16 +243,17 @@
             "k1",
             "bis"
           ],
-          "quando": "Si♭ de bis: o mais usado em tons de bemol, quando não há Si natural por perto.",
+          "quando": "Si♭ (ou Lá♯) de bis: dedo 1 + a chavinha pequena logo abaixo dele. O mais usado em tons de bemol, quando não há Si natural por perto.",
           "revisado": false
         },
         {
           "nome": "Alternativo 1",
           "chaves": [
             "k1",
+            "k2",
             "sibLat"
           ],
-          "quando": "Si♭ de chave lateral: em escalas cromáticas e quando vem do Si ou vai para o Si.",
+          "quando": "Si♭ (ou Lá♯) de chave lateral: dedos do Lá + chave lateral. Em escalas cromáticas e quando vem do Si ou vai para o Si.",
           "revisado": false
         },
         {
@@ -476,7 +477,7 @@
     },
     {
       "id": "Bb5",
-      "nome": "Si♭",
+      "nome": "Si♭ / Lá♯",
       "dedilhados": [
         {
           "nome": "Padrão",
@@ -485,7 +486,7 @@
             "k1",
             "bis"
           ],
-          "quando": "Si♭ de bis, como na região média.",
+          "quando": "Si♭ (ou Lá♯) de bis, como na região média.",
           "revisado": false
         },
         {
@@ -493,9 +494,10 @@
           "chaves": [
             "oitava",
             "k1",
+            "k2",
             "sibLat"
           ],
-          "quando": "Si♭ de chave lateral, como na região média.",
+          "quando": "Si♭ (ou Lá♯) de chave lateral, como na região média: dedos do Lá + chave lateral.",
           "revisado": false
         },
         {
