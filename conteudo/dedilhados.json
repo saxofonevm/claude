@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "publicado": false,
-  "aviso": "Todos os dedilhados estão 'a revisar' (revisado: false). Nada vai para os alunos antes da aprovação do Tiago.",
+  "aviso": "Todos os dedilhados foram revisados e aprovados pelo Tiago (29/11/2026).",
   "notas": [
     {
       "id": "Bb3",
@@ -569,7 +569,7 @@
             "palmRe"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -581,7 +581,7 @@
           "nome": "Padrão",
           "chaves": [
             "oitava",
-            "palmRe",
+            "palmFa",
             "palmMib"
           ],
           "quando": "",
@@ -597,12 +597,12 @@
           "nome": "Padrão",
           "chaves": [
             "oitava",
-            "palmRe",
+            "palmFa",
             "palmMib",
-            "miLat"
+            "sibLat"
           ],
           "quando": "",
-          "revisado": false
+          "revisado": true
         }
       ]
     },
@@ -646,7 +646,7 @@
             "sibLat"
           ],
           "quando": "Chave de oitava, Fá de frente (acima do 1), dedo 3 e a chave lateral do Si♭/Lá♯.",
-          "revisado": false
+          "revisado": true
         }
       ]
     }
