@@ -368,7 +368,7 @@
 
   function lerRota() {
     const [, tela = "inicio", id = null] = location.hash.replace(/^#/, "").split("/");
-    const validas = ["inicio", "raizes", "raiz", "ex", "tocar", "metodos", "metodo", "diario", "ajustes", "trilha", "estudo"];
+    const validas = ["inicio", "raizes", "raiz", "ex", "tocar", "metodos", "metodo", "diario", "ajustes", "trilha", "estudo", "fatiador"];
     rotaAtual = validas.includes(tela) ? { tela, id: id && decodeURIComponent(id) } : { tela: "inicio", id: null };
     if (rotaAtual.tela === "raiz" && !RAIZ[rotaAtual.id]) rotaAtual = { tela: "raizes", id: null };
     if (rotaAtual.tela === "ex" && !EXERCICIO[rotaAtual.id]) rotaAtual = { tela: "raizes", id: null };
@@ -397,6 +397,7 @@
       case "metodo": renderMetodo(rotaAtual.id); break;
       case "diario": renderInicio(); renderDiario(); if (window.NaipeMateriais) window.NaipeMateriais.render(); if (window.NaipeEvolucao) window.NaipeEvolucao.render(); break;
       case "ajustes": renderAjustes(); break;
+      case "fatiador": if (window.NaipeFatiador) window.NaipeFatiador.render(); break;
       case "trilha": if (window.NaipeTrilha) window.NaipeTrilha.render(rotaAtual.id); break;
       case "estudo": if (window.NaipeTrilha) window.NaipeTrilha.render(null, "estudo"); porDica(); break;
     }

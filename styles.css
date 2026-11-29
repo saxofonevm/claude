@@ -2340,3 +2340,31 @@ dialog.dlg-beta::backdrop { background: var(--bg, #04170f); }
 
 /* Pilar: etiqueta "Próximo" na dica fechada */
 .ram-prox { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; font-size: .62rem; letter-spacing: .06em; color: var(--on-brass); background: var(--latao); vertical-align: 1px; }
+
+/* ---------- Fatiador ---------- */
+.btn-fatiador { text-decoration: none; }
+.fatiador { padding-bottom: 24px; }
+.fat-topo .mudo { margin-top: 4px; }
+.fat-palco { margin: 6px 16px 16px; padding: 22px 16px 20px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 18px;
+  background: radial-gradient(120% 90% at 50% 0%, rgb(212 162 76 / .16), transparent 65%), var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.fat-bpm { display: flex; align-items: baseline; gap: 8px; line-height: 1; }
+.fat-bpm span { font-family: var(--f-display); font-weight: 800; font-size: clamp(5.5rem, 30vw, 8.5rem); letter-spacing: -.03em; color: var(--brass-soft); font-variant-numeric: tabular-nums; }
+.fat-bpm small { font-size: 1.1rem; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+.fat-pontos { display: flex; gap: 16px; justify-content: center; }
+.fat-ponto { width: 26px; height: 26px; border-radius: 50%; background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .12); }
+.fat-ponto.um { box-shadow: inset 0 0 0 2px var(--brass); }
+.fat-ponto.ativo { background: var(--ok); box-shadow: 0 0 18px var(--ok); }
+.fat-ponto.um.ativo { background: var(--brass); box-shadow: 0 0 22px var(--brass); }
+.fat-ponto.bate { animation: fat-bate .18s ease-out; }
+@keyframes fat-bate { from { transform: scale(1.35); } to { transform: scale(1); } }
+.fat-ajuste-bpm { display: flex; align-items: center; gap: 20px; }
+.fat-redondo { width: 64px; height: 64px; border-radius: 50%; border: 0; font-size: 2rem; font-weight: 700; color: var(--text); background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.fat-play { width: 96px; height: 96px; border-radius: 50%; border: 0; font-size: 2.2rem; cursor: pointer; color: #2a1d0c; background: linear-gradient(145deg, #f6d27a, #d4a24c 55%, #a8772f); box-shadow: 0 10px 30px -10px #d4a24c; }
+.fat-play.tocando { font-size: 1.8rem; }
+.fat-redondo:active, .fat-play:active { transform: scale(.95); }
+.fat-ajustes { margin: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+.fat-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .95rem; }
+.fat-linha select { min-width: 96px; min-height: 40px; font-size: 1rem; }
+.fat-linha input[type=range] { flex: 1; max-width: 60%; }
+.fat-aviso-ios { margin: 12px 16px 0; }
+@media (prefers-reduced-motion: reduce) { .fat-ponto.bate { animation: none; } }
