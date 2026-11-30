@@ -492,40 +492,43 @@
 
   // Diagrama do percurso: um saxofone de onde nascem as raízes.
   // Cada raiz se preenche com a sua cor conforme o progresso do aluno.
+  // Meu percurso · "Sax vivo": o sax no centro e os 6 pilares em círculo, cada um com o seu anel de progresso.
+  // Cada pilar concluído acende uma chave do sax; o pilar da vez brilha em neon.
   function arvoreSVG() {
-    const n = RAIZES.length || 1;
-    const larg = 340, origem = { x: 170, y: 142 };
-    const pontas = RAIZES.map((_, i) => {
-      const t = n === 1 ? 0.5 : i / (n - 1);
-      return { x: 26 + t * (larg - 52), y: 236 };
-    });
-    const raizes = RAIZES.map((raiz, i) => {
-      const { x, y } = pontas[i];
-      const d = `M${origem.x} ${origem.y} C${origem.x} ${origem.y + 50}, ${x} ${y - 70}, ${x} ${y}`;
-      const p = progressoRaiz(raiz);
-      return `<a href="#/raiz/${encodeURIComponent(raiz.id)}" aria-label="${i + 1}º pilar: ${escapar(raiz.titulo)}, ${p.pct}% concluído" style="color:${escapar(raiz.cor)}">
-        <path d="${d}" class="raiz-base"/>
-        ${p.pct ? `<path d="${d}" pathLength="100" class="raiz-cor" stroke-dasharray="${p.pct} 100"/>` : ""}
-        <circle cx="${x}" cy="${y}" r="7" class="pulso-no" style="animation-delay:${(i * 0.35).toFixed(2)}s"/>
-        <circle cx="${x}" cy="${y}" r="16" class="alvo-toque"/>
-        <circle cx="${x}" cy="${y}" r="7" class="${p.feitos ? "no cheio" : "no"}"/>
-        <text x="${x}" y="${y + 28}" text-anchor="middle" class="raiz-nome">${escapar(raiz.curto || raiz.titulo)}</text>
-        <text x="${x}" y="${y + 43}" text-anchor="middle" class="raiz-pct">${p.pct}%</text>
+    const n = RAIZES.length || 1, cx = 170, cy = 160, raio = 120, R = 21, volta = 2 * Math.PI * R;
+    const atual = proximoExercicio();
+    const chavesXY = [[161, 68], [159, 82], [157, 96], [155, 110], [153, 123], [186, 120]];
+    const pilares = RAIZES.map((raiz, i) => {
+      const ang = (-90 + i * 360 / n) * Math.PI / 180;
+      const x = Math.round(cx + raio * Math.cos(ang)), y = Math.round(cy + raio * Math.sin(ang));
+      const p = progressoRaiz(raiz), agora = !!(atual && atual.raiz === raiz), aberta = liberada(raiz);
+      const rotY = i === 0 ? y - R - 9 : y + R + 17;
+      const centro = p.completa ? "✓" : !aberta ? "🔒" : `${p.pct}%`;
+      return `<a href="#/raiz/${encodeURIComponent(raiz.id)}" class="sv-pilar${agora ? " agora" : ""}${p.completa ? " completo" : ""}" aria-label="${i + 1}º pilar: ${escapar(raiz.titulo)}, ${p.pct}% concluído${agora ? ", você está aqui" : ""}" style="color:${escapar(raiz.cor)};--cor2:${escapar(raiz.cor2 || raiz.cor)}">
+        ${agora ? `<circle cx="${x}" cy="${y}" r="${R + 6}" class="sv-neon"/>` : ""}
+        <circle cx="${x}" cy="${y}" r="${R + 10}" class="sv-toque"/>
+        <circle cx="${x}" cy="${y}" r="${R}" class="sv-fundo"/>
+        ${p.pct ? `<circle cx="${x}" cy="${y}" r="${R}" class="sv-anel" stroke-dasharray="${(p.pct / 100 * volta).toFixed(1)} ${volta.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>` : ""}
+        <text x="${x}" y="${y + 4.5}" text-anchor="middle" class="sv-pct">${centro}</text>
+        <text x="${x}" y="${rotY}" text-anchor="middle" class="sv-nome">${escapar(raiz.curto || raiz.titulo)}</text>
       </a>`;
     }).join("");
-    const chaves = [[161, 68], [159, 82], [157, 96], [155, 110], [153, 123]]
-      .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.2" class="sax-chave"/>`).join("");
-    return `<svg viewBox="0 0 ${larg} 296" role="img" style="--sobe:-18px" aria-label="Meu percurso: um saxofone e os seis pilares do Naipe">
+    const chaves = chavesXY.map(([x, y], i) => {
+      const r = RAIZES[i], acesa = r && progressoRaiz(r).completa;
+      return `<circle cx="${x}" cy="${y}" r="${i === 5 ? 3.8 : 4.4}" class="sax-chave${acesa ? " acesa" : ""}"/>`;
+    }).join("");
+    return `<svg viewBox="0 0 340 322" role="img" aria-label="Meu percurso: um saxofone com os seis pilares do Naipe em volta">
       <defs>
         <linearGradient id="latao" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#fbe3a4"/><stop offset=".45" stop-color="#d9a547"/><stop offset="1" stop-color="#8a5a1c"/>
         </linearGradient>
         <radialGradient id="brilho-sax" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#d4a24c" stop-opacity=".35"/><stop offset="1" stop-color="#d4a24c" stop-opacity="0"/>
+          <stop offset="0" stop-color="#3dffb0" stop-opacity=".2"/><stop offset=".6" stop-color="#d4a24c" stop-opacity=".12"/><stop offset="1" stop-color="#d4a24c" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <g transform="translate(0 -18)"><circle cx="166" cy="96" r="96" fill="url(#brilho-sax)"/>
-      <g class="sax" fill="none" stroke-linecap="round">
+      <circle cx="${cx}" cy="${cy}" r="${raio}" class="sv-orbita"/>
+      <circle cx="${cx}" cy="${cy}" r="88" fill="url(#brilho-sax)"/>
+      <g transform="translate(3 66)"><g class="sax" fill="none" stroke-linecap="round">
         <path d="M162 52C162 36 146 26 128 30" stroke="url(#latao)" stroke-width="6"/>
         <path d="M128 30L113 35.5" stroke="#18181d" stroke-width="8.5"/>
         <path d="M126 27.5l3 6.5" stroke="#f6d58b" stroke-width="2.2"/>
@@ -535,12 +538,31 @@
         <path d="M163 56l-11 70" stroke="#fff3cf" stroke-opacity=".45" stroke-width="2"/>
         <ellipse cx="202" cy="82" rx="20" ry="8.5" transform="rotate(-18 202 82)" fill="url(#latao)"/>
         <ellipse cx="202.5" cy="81.5" rx="14.5" ry="5" transform="rotate(-18 202.5 81.5)" fill="#2a1d09"/>
-        ${chaves}
-        <circle cx="186" cy="120" r="3.6" class="sax-chave"/>
         <path d="M168 60c6 4 6 12 4 18" stroke="#b7863a" stroke-width="2"/>
+        ${chaves}
       </g></g>
-      ${raizes}
+      ${pilares}
     </svg>`;
+  }
+
+  // Cartão "Agora": o pilar da vez explicado, com o próximo exercício a um toque
+  function cartaoAgora() {
+    const atual = proximoExercicio();
+    if (!atual) {
+      if (temBloqueio()) {
+        const bloq = RAIZES.find(r => !liberada(r));
+        return `<div class="sv-agora"><p class="sv-agora-sob">Próximo passo</p><p class="sv-agora-tit">Desbloqueie ${escapar(bloq.titulo)}</p><p class="mudo">Você concluiu a parte grátis do percurso.</p><a class="sv-continuar" href="#/raiz/${encodeURIComponent(bloq.id)}">Conhecer o pilar ${escapar(bloq.titulo)}</a></div>`;
+      }
+      return `<div class="sv-agora"><p class="sv-agora-sob">Percurso completo</p><p class="sv-agora-tit">Todas as chaves acesas!</p><p class="mudo">Você trabalhou os seis pilares do Naipe. Escolha um para aprofundar.</p><a class="sv-continuar" href="#/raizes">Revisar um pilar</a></div>`;
+    }
+    const { raiz, ex } = atual, i = RAIZES.indexOf(raiz), p = progressoRaiz(raiz), comecando = !Object.keys(estado.feitos).some(id => EXERCICIO[id]);
+    return `<div class="sv-agora" style="--cor:${escapar(raiz.cor)};--cor2:${escapar(raiz.cor2 || raiz.cor)}">
+      <p class="sv-agora-sob">${comecando ? "Comece por aqui" : "Agora"} · ${i + 1}º pilar</p>
+      <p class="sv-agora-tit">${escapar(raiz.titulo)}</p>
+      <p class="mudo">${escapar(raiz.resumo || "")}</p>
+      <div class="sv-agora-prog"><span class="sv-agora-barra"><span style="width:${p.pct}%"></span></span>${p.feitos} de ${p.total} exercícios</div>
+      <a class="sv-continuar" href="#/ex/${encodeURIComponent(ex.id)}">▶ ${comecando ? "Começar" : "Continuar"}: ${escapar(ex.titulo)}</a>
+    </div>`;
   }
 
   // Letreiros: frase do dia e rádio
@@ -591,12 +613,10 @@
 
     const totalFeitos = Object.keys(estado.feitos).filter(id => EXERCICIO[id]).length;
     const pctTotal = TOTAL_EXERCICIOS ? Math.round((totalFeitos / TOTAL_EXERCICIOS) * 100) : 0;
-    $("#arvore").innerHTML = arvoreSVG() + `<span class="dica-toque">${icone("seta")}Toque num pilar para abrir</span>`;
+    $("#arvore").innerHTML = arvoreSVG() + cartaoAgora();
     $("#percurso-pct").textContent = `${pctTotal}%`;
-    $("#arvore-legenda").textContent = pctTotal === 0
-      ? "Comece pela Escuta: cada exercício concluído fortalece um pilar."
-      : pctTotal === 100 ? "Percurso completo. Todos os pilares do Naipe foram trabalhados."
-      : `${totalFeitos} de ${TOTAL_EXERCICIOS} exercícios concluídos.`;
+    $("#arvore-legenda").textContent = pctTotal === 100 ? "Percurso completo. Todos os pilares do Naipe foram trabalhados."
+      : `${totalFeitos} de ${TOTAL_EXERCICIOS} exercícios · cada pilar concluído acende uma chave do sax. Toque num pilar para abrir.`;
 
     renderEstudoDia();
 

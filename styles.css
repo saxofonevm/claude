@@ -2650,3 +2650,28 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 /* Área de toque confortável (pelo menos 40 px de altura) nos botões pequenos */
 .tocar-marca { min-height: 38px; padding: 8px 12px; }
 :is(.treino-trocar, .rever-bv, .apoio-tocar .link-acao) { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+
+/* ---------- Meu percurso · Sax vivo ---------- */
+.arvore .sv-orbita { fill: none; stroke: rgb(255 255 255 / .09); stroke-width: 1.5; stroke-dasharray: 3 6; }
+.arvore .sv-fundo { fill: #0a1c15; stroke: rgb(255 255 255 / .1); stroke-width: 4; }
+.arvore .sv-anel { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 4px currentColor); }
+.arvore .sv-pilar.completo .sv-fundo { fill: currentColor; fill-opacity: .22; stroke: currentColor; }
+.arvore .sv-pct { fill: var(--cor2); font: 800 12px var(--f-body); }
+.arvore .sv-nome { fill: var(--text); font: 700 11.5px var(--f-body); }
+.arvore .sv-pilar.agora .sv-nome { fill: var(--neon, #3dffb0); }
+.arvore .sv-toque { fill: transparent; }
+.arvore .sv-neon { fill: none; stroke: var(--neon, #3dffb0); stroke-width: 2; filter: drop-shadow(0 0 6px #3dffb0); transform-box: fill-box; transform-origin: center; animation: sv-pulsa 2s ease-in-out infinite; }
+@keyframes sv-pulsa { 50% { opacity: .45; transform: scale(1.08); } }
+.arvore .sv-pilar .sv-fundo { transition: transform .2s ease; transform-box: fill-box; transform-origin: center; }
+.arvore .sv-pilar:is(:hover, :focus, :active) .sv-fundo { transform: scale(1.08); }
+.arvore .sax-chave.acesa { fill: #3dffb0; stroke: #c8ffe8; filter: drop-shadow(0 0 5px #3dffb0); }
+.sv-agora { position: relative; margin-top: 6px; padding: 14px; border-radius: 16px; background: rgb(255 255 255 / .04); box-shadow: 0 0 0 1.5px var(--neon, #3dffb0), 0 0 22px -6px rgb(61 255 176 / .6); text-align: left; }
+.sv-agora-sob { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cor2, var(--brass-soft)); }
+.sv-agora-tit { font-size: 1.1rem; font-weight: 800; margin: 2px 0 4px; color: var(--text); }
+.sv-agora .mudo { font-size: .86rem; line-height: 1.4; }
+.sv-agora-prog { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.sv-agora-barra { flex: 1; height: 5px; border-radius: 99px; background: rgb(255 255 255 / .1); overflow: hidden; }
+.sv-agora-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--cor, var(--neon)); }
+.sv-continuar { display: block; margin-top: 12px; padding: 12px 14px; border-radius: 14px; text-align: center; text-decoration: none; font-weight: 800; color: #2a1d0c; background: #e9c46a; }
+.arvore-legenda { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .arvore .sv-neon { animation: none; } }
