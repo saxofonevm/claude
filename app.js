@@ -2212,7 +2212,8 @@
 
     const check = (k, rot) => `<button class="ed-check" type="button" data-ed-check="${k}" aria-pressed="${f[k]}" aria-label="${f[k] ? "Desmarcar" : "Marcar"} ${rot}">${icone("check")}</button>`;
 
-    caixa.innerHTML = `<div class="ed-topo"><span class="ed-rotulo">${icone("lampada")}Dica de estudo</span><span class="ed-conta${total === 3 ? " completo" : ""}">${total === 3 ? `${icone("check")}Completo` : `${total} de 3`}</span></div>
+    // Recolhida numa linha só; o aluno toca para abrir os 3 passos (o estado fica até sair da tela)
+    caixa.innerHTML = `<details class="ed-dobra"${edAberta ? " open" : ""}><summary class="ed-topo"><span class="ed-rotulo">${icone("lampada")}Dica de estudo</span><span class="ed-conta${total === 3 ? " completo" : ""}">${total === 3 ? `${icone("check")}Completo` : `${total} de 3`}</span><span class="ed-abre" aria-hidden="true">⌄</span></summary>
       <div class="ed-barra"><span style="width:${Math.round(total / 3 * 100)}%"></span></div>
       <ol class="ed-passos">
         <li class="ed-passo${f.aq ? " feito" : ""}">${check("aq", "aquecimento")}
@@ -2222,8 +2223,10 @@
           <a class="ed-acao" href="${ex.href}">
             <span class="ed-ic ilus-caixa">${ex.ilus}</span><span class="ed-texto"><small>2 · ${escapar(ex.sobre)}</small><strong>${escapar(ex.titulo)}</strong><span>${escapar(ex.sub)}</span></span>${icone("seta", "ed-seta")}</a></li>
         <li class="ed-passo${f.tc ? " feito" : ""}">${check("tc", "tocar junto")}${tc}</li>
-      </ol>`;
+      </ol></details>`;
+    caixa.querySelector(".ed-dobra").addEventListener("toggle", ev => { edAberta = ev.target.open; });
   }
+  let edAberta = false;
 
   $("#estudo-dia").addEventListener("click", ev => {
     const c = ev.target.closest("[data-ed-check]");

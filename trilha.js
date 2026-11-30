@@ -1869,10 +1869,10 @@
       const pl = estadoPlano(), teoriaFeita = PRINCIPAIS.filter(l => !l.sessao).every(l => prog.feitas[l.id]), bloqueado = !ABERTO && prog.perfil !== "toca" && !teoriaFeita;
       raiz().innerHTML = `
       <header class="cabecalho">
-        ${partesEstudos("estudo")}
         <p class="sobretitulo">Estudos${modoTxt}</p>
         <h1>Plano de estudos</h1>
         <p class="mudo">Três módulos de três meses, com sessões de 30 a 45 minutos e os métodos da biblioteca. Em cada bloco você conta como foi, e o professor virtual ajusta o próximo passo: o exercício e o andamento. Toque num módulo para abrir as semanas.</p>
+        ${partesEstudos("estudo")}
       </header>
       <div class="corpo tr-corpo"><div id="tr-dica"></div>
         ${bloqueado ? `<section class="cartao tr-porque"><span class="rotulo">Quando começar</span><p class="mudo">O plano abre quando você conclui a Teoria. Se você já lê partitura e toca, pode começar agora.</p><button class="btn" id="tr-ja-toco" type="button">Já toco, quero começar o plano</button></section>` : pl.n ? `<section class="cartao tr-porque"><span class="rotulo">Meu plano</span><p class="mudo"><strong>${pl.n}</strong> ${pl.n === 1 ? "sessão feita" : "sessões feitas"}. O tempo de cada sessão fica no seu Diário.</p></section>` : ""}
@@ -1891,10 +1891,10 @@
     }
     raiz().innerHTML = `
       <header class="cabecalho">
-        ${partesEstudos("teoria")}
         <p class="sobretitulo">Estudos · Teoria${modoTxt}</p>
         <h1>Do zero à formatura</h1>
         <p class="mudo">Lições de 3 a 5 minutos. Você lê, bate o ritmo, ouve e toca. O Naipe escuta o seu sax.</p>
+        ${partesEstudos("teoria")}
       </header>
       <div class="corpo tr-corpo">
         <section class="cartao tr-porque">${prog.porque || prog.sonho ? `<span class="rotulo">Meu porquê</span>${prog.porque ? `<p class="tr-porque-txt">${esc(prog.porque)}</p>` : ""}${prog.sonho ? `<p class="mudo">Música-sonho: <strong>${esc(prog.sonho)}</strong> · ${PRINCIPAIS.filter(l => !l.sessao && prog.feitas[l.id]).length} de ${PRINCIPAIS.filter(l => !l.sessao).length} lições já feitas no caminho até ela</p>` : ""}` : `<span class="rotulo">Meu porquê</span><p class="mudo">Diga por que você quer tocar e qual música sonha em tocar.</p>`}<button class="link-acao" id="tr-editar-porque" type="button">${prog.porque || prog.sonho ? "Editar" : "Escrever"}</button></section>

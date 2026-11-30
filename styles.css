@@ -2590,7 +2590,16 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .dedilhado.gravacao .dd-dica.visivel { opacity: .7; }
 
 /* ---------- Aba Estudos: Teoria e Plano de estudos ---------- */
-.tr-partes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 14px; }
+.tr-partes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 16px 0 0; }
 .tr-partes a { min-height: 52px; padding: 6px 4px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: .9rem; color: var(--text); background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
 .tr-partes a small { font-weight: 600; font-size: .72rem; opacity: .7; }
 .tr-partes a.ativo { color: #2a1d0c; background: #e9c46a; box-shadow: none; }
+
+/* Dica de estudo recolhida (aba Estudos) */
+.ed-dobra > summary { list-style: none; cursor: pointer; }
+.ed-dobra > summary::-webkit-details-marker { display: none; }
+.ed-dobra > summary .ed-rotulo { margin-right: auto; }
+.ed-abre { color: var(--muted); font-size: 1.1rem; line-height: 1; transition: transform .2s; }
+.ed-dobra[open] .ed-abre { transform: rotate(180deg); }
+.ed-dobra[open] > summary { margin-bottom: 10px; }
+.ed-dobra .ed-barra { margin-bottom: 10px; }
