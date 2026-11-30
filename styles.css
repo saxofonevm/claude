@@ -2635,4 +2635,9 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .tr-parte { display: flex; flex-direction: column; gap: 3px; padding: 18px 18px 16px; border-radius: 18px; text-decoration: none; color: var(--text); background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px var(--line); }
 .tr-parte strong { font-size: 1.2rem; font-weight: 800; }
 .tr-parte small { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--neon, #3dffb0); }
-.tr-parte span { margin-top: 6px; font-size: .92rem; color: var(--muted); line-height: 1.4; }
+.tr-parte > span:not(.tr-parte-prog) { margin-top: 6px; font-size: .92rem; color: var(--muted); line-height: 1.4; }
+.tr-parte-caixa { display: grid; gap: 8px; }
+.tr-parte .tr-parte-prog { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.tr-parte-barra { flex: 1; height: 5px; border-radius: 99px; background: rgb(255 255 255 / .1); overflow: hidden; margin: 0; }
+.tr-parte-barra > span { display: block; height: 100%; margin: 0; background: linear-gradient(90deg, #3dffb0, #e9c46a); border-radius: inherit; }
+.tr-continuar-btn { display: block; padding: 13px 16px; border-radius: 14px; text-decoration: none; font-weight: 800; color: #2a1d0c; background: #e9c46a; text-align: center; }

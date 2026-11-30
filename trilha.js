@@ -1834,6 +1834,18 @@
   // Tela de entrada da aba Estudos: os dois caminhos, nenhum marcado
   function renderEntrada() {
     limpar(); sessao = null;
+    // Progresso de cada parte e a próxima lição (só quando ela está liberada para o aluno)
+    const liberada = l => ABERTO || completo() || UNIDADES.findIndex(u => u.licoes.includes(l)) === 0;
+    const resumo = lista => { const feitas = lista.filter(l => prog.feitas[l.id]).length, prox = lista.find(l => !prog.feitas[l.id]); return { feitas, total: lista.length, prox: prox && liberada(prox) ? prox : null }; };
+    const teoria = resumo(PRINCIPAIS.filter(l => !l.sessao));
+    const teoriaFeita = teoria.feitas === teoria.total;
+    const plano = resumo(PLANO_LICOES);
+    if (!ABERTO && prog.perfil !== "toca" && !teoriaFeita) plano.prox = null; // o plano abre depois da Teoria
+    const parte = (href, titulo, sub, texto, r, unid) => `<div class="tr-parte-caixa">
+          <a class="tr-parte" href="${href}"><strong>${titulo}</strong><small>${sub}</small><span>${texto}</span>
+            <span class="tr-parte-prog"><span class="tr-parte-barra"><span style="width:${Math.round(r.feitas / r.total * 100)}%"></span></span>${r.feitas} de ${r.total} ${unid}</span></a>
+          ${r.feitas && r.prox ? `<a class="tr-continuar-btn" href="#/trilha/${r.prox.id}">▶ Continuar: ${esc(r.prox.titulo)}</a>` : ""}
+        </div>`;
     raiz().innerHTML = `
       <header class="cabecalho">
         <p class="sobretitulo">Estudos${REVISAR ? " · modo de revisão do professor" : ""}</p>
@@ -1842,8 +1854,8 @@
       </header>
       <div class="corpo tr-corpo">
         <div class="tr-entrada-partes">
-          <a class="tr-parte" href="#/trilha"><strong>Teoria</strong><small>Do zero à formatura</small><span>Para quem está começando: ler, ritmo e primeiras notas, em lições de 3 a 5 minutos.</span></a>
-          <a class="tr-parte" href="#/estudo"><strong>Plano de estudos</strong><small>Com os métodos</small><span>Para quem já toca: sessões com os métodos e o professor virtual.</span></a>
+          ${parte("#/trilha", "Teoria", "Do zero à formatura", "Para quem está começando: ler, ritmo e primeiras notas, em lições de 3 a 5 minutos.", teoria, "lições")}
+          ${parte("#/estudo", "Plano de estudos", "Com os métodos", "Para quem já toca: sessões com os métodos e o professor virtual.", plano, "sessões")}
         </div>
       </div>`;
     window.scrollTo(0, 0);
