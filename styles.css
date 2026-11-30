@@ -2603,3 +2603,22 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .ed-dobra[open] .ed-abre { transform: rotate(180deg); }
 .ed-dobra[open] > summary { margin-bottom: 10px; }
 .ed-dobra .ed-barra { margin-bottom: 10px; }
+
+/* ---------- Neon correndo na borda: chama o toque (botão Teoria e Dica de estudo fechada) ---------- */
+@property --neon-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes neon-gira { to { --neon-ang: 360deg; } }
+@keyframes neon-respira { 50% { box-shadow: 0 0 22px -4px rgb(61 255 176 / .55); } }
+.tr-partes a[href="#/trilha"]:not(.ativo),
+.estudo-dia-cartao:has(.ed-dobra:not([open])) { position: relative; isolation: isolate; animation: neon-respira 2.4s ease-in-out infinite; }
+.tr-partes a[href="#/trilha"]:not(.ativo)::before,
+.estudo-dia-cartao:has(.ed-dobra:not([open]))::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--neon-ang), transparent 0deg 200deg, rgb(61 255 176 / .35) 250deg, #3dffb0 310deg, #e9c46a 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: neon-gira 3s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr-partes a[href="#/trilha"]:not(.ativo), .estudo-dia-cartao:has(.ed-dobra:not([open])) { animation: none; box-shadow: 0 0 16px -4px rgb(61 255 176 / .5); }
+  .tr-partes a[href="#/trilha"]:not(.ativo)::before, .estudo-dia-cartao:has(.ed-dobra:not([open]))::before { animation: none; background: linear-gradient(135deg, #3dffb0, #e9c46a); }
+}
