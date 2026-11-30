@@ -127,18 +127,18 @@
     const el = $("#dedilhado-conteudo");
     if (!el) return;
     lerRota();
-    if (!DADOS) { el.innerHTML = `<p class="vazio-mini" style="margin:24px 16px">Carregando os dedilhados…</p>`; carregar().then(render); return; }
+    if (!DADOS) { el.innerHTML = `<p class="vazio-mini" style="margin:24px 16px">Carregando as digitações…</p>`; carregar().then(render); return; }
     if (!DADOS.publicado && !previa()) {
       el.innerHTML = `<div class="dedilhado"><header class="cabecalho"><a class="btn-voltar" href="#/ferramentas">${app() ? app().icone("voltar") : ""}Ferramentas</a>
-        <p class="sobretitulo">Ferramenta</p><h1>Dedilhado</h1></header>
-        <p class="vazio-mini" style="margin:12px 16px">Em breve: os dedilhados estão em revisão pelo professor.</p></div>`;
+        <p class="sobretitulo">Ferramenta</p><h1>Digitação do Sax</h1></header>
+        <p class="vazio-mini" style="margin:12px 16px">Em breve: as digitações estão em revisão pelo professor.</p></div>`;
       return;
     }
     if (!nota(atual.id)) atual = { id: "G4", ded: 0 };
     el.innerHTML = `<div class="dedilhado">
       <header class="cabecalho dd-topo">
         <a class="btn-voltar" href="#/ferramentas">${app() ? app().icone("voltar") : ""}Ferramentas</a>
-        <p class="sobretitulo">Ferramenta${DADOS.publicado ? "" : " · prévia do professor"}</p><h1>Dedilhado</h1>
+        <p class="sobretitulo">Ferramenta${DADOS.publicado ? "" : " · prévia do professor"}</p><h1>Digitação do Sax</h1>
         <p class="mudo">Toque numa nota e veja as chaves que se apertam, em dourado.</p>
       </header>
       <section class="dd-palco" id="dd-palco">
@@ -159,11 +159,11 @@
       <section class="cartao dd-notas">
         ${REGIOES.map(([tit, f]) => `<h3>${tit}</h3><div class="dd-grade">${notas().filter(f).map(n =>
           `<button type="button" data-dd-nota="${esc(n.id)}"><b>${esc(n.nome.replace(/ (grave|agudo)$/, ""))}</b><small>${esc(n.id)}</small></button>`).join("")}</div>`).join("")}
-        <p class="vazio-mini">O dedilhado é o mesmo no alto, no tenor e no soprano (nota escrita).</p>
+        <p class="vazio-mini">A digitação é a mesma no alto, no tenor e no soprano (nota escrita).</p>
       </section>
       <section class="cartao dd-passagem">
         <h3>Modo passagem</h3>
-        <p class="mudo">O dedilhado vai trocando no tempo do metrônomo, subindo e descendo.</p>
+        <p class="mudo">A digitação vai trocando no tempo do metrônomo, subindo e descendo.</p>
         <label class="cic-linha"><span>Sequência</span>
           <select id="dd-seq">${Object.entries(SEQ).map(([k, [r]]) => `<option value="${k}"${k === cfg.seq ? " selected" : ""}>${r}</option>`).join("")}</select></label>
         <div class="cic-linha"><span>Andamento</span>

@@ -770,7 +770,7 @@
         {
           id: "oitava", titulo: "A chave de oitava", resumo: "Ré e Mi agudos com o polegar esquerdo",
           passos: [
-            { tipo: "info", titulo: "O mesmo dedilhado, uma oitava acima", texto: ["Atrás do sax, o polegar esquerdo descansa sobre uma chave: a chave de oitava.", "Apertando ela, a mesma digitação soa uma oitava acima. Ré com a chave vira Ré agudo."], dedos: ["re", "re2"] },
+            { tipo: "info", titulo: "A mesma digitação, uma oitava acima", texto: ["Atrás do sax, o polegar esquerdo descansa sobre uma chave: a chave de oitava.", "Apertando ela, a mesma digitação soa uma oitava acima. Ré com a chave vira Ré agudo."], dedos: ["re", "re2"] },
             { tipo: "info", titulo: "Na pauta", texto: ["Depois do Dó, a escada continua: Ré agudo na 4ª linha e Mi agudo no 4º espaço.", "Repare que a haste dessas notas aponta para baixo. É só para caber melhor na pauta."], pauta: [["do", 2], ["re2", 2], ["mi2", 2]], rotulos: true },
             { tipo: "ondefica", nota: "re2", titulo: "Coloque o Ré agudo na pauta", texto: "Ele fica uma nota acima do Dó." },
             { tipo: "digitacao", pergunta: "Qual é a digitação do Mi agudo?", nota: "mi2", notas: ["mi", "mi2", "re2"] },
@@ -1964,7 +1964,7 @@
     if (!BETA) return;
     const pai = document.querySelector(".conteudo-inicio"); if (!pai) return;
     let el = document.getElementById("tr-inicio");
-    if (!el) { el = document.createElement("div"); el.id = "tr-inicio"; const ref = pai.querySelector(".percurso-cartao"); pai.insertBefore(el, ref || pai.firstChild); }
+    if (!el) { el = document.createElement("div"); el.id = "tr-inicio"; const ref = document.getElementById("treino-dia"); pai.insertBefore(el, ref || pai.firstChild); }
     const lista = prog.perfil === "toca" ? PLANO_LICOES : PRINCIPAIS, prox = lista.find(l => !prog.feitas[l.id]);
     if (!prog.perfil) {
       el.innerHTML = `<section class="cartao tr-entrada"><span class="rotulo">Para começar</span><h2>Você já toca saxofone?</h2><div class="tr-entrada-ops"><button type="button" data-perfil="zero"><strong>Estou começando do zero</strong><small>Aprender a ler e tocar, passo a passo</small></button><button type="button" data-perfil="toca"><strong>Já toco</strong><small>Seguir um plano de estudos com os métodos</small></button></div></section>`;

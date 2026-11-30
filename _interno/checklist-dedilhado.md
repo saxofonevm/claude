@@ -3,7 +3,7 @@
 Faça no **iPhone** e no **Android**. Antes: feche o app e abra duas vezes.
 
 ## Os 8 testes principais
-1. **Abrir:** aba **Ferramentas** → **Dedilhado**. Abre na nota Sol (ou na última que você viu), com o sax e as chaves acesas em dourado?
+1. **Abrir:** aba **Ferramentas** → **Digitação do Sax**. Abre na nota Sol (ou na última que você viu), com o sax e as chaves acesas em dourado?
 2. **Escolher a nota:** toque em notas dos três grupos (sem oitava, com oitava, 3 Marias). O nome, a partitura e as chaves mudam certo?
 3. **Alternativos:** abra o **Si♭ / Lá♯**, o **Dó**, o **Fá agudo** e o **Fá♯** com oitava. Aparecem as abas e o texto de quando usar?
 4. **Setas:** as setas ‹ › passam para a nota vizinha (meio tom)?

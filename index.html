@@ -45,7 +45,16 @@
       </header>
 
       <div class="conteudo-inicio">
-        <div id="treino-dia"></div>
+        <div class="cartao percurso-cartao">
+          <div class="percurso">
+          <div class="percurso-topo">
+            <span class="rotulo">Meu percurso</span>
+            <span class="percurso-pct" id="percurso-pct">0%</span>
+          </div>
+          <div class="arvore" id="arvore"></div>
+          <p class="arvore-legenda" id="arvore-legenda"></p>
+        </div>
+        </div>
         <div class="cartao timer" id="cartao-timer">
           <div class="timer-topo">
             <span class="rotulo">Hoje</span>
@@ -67,16 +76,7 @@
           <button class="ajuda-topo" type="button" data-abrir-ajuda><span data-icone="lampada"></span>Como usar o Naipe</button>
           <button class="ajuda-topo" type="button" data-feedback><span data-icone="aspas"></span>Enviar feedback</button>
         </div>
-        <div class="cartao percurso-cartao">
-          <div class="percurso">
-          <div class="percurso-topo">
-            <span class="rotulo">Meu percurso</span>
-            <span class="percurso-pct" id="percurso-pct">0%</span>
-          </div>
-          <div class="arvore" id="arvore"></div>
-          <p class="arvore-legenda" id="arvore-legenda"></p>
-        </div>
-        </div>
+        <div id="treino-dia"></div>
 
 
         <div class="cartao backup-lembrete" id="backup-lembrete" hidden>
@@ -183,7 +183,7 @@
         </button>
         <a class="btn-afinador btn-fatiador" id="btn-dedilhado-inicio" href="#/dedilhado">
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg></span>
-          <span><strong>Dedilhado</strong><small>Veja as chaves de cada nota no sax</small></span>
+          <span><strong>Digitação do Sax</strong><small>Veja as chaves de cada nota no sax</small></span>
         </a>
       </div>
     </section>
