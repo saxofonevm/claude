@@ -2646,3 +2646,7 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .cabecalho.com-busca { position: relative; }
 .cabecalho.com-busca > :is(.sobretitulo, h1) { padding-right: 46px; }
 .btn-busca-cab { position: absolute; top: 10px; right: 8px; z-index: 2; }
+
+/* Área de toque confortável (pelo menos 40 px de altura) nos botões pequenos */
+.tocar-marca { min-height: 38px; padding: 8px 12px; }
+:is(.treino-trocar, .rever-bv, .apoio-tocar .link-acao) { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
