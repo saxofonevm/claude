@@ -1844,7 +1844,6 @@
     const parte = (href, titulo, sub, texto, r, unid) => `<div class="tr-parte-caixa">
           <a class="tr-parte" href="${href}"><strong>${titulo}</strong><small>${sub}</small><span>${texto}</span>
             <span class="tr-parte-prog"><span class="tr-parte-barra"><span style="width:${Math.round(r.feitas / r.total * 100)}%"></span></span>${r.feitas} de ${r.total} ${unid}</span></a>
-          ${r.feitas && r.prox ? `<a class="tr-continuar-btn" href="#/trilha/${r.prox.id}">▶ Continuar: ${esc(r.prox.titulo)}</a>` : ""}
         </div>`;
     raiz().innerHTML = `
       <header class="cabecalho">
