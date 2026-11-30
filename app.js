@@ -443,6 +443,9 @@
 
   window.addEventListener("hashchange", () => {
     if (grav.gravando) pararGravacao();
+    // trocou de tela: a comemoração ("Muito bem!") não fica por cima da tela nova
+    const fest = document.getElementById("comemora");
+    if (fest && !fest.hidden) { clearTimeout(confeteTimer); fecharComemoracao(); }
     const antes = rotaAtual;
     const novo = location.hash || "#/inicio";
     guardarPosicao(pilha[pilha.length - 1]);
