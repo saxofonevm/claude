@@ -405,7 +405,22 @@
       case "estudo": if (window.NaipeTrilha) window.NaipeTrilha.render(null, "estudo"); porDica(); break;
       case "estudos": if (window.NaipeTrilha) window.NaipeTrilha.render(null, "entrada"); break;
     }
+    colocarBusca();
   }
+
+  // Lupa de busca também no topo de Pilares, Ferramentas, Estudos e Tocar junto (no Início ela já fica no alto)
+  function colocarBusca() {
+    const com = ["raizes", "ferramentas", "estudos", "estudo", "tocar"].includes(rotaAtual.tela) || (rotaAtual.tela === "trilha" && !rotaAtual.id);
+    if (!com || (rotaAtual.tela === "tocar" && rotaAtual.id === "base")) return;
+    const cab = document.querySelector(".tela.ativa .cabecalho");
+    if (!cab || cab.querySelector(".btn-busca-cab")) return;
+    cab.classList.add("com-busca");
+    cab.insertAdjacentHTML("afterbegin", `<button class="btn-topo btn-busca-cab" type="button" aria-label="Buscar no app">${icone("busca")}</button>`);
+    // na altura do sobretítulo (no Tocar junto, a barra da Rádio fica acima dele)
+    const sob = cab.querySelector(".sobretitulo");
+    if (sob && sob.offsetTop > 40) cab.querySelector(".btn-busca-cab").style.top = `${sob.offsetTop - 10}px`;
+  }
+  document.addEventListener("click", ev => { if (ev.target.closest(".btn-busca-cab")) abrirBusca(); });
 
   // Histórico próprio: o botão voltar leva para a tela anterior, no mesmo ponto.
   const pilha = [location.hash || "#/inicio"];
