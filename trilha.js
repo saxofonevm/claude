@@ -31,11 +31,13 @@
   window.NAIPE_BETA = BETA;
   if (BETA) {
     document.documentElement.classList.add("beta");
+    // Aba Estudos (Teoria + Plano de estudos), logo depois de Ferramentas. Métodos mora dentro de Pilares.
     const aba = document.querySelector('.abas a[data-aba="metodos"]');
     if (aba) {
-      aba.href = "#/trilha"; aba.dataset.aba = "trilha"; aba.innerHTML = '<span data-icone="nota"></span>Teoria';
-      const est = document.createElement("a"); est.href = "#/estudo"; est.dataset.aba = "estudo"; est.innerHTML = '<span data-icone="calendario"></span>Estudo';
-      const pil = document.querySelector('.abas a[data-aba="raizes"]'); if (pil) { pil.parentNode.insertBefore(aba, pil); pil.parentNode.insertBefore(est, pil); }
+      aba.href = "#/trilha"; aba.dataset.aba = "estudos"; aba.innerHTML = '<span data-icone="nota"></span>Estudos';
+      const fer = document.querySelector('.abas a[data-aba="ferramentas"]'); if (fer) fer.after(aba);
+      // Ao tocar na aba, abre a parte certa para o aluno (destinoEstudos, mais abaixo)
+      aba.addEventListener("click", ev => { ev.preventDefault(); location.hash = destinoEstudos(); });
     }
     const cab = document.querySelector("#tela-raizes .cabecalho");
     if (cab) cab.insertAdjacentHTML("beforeend", '<a class="biblio-destaque" href="#/metodos"><span class="bd-ic" data-icone="livro"></span><span class="bd-txt"><strong>Biblioteca de métodos</strong><small>Busque um assunto e veja em que livro está</small></span></a>');
@@ -1526,7 +1528,7 @@
             { tipo: "info", titulo: "Formatura", texto: ["Oito compassos com tudo o que a trilha ensinou: armadura, síncope, tercina, staccato, acento e dinâmica.", "Ouça com o pulso. Depois, toque como quem conta uma história."], melodia: true },
             { tipo: "musica", titulo: "Toque junto com o pulso", texto: "O app confere as notas. A expressão é sua." },
             { tipo: "gravar", chave: "u16", comparar: true, titulo: "O antes e o depois", texto: "Grave a sua “Formatura” e ouça ao lado do som do primeiro dia. Esse é o caminho que você fez." },
-            { tipo: "info", titulo: "E agora?", texto: ["Você terminou a Teoria. A partir daqui, o estudo continua na aba Estudo: um plano com os métodos da biblioteca, em que o professor virtual escolhe o exercício e o andamento de cada sessão.", "Com o que você já lê e toca, os métodos estão ao seu alcance."], link: { rotulo: "Começar o plano de estudos", href: "#/estudo" } },
+            { tipo: "info", titulo: "E agora?", texto: ["Você terminou a Teoria. A partir daqui, o estudo continua no Plano de estudos, na aba Estudos: um plano com os métodos da biblioteca, em que o professor virtual escolhe o exercício e o andamento de cada sessão.", "Com o que você já lê e toca, os métodos estão ao seu alcance."], link: { rotulo: "Começar o plano de estudos", href: "#/estudo" } },
           ],
         },
       ],
@@ -1828,7 +1830,13 @@
   // Teoria (#/trilha) reúne as 16 unidades de leitura; Estudo (#/estudo) reúne o plano de estudos.
   const ehPlano = licao => !!(licao && licao.sessao);
   const baseDe = licao => (ehPlano(licao) ? "#/estudo" : "#/trilha");
-  const abaDe = id => { if (!id) return null; const m = /^marco-(\d+)$/.exec(id); if (m) return UNIDADES[Number(m[1])] && UNIDADES[Number(m[1])].plano ? "estudo" : "trilha"; return ehPlano(LICOES.find(l => l.id === id)) ? "estudo" : "trilha"; };
+  const abaDe = () => "estudos"; // Teoria, Plano de estudos, lições e marcos: tudo na aba Estudos
+  // Quem ainda está na Teoria (ou começou do zero) cai na Teoria; quem já toca ou terminou a Teoria, no Plano de estudos
+  function destinoEstudos() {
+    const teoriaFeita = PRINCIPAIS.filter(l => !l.sessao).every(l => prog.feitas[l.id]);
+    return prog.perfil === "toca" || teoriaFeita ? "#/estudo" : "#/trilha";
+  }
+  const partesEstudos = qual => `<div class="tr-partes" role="tablist" aria-label="Estudos"><a role="tab" href="#/trilha" class="${qual === "teoria" ? "ativo" : ""}" aria-selected="${qual === "teoria"}">Teoria<small>Do zero à formatura</small></a><a role="tab" href="#/estudo" class="${qual === "estudo" ? "ativo" : ""}" aria-selected="${qual === "estudo"}">Plano de estudos<small>Com os métodos</small></a></div>`;
 
   function renderTrilha(modo = "teoria") {
     const estudo = modo === "estudo";
@@ -1861,7 +1869,8 @@
       const pl = estadoPlano(), teoriaFeita = PRINCIPAIS.filter(l => !l.sessao).every(l => prog.feitas[l.id]), bloqueado = !ABERTO && prog.perfil !== "toca" && !teoriaFeita;
       raiz().innerHTML = `
       <header class="cabecalho">
-        <p class="sobretitulo">Estudo${modoTxt}</p>
+        ${partesEstudos("estudo")}
+        <p class="sobretitulo">Estudos${modoTxt}</p>
         <h1>Plano de estudos</h1>
         <p class="mudo">Três módulos de três meses, com sessões de 30 a 45 minutos e os métodos da biblioteca. Em cada bloco você conta como foi, e o professor virtual ajusta o próximo passo: o exercício e o andamento. Toque num módulo para abrir as semanas.</p>
       </header>
@@ -1882,7 +1891,8 @@
     }
     raiz().innerHTML = `
       <header class="cabecalho">
-        <p class="sobretitulo">Teoria${modoTxt}</p>
+        ${partesEstudos("teoria")}
+        <p class="sobretitulo">Estudos · Teoria${modoTxt}</p>
         <h1>Do zero à formatura</h1>
         <p class="mudo">Lições de 3 a 5 minutos. Você lê, bate o ritmo, ouve e toca. O Naipe escuta o seu sax.</p>
       </header>
@@ -1890,7 +1900,7 @@
         <section class="cartao tr-porque">${prog.porque || prog.sonho ? `<span class="rotulo">Meu porquê</span>${prog.porque ? `<p class="tr-porque-txt">${esc(prog.porque)}</p>` : ""}${prog.sonho ? `<p class="mudo">Música-sonho: <strong>${esc(prog.sonho)}</strong> · ${PRINCIPAIS.filter(l => !l.sessao && prog.feitas[l.id]).length} de ${PRINCIPAIS.filter(l => !l.sessao).length} lições já feitas no caminho até ela</p>` : ""}` : `<span class="rotulo">Meu porquê</span><p class="mudo">Diga por que você quer tocar e qual música sonha em tocar.</p>`}<button class="link-acao" id="tr-editar-porque" type="button">${prog.porque || prog.sonho ? "Editar" : "Escrever"}</button></section>
         ${unidades}
         <div id="tr-antes"></div>
-        <section class="cartao tr-proximas"><span class="rotulo">Depois da Teoria</span><p class="mudo">Ao concluir as 16 unidades, siga para a aba Estudo: um plano de estudos com os métodos, guiado pelo professor virtual.</p><a class="link-acao" href="#/estudo">Ver o plano de estudos</a></section>
+        <section class="cartao tr-proximas"><span class="rotulo">Depois da Teoria</span><p class="mudo">Ao concluir as 16 unidades, siga para o Plano de estudos, aqui mesmo na aba Estudos: um plano com os métodos, guiado pelo professor virtual.</p><a class="link-acao" href="#/estudo">Ver o plano de estudos</a></section>
         ${prog.pontos ? `<p class="mudo tr-pontos">${prog.pontos} pontos de estudo nesta trilha</p>` : ""}
       </div>`;
     $("#tr-editar-porque").addEventListener("click", renderPorque);
@@ -2501,6 +2511,7 @@
   function renderPorque() {
     limpar();
     raiz().innerHTML = `<div class="tr-licao"><div class="tr-passo">
+        ${partesEstudos("teoria")}
         <p class="sobretitulo">Antes de começar</p>
         <h2>Por que você quer tocar saxofone?</h2>
         <p>Guardar o seu motivo ajuda nos dias em que o estudo pesa. Ele fica só neste aparelho.</p>

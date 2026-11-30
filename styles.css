@@ -2588,3 +2588,9 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .dedilhado.gravacao .dd-sair { display: flex; position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; align-items: center; justify-content: center; font-size: 1.6rem; color: #e9e2cf; background: rgb(255 255 255 / .06); opacity: .35; cursor: pointer; }
 .dedilhado.gravacao .dd-dica { display: flex; position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); left: 0; right: 0; justify-content: center; margin: 0; font-size: .9rem; color: #e9e2cf; opacity: 0; transition: opacity .4s; pointer-events: none; }
 .dedilhado.gravacao .dd-dica.visivel { opacity: .7; }
+
+/* ---------- Aba Estudos: Teoria e Plano de estudos ---------- */
+.tr-partes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 14px; }
+.tr-partes a { min-height: 52px; padding: 6px 4px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: .9rem; color: var(--text); background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
+.tr-partes a small { font-weight: 600; font-size: .72rem; opacity: .7; }
+.tr-partes a.ativo { color: #2a1d0c; background: #e9c46a; box-shadow: none; }

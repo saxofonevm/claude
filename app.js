@@ -383,7 +383,8 @@
     const beta = !!window.NAIPE_BETA; // com as abas Teoria e Estudo, Métodos mora dentro de Pilares
     const abaTrilha = rotaAtual.tela === "trilha" && window.NaipeTrilha && window.NaipeTrilha.aba ? window.NaipeTrilha.aba(rotaAtual.id) : null;
     const aba = abaTrilha || { raiz: "raizes", ex: "raizes", fatiador: "ferramentas", ciclo: "ferramentas", dedilhado: "ferramentas", metodo: deUmPilar || beta ? "raizes" : "metodos", metodos: beta ? "raizes" : "metodos" }[rotaAtual.tela] || rotaAtual.tela;
-    document.querySelectorAll(".abas a").forEach(a => a.classList.toggle("ativa", a.dataset.aba === aba));
+    const abaFinal = aba === "trilha" || aba === "estudo" ? "estudos" : aba;
+    document.querySelectorAll(".abas a").forEach(a => a.classList.toggle("ativa", a.dataset.aba === abaFinal));
   }
 
   function renderTela() {
@@ -844,7 +845,7 @@
           const usos = (window.NaipeTrilha && window.NaipeTrilha.usos) ? window.NaipeTrilha.usos(chave) : [];
           if (!usos.length) return "";
           return `<section class="cartao metodo-no-estudo"><h2>${icone("calendario")}No plano de estudos</h2>
-            <p class="mudo">Este método faz parte do plano da aba Estudo. O professor virtual indica o exercício e o andamento de cada sessão.</p>
+            <p class="mudo">Este método faz parte do Plano de estudos, na aba Estudos. O professor virtual indica o exercício e o andamento de cada sessão.</p>
             <ul>${usos.map(u => `<li><strong>${escapar(u.nome)}</strong> <small>${escapar(u.modulos.join(", "))}</small><span>${u.itens.map(i => escapar(i.onde)).join(" · ")}</span></li>`).join("")}</ul>
             <a class="link-acao" href="#/estudo">Ir para o Estudo</a></section>`;
         })()}
