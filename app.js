@@ -2077,11 +2077,15 @@
       : `Você já tem ${estado.sessoes.length} práticas registradas. Salve uma cópia no Drive ou no WhatsApp para não perder nada.`;
   }
 
+  const EXTRAS_BACKUP = ["naipe.fatiador.v1", "naipe.ciclo.v1", "naipe.dedilhado.v1"];
   async function fazerBackup() {
     const copia = { ...estado, timer: { inicio: null, acumulado: 0 }, ultimoBackup: hojeISO() };
     delete copia.backupAdiado;
     const pacote = { app: "CMA", versao: 1, criadoEm: new Date().toISOString(), dados: copia };
     try { pacote.trilha = JSON.parse(localStorage.getItem("naipe.trilha.v1") || "null"); } catch { /* sem trilha */ }
+    // Ferramentas: progresso do Fatiador, andamentos do Ouça · Cante · Toque e ajustes da Digitação do Sax
+    pacote.ferramentas = {};
+    EXTRAS_BACKUP.forEach(k => { try { const v = localStorage.getItem(k); if (v) pacote.ferramentas[k] = JSON.parse(v); } catch { /* segue */ } });
     const nome = `Naipe-backup-${(estado.nome || "aluno").normalize("NFD").replace(/[^\w]/g, "")}-${hojeISO()}.json`;
     const texto = JSON.stringify(pacote, null, 2);
     let feito = false;
@@ -2123,6 +2127,7 @@
       const bruto = JSON.parse(await arquivo.text());
       dados = bruto && bruto.app === "CMA" && bruto.dados ? bruto.dados : bruto; // aceita também o formato antigo
       if (bruto && bruto.trilha && typeof bruto.trilha === "object") var trilhaDoArquivo = bruto.trilha;
+      if (bruto && bruto.ferramentas && typeof bruto.ferramentas === "object") var ferramentasDoArquivo = bruto.ferramentas;
       if (!dados || typeof dados !== "object" || !Array.isArray(dados.sessoes)) throw new Error("formato");
     } catch {
       avisar("Este arquivo não é um backup do Naipe.");
@@ -2134,8 +2139,11 @@
     estado = { ...estadoPadrao(), ...dados };
     if (liberado) estado.desbloqueado = true; // nunca perde o acesso já liberado
     if (typeof trilhaDoArquivo !== "undefined") { try { localStorage.setItem("naipe.trilha.v1", JSON.stringify(trilhaDoArquivo)); } catch { /* segue */ } }
+    if (typeof ferramentasDoArquivo !== "undefined") EXTRAS_BACKUP.forEach(k => { if (ferramentasDoArquivo[k] && typeof ferramentasDoArquivo[k] === "object") { try { localStorage.setItem(k, JSON.stringify(ferramentasDoArquivo[k])); } catch { /* segue */ } } });
     salvar(); aplicarTema(); renderTela(); renderTimer();
-    avisar("Backup restaurado.");
+    avisar("Backup restaurado. Abrindo o app de novo…");
+    // recarrega para as ferramentas lerem os dados restaurados (elas guardam os ajustes na memória)
+    setTimeout(() => location.reload(), 1200);
   });
 
   // ---------- Estudo do dia ----------
