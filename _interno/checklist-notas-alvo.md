@@ -3,7 +3,7 @@
 Faça no **iPhone** e no **Android**. Antes: feche o app e abra duas vezes.
 
 ## Os 8 testes principais
-1. **Abrir:** Início → Ferramentas → **Notas-alvo**. O naipe rit abre já com o painel e com o seu sax marcado?
+1. **Abrir:** aba **Ferramentas** → **Notas-alvo**. O naipe rit abre já com o painel e com o seu sax marcado?
 2. **Com a banda:** escolha uma cifra (ex.: **II–V–I** ou **Autumn Leaves**) e dê play. O acorde de "AGORA" muda junto com a banda, no tempo certo?
 3. **As notas:** confira de cabeça 3 acordes: a fundamental, a 3ª, a 5ª e a 7ª estão certas para o seu sax? A 3ª e a 7ª aparecem em dourado?
 4. **Grafia:** numa música em tom de bemol (ex.: **Blue Bossa**, **Autumn Leaves**), aparece algum sustenido estranho (como A♯ onde deveria ser B♭)?

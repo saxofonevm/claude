@@ -3,7 +3,7 @@
 Faça no **iPhone** e no **Android**. Antes: feche o app e abra duas vezes.
 
 ## Os 8 testes principais
-1. **Abrir:** Início → Ferramentas → **Ouça · Cante · Toque**. Aparece a partitura da frase?
+1. **Abrir:** aba **Ferramentas** → **Ouça · Cante · Toque**. Aparece a partitura da frase?
 2. **O ciclo:** dê play. Antes de cada fase vem 1 compasso de preparação ("Prepare-se"). Depois **OUÇA** (o sax toca a frase com o clique), **CANTE** (só o clique) e **TOQUE** (só o clique), e volta ao OUÇA. Cada fase tem a mesma duração?
 3. **A partitura:** durante o OUÇA, a nota que está soando acende em dourado?
 4. **O sax:** troque o timbre (Alto, Tenor, Soprano). O som muda e continua afinado com o seu sax?

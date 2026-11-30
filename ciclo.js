@@ -163,7 +163,7 @@
     FRASES.filter(x => (x.nivel || 1) === nivel).forEach(x => (grupos[x.pilar] = grupos[x.pilar] || []).push(x));
     el.innerHTML = `<div class="ciclo">
       <header class="cabecalho cic-topo">
-        ${deExercicio ? `<button type="button" class="btn-voltar" data-cic="voltar">${app() ? app().icone("voltar") : ""}Voltar ao exercício</button>` : `<a class="btn-voltar" href="#/inicio">${app() ? app().icone("voltar") : ""}Início</a>`}
+        ${deExercicio ? `<button type="button" class="btn-voltar" data-cic="voltar">${app() ? app().icone("voltar") : ""}Voltar ao exercício</button>` : `<a class="btn-voltar" href="#/ferramentas">${app() ? app().icone("voltar") : ""}Ferramentas</a>`}
         <p class="sobretitulo">Ferramenta</p><h1>Ouça · Cante · Toque</h1>
         <p class="mudo">Primeiro ouça, depois cante, só então toque.</p>
       </header>

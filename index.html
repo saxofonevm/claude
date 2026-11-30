@@ -63,33 +63,6 @@
             <button class="btn perigo" id="timer-finalizar" data-icone="stop" hidden>Finalizar</button>
           </div>
         </div>
-        <div class="cartao ferramentas-inicio">
-          <h2 class="ferramentas-tit">Ferramentas</h2>
-          <button class="btn-metronomo" id="btn-metronomo-inicio" type="button">
-            <span class="btn-metronomo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21L9.6 3.5h4.8L18 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="pendulo" d="M12 17L12 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle class="pendulo" cx="12" cy="9.5" r="1.7" fill="currentColor"/><path d="M8 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <span class="btn-metronomo-texto"><strong>Metrônomo</strong><small>Toque para marcar o tempo do estudo</small></span>
-          </button>
-          <button class="btn-afinador" id="btn-afinador-inicio" type="button">
-            <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 1.2 24 24"><path d="M4 16a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="agulha-mini" d="M12 16l3.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg></span>
-            <span><strong>Afinador</strong><small>Confira a afinação com o microfone</small></span>
-          </button>
-          <a class="btn-afinador btn-fatiador" id="btn-fatiador-inicio" href="#/fatiador">
-            <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 15l3-3-3-3M18 12h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 0)"/></svg></span>
-            <span><strong>Fatiador</strong><small>Um trecho em loop, subindo o andamento aos poucos</small></span>
-          </a>
-          <a class="btn-afinador btn-fatiador" id="btn-ciclo-inicio" href="#/ciclo">
-            <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4M7 8v8M10 11v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13 9c1.5 1 1.5 5 0 6M15.5 7c2.7 2 2.7 8 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19.5" cy="12" r="1.6" fill="currentColor"/></svg></span>
-            <span><strong>Ouça · Cante · Toque</strong><small>Ouça a frase, cante e depois toque</small></span>
-          </a>
-          <button type="button" class="btn-afinador btn-fatiador" id="btn-alvos-inicio">
-            <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
-            <span><strong>Notas-alvo</strong><small>Em quais notas mirar em cada acorde, com a banda</small></span>
-          </button>
-          <a class="btn-afinador btn-fatiador" id="btn-dedilhado-inicio" href="#/dedilhado">
-            <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg></span>
-            <span><strong>Dedilhado</strong><small>Veja as chaves de cada nota no sax</small></span>
-          </a>
-        </div>
         <div class="ajuda-linha">
           <button class="ajuda-topo" type="button" data-abrir-ajuda><span data-icone="lampada"></span>Como usar o Naipe</button>
           <button class="ajuda-topo" type="button" data-feedback><span data-icone="aspas"></span>Enviar feedback</button>
@@ -177,6 +150,41 @@
           <span class="letreiro-radio-janela" aria-hidden="true"><span class="letreiro-radio-faixa" id="letreiro-radio-faixa"></span></span>
           <span class="letreiro-radio-ic" aria-hidden="true" data-icone="radio"></span>
         </button>
+      </div>
+    </section>
+
+    <!-- FERRAMENTAS -->
+    <section id="tela-ferramentas" class="tela">
+      <header class="cabecalho">
+        <p class="sobretitulo">Para o estudo</p>
+        <h1>Ferramentas</h1>
+        <p class="mudo">Tudo o que ajuda no estudo do dia a dia, num lugar só.</p>
+      </header>
+      <div class="cartao ferramentas-inicio">
+        <button class="btn-metronomo" id="btn-metronomo-inicio" type="button">
+          <span class="btn-metronomo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21L9.6 3.5h4.8L18 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="pendulo" d="M12 17L12 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle class="pendulo" cx="12" cy="9.5" r="1.7" fill="currentColor"/><path d="M8 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="btn-metronomo-texto"><strong>Metrônomo</strong><small>Toque para marcar o tempo do estudo</small></span>
+        </button>
+        <button class="btn-afinador" id="btn-afinador-inicio" type="button">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 1.2 24 24"><path d="M4 16a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="agulha-mini" d="M12 16l3.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg></span>
+          <span><strong>Afinador</strong><small>Confira a afinação com o microfone</small></span>
+        </button>
+        <a class="btn-afinador btn-fatiador" id="btn-fatiador-inicio" href="#/fatiador">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 15l3-3-3-3M18 12h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 0)"/></svg></span>
+          <span><strong>Fatiador</strong><small>Um trecho em loop, subindo o andamento aos poucos</small></span>
+        </a>
+        <a class="btn-afinador btn-fatiador" id="btn-ciclo-inicio" href="#/ciclo">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4M7 8v8M10 11v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13 9c1.5 1 1.5 5 0 6M15.5 7c2.7 2 2.7 8 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19.5" cy="12" r="1.6" fill="currentColor"/></svg></span>
+          <span><strong>Ouça · Cante · Toque</strong><small>Ouça a frase, cante e depois toque</small></span>
+        </a>
+        <button type="button" class="btn-afinador btn-fatiador" id="btn-alvos-inicio">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+          <span><strong>Notas-alvo</strong><small>Em quais notas mirar em cada acorde, com a banda</small></span>
+        </button>
+        <a class="btn-afinador btn-fatiador" id="btn-dedilhado-inicio" href="#/dedilhado">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg></span>
+          <span><strong>Dedilhado</strong><small>Veja as chaves de cada nota no sax</small></span>
+        </a>
       </div>
     </section>
 
@@ -338,6 +346,7 @@
   <nav class="abas">
     <a href="#/inicio" data-aba="inicio"><span data-icone="inicio"></span>Início</a>
     <a href="#/raizes" data-aba="raizes"><span data-icone="raizes"></span>Pilares</a>
+    <a href="#/ferramentas" data-aba="ferramentas"><span data-icone="metronomo"></span>Ferramentas</a>
     <a href="#/tocar" data-aba="tocar"><span data-icone="fone"></span>Tocar junto</a>
     <a href="#/metodos" data-aba="metodos"><span data-icone="livro"></span>Métodos</a>
     <a href="#/diario" data-aba="diario"><span data-icone="diario"></span>Diário</a>

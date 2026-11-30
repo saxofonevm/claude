@@ -129,7 +129,7 @@
     lerRota();
     if (!DADOS) { el.innerHTML = `<p class="vazio-mini" style="margin:24px 16px">Carregando os dedilhados…</p>`; carregar().then(render); return; }
     if (!DADOS.publicado && !previa()) {
-      el.innerHTML = `<div class="dedilhado"><header class="cabecalho"><a class="btn-voltar" href="#/inicio">${app() ? app().icone("voltar") : ""}Início</a>
+      el.innerHTML = `<div class="dedilhado"><header class="cabecalho"><a class="btn-voltar" href="#/ferramentas">${app() ? app().icone("voltar") : ""}Ferramentas</a>
         <p class="sobretitulo">Ferramenta</p><h1>Dedilhado</h1></header>
         <p class="vazio-mini" style="margin:12px 16px">Em breve: os dedilhados estão em revisão pelo professor.</p></div>`;
       return;
@@ -137,7 +137,7 @@
     if (!nota(atual.id)) atual = { id: "G4", ded: 0 };
     el.innerHTML = `<div class="dedilhado">
       <header class="cabecalho dd-topo">
-        <a class="btn-voltar" href="#/inicio">${app() ? app().icone("voltar") : ""}Início</a>
+        <a class="btn-voltar" href="#/ferramentas">${app() ? app().icone("voltar") : ""}Ferramentas</a>
         <p class="sobretitulo">Ferramenta${DADOS.publicado ? "" : " · prévia do professor"}</p><h1>Dedilhado</h1>
         <p class="mudo">Toque numa nota e veja as chaves que se apertam, em dourado.</p>
       </header>

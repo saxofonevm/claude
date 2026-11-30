@@ -143,7 +143,7 @@
     if (!tocando) { sessao.bpm = cfg.inicial; tela = { fase: "parado", beat: -1, compasso: 0, volta: 0, bpm: cfg.inicial, chegou: false }; }
     el.innerHTML = `<div class="fatiador">
       <header class="cabecalho fat-topo">
-        ${contexto ? `<button type="button" class="btn-voltar" data-fat="fechar">${app() ? app().icone("voltar") : ""}Fechar</button>` : `<a class="btn-voltar" href="#/inicio">${app() ? app().icone("voltar") : ""}Início</a>`}
+        ${contexto ? `<button type="button" class="btn-voltar" data-fat="fechar">${app() ? app().icone("voltar") : ""}Fechar</button>` : `<a class="btn-voltar" href="#/ferramentas">${app() ? app().icone("voltar") : ""}Ferramentas</a>`}
         <p class="sobretitulo">${contexto ? esc(contexto.titulo) : "Ferramenta"}</p><h1>Fatiador</h1>
         <p class="mudo">Comece devagar. Só suba quando a frase sair limpa.</p>
         ${contexto && contexto.semAlvo && !uv ? `<p class="fat-dica-alvo">Ajuste o andamento alvo da música nos ajustes, mais abaixo.</p>` : ""}
