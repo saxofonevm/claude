@@ -2604,21 +2604,35 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 .ed-dobra[open] > summary { margin-bottom: 10px; }
 .ed-dobra .ed-barra { margin-bottom: 10px; }
 
-/* ---------- Neon correndo na borda: chama o toque (botão da outra parte de Estudos e Dica de estudo fechada) ---------- */
+/* ---------- Neon correndo na borda: chama o toque nos pontos mais importantes ----------
+   Estudos (a parte que falta escolher e a Dica de estudo fechada), as Ferramentas e o naipe rit no Tocar junto. */
 @property --neon-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes neon-gira { to { --neon-ang: 360deg; } }
 @keyframes neon-respira { 50% { box-shadow: 0 0 22px -4px rgb(61 255 176 / .55); } }
-.tr-partes a:not(.ativo),
-.estudo-dia-cartao:has(.ed-dobra:not([open])) { position: relative; isolation: isolate; animation: neon-respira 2.4s ease-in-out infinite; }
-.tr-partes a:not(.ativo)::before,
-.estudo-dia-cartao:has(.ed-dobra:not([open]))::before {
+:is(.tr-partes a:not(.ativo), .tr-parte, .estudo-dia-cartao:has(.ed-dobra:not([open])), .ferramentas-inicio > :is(a, button), .rit-destaque, .modo-tocar a[href="#/tocar/base"]:not(.ativo)) {
+  position: relative; isolation: isolate; animation: neon-respira 2.4s ease-in-out infinite;
+}
+:is(.tr-partes a:not(.ativo), .tr-parte, .estudo-dia-cartao:has(.ed-dobra:not([open])), .ferramentas-inicio > :is(a, button), .rit-destaque, .modo-tocar a[href="#/tocar/base"]:not(.ativo))::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 1;
   background: conic-gradient(from var(--neon-ang), transparent 0deg 200deg, rgb(61 255 176 / .35) 250deg, #3dffb0 310deg, #e9c46a 345deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: neon-gira 3s linear infinite;
 }
+/* As luzes não andam todas juntas: cada cartão começa num ponto da volta */
+.ferramentas-inicio > :nth-child(2)::before, .tr-parte:nth-child(2)::before { animation-delay: -1.5s; }
+.ferramentas-inicio > :nth-child(3)::before { animation-delay: -.75s; }
+.ferramentas-inicio > :nth-child(4)::before { animation-delay: -2.25s; }
+.ferramentas-inicio > :nth-child(5)::before { animation-delay: -1.1s; }
+.ferramentas-inicio > :nth-child(6)::before { animation-delay: -2.6s; }
 @media (prefers-reduced-motion: reduce) {
-  .tr-partes a:not(.ativo), .estudo-dia-cartao:has(.ed-dobra:not([open])) { animation: none; box-shadow: 0 0 16px -4px rgb(61 255 176 / .5); }
-  .tr-partes a:not(.ativo)::before, .estudo-dia-cartao:has(.ed-dobra:not([open]))::before { animation: none; background: linear-gradient(135deg, #3dffb0, #e9c46a); }
+  :is(.tr-partes a:not(.ativo), .tr-parte, .estudo-dia-cartao:has(.ed-dobra:not([open])), .ferramentas-inicio > :is(a, button), .rit-destaque, .modo-tocar a[href="#/tocar/base"]:not(.ativo)) { animation: none; box-shadow: 0 0 16px -4px rgb(61 255 176 / .5); }
+  :is(.tr-partes a:not(.ativo), .tr-parte, .estudo-dia-cartao:has(.ed-dobra:not([open])), .ferramentas-inicio > :is(a, button), .rit-destaque, .modo-tocar a[href="#/tocar/base"]:not(.ativo))::before { animation: none; background: linear-gradient(135deg, #3dffb0, #e9c46a); }
 }
+
+/* Tela de entrada da aba Estudos */
+.tr-entrada-partes { display: grid; gap: 12px; }
+.tr-parte { display: flex; flex-direction: column; gap: 3px; padding: 18px 18px 16px; border-radius: 18px; text-decoration: none; color: var(--text); background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px var(--line); }
+.tr-parte strong { font-size: 1.2rem; font-weight: 800; }
+.tr-parte small { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--neon, #3dffb0); }
+.tr-parte span { margin-top: 6px; font-size: .92rem; color: var(--muted); line-height: 1.4; }

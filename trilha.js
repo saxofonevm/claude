@@ -34,10 +34,9 @@
     // Aba Estudos (Teoria + Plano de estudos), logo depois de Ferramentas. Métodos mora dentro de Pilares.
     const aba = document.querySelector('.abas a[data-aba="metodos"]');
     if (aba) {
-      aba.href = "#/trilha"; aba.dataset.aba = "estudos"; aba.innerHTML = '<span data-icone="nota"></span>Estudos';
+      aba.href = "#/estudos"; aba.dataset.aba = "estudos"; aba.innerHTML = '<span data-icone="nota"></span>Estudos';
       const fer = document.querySelector('.abas a[data-aba="ferramentas"]'); if (fer) fer.after(aba);
-      // Ao tocar na aba, abre a parte certa para o aluno (destinoEstudos, mais abaixo)
-      aba.addEventListener("click", ev => { ev.preventDefault(); location.hash = destinoEstudos(); });
+      // A aba abre a tela de entrada (#/estudos): Teoria e Plano de estudos, nenhum marcado, e o aluno escolhe
     }
     const cab = document.querySelector("#tela-raizes .cabecalho");
     if (cab) cab.insertAdjacentHTML("beforeend", '<a class="biblio-destaque" href="#/metodos"><span class="bd-ic" data-icone="livro"></span><span class="bd-txt"><strong>Biblioteca de métodos</strong><small>Busque um assunto e veja em que livro está</small></span></a>');
@@ -1831,12 +1830,24 @@
   const ehPlano = licao => !!(licao && licao.sessao);
   const baseDe = licao => (ehPlano(licao) ? "#/estudo" : "#/trilha");
   const abaDe = () => "estudos"; // Teoria, Plano de estudos, lições e marcos: tudo na aba Estudos
-  // Quem ainda está na Teoria (ou começou do zero) cai na Teoria; quem já toca ou terminou a Teoria, no Plano de estudos
-  function destinoEstudos() {
-    const teoriaFeita = PRINCIPAIS.filter(l => !l.sessao).every(l => prog.feitas[l.id]);
-    return prog.perfil === "toca" || teoriaFeita ? "#/estudo" : "#/trilha";
-  }
   const partesEstudos = qual => `<div class="tr-partes" role="tablist" aria-label="Estudos"><a role="tab" href="#/trilha" class="${qual === "teoria" ? "ativo" : ""}" aria-selected="${qual === "teoria"}">Teoria<small>Do zero à formatura</small></a><a role="tab" href="#/estudo" class="${qual === "estudo" ? "ativo" : ""}" aria-selected="${qual === "estudo"}">Plano de estudos<small>Com os métodos</small></a></div>`;
+  // Tela de entrada da aba Estudos: os dois caminhos, nenhum marcado
+  function renderEntrada() {
+    limpar(); sessao = null;
+    raiz().innerHTML = `
+      <header class="cabecalho">
+        <p class="sobretitulo">Estudos${REVISAR ? " · modo de revisão do professor" : ""}</p>
+        <h1>Estudos</h1>
+        <p class="mudo">Escolha por onde seguir.</p>
+      </header>
+      <div class="corpo tr-corpo">
+        <div class="tr-entrada-partes">
+          <a class="tr-parte" href="#/trilha"><strong>Teoria</strong><small>Do zero à formatura</small><span>Para quem está começando: ler, ritmo e primeiras notas, em lições de 3 a 5 minutos.</span></a>
+          <a class="tr-parte" href="#/estudo"><strong>Plano de estudos</strong><small>Com os métodos</small><span>Para quem já toca: sessões com os métodos e o professor virtual.</span></a>
+        </div>
+      </div>`;
+    window.scrollTo(0, 0);
+  }
 
   function renderTrilha(modo = "teoria") {
     const estudo = modo === "estudo";
@@ -2613,5 +2624,5 @@
   function minutosModulo(md) { const m = (prog.plano && prog.plano.min) || {}; let t = 0; for (let w = md.de; w < md.ate; w++) t += m[w] || 0; return t; }
   const horasTxt = min => min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ""}` : `${min} min`;
 
-  window.NaipeTrilha = { render: (id, modo) => (id ? renderLicao(id) : renderTrilha(modo)), inicio: cartaoInicio, aba: abaDe, usos: usosDoLivro, evolucao: evolucaoPlano };
+  window.NaipeTrilha = { render: (id, modo) => (id ? renderLicao(id) : modo === "entrada" ? renderEntrada() : renderTrilha(modo)), inicio: cartaoInicio, aba: abaDe, usos: usosDoLivro, evolucao: evolucaoPlano };
 })();
