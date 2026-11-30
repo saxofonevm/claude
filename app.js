@@ -2067,7 +2067,7 @@
     delete copia.backupAdiado;
     const pacote = { app: "CMA", versao: 1, criadoEm: new Date().toISOString(), dados: copia };
     try { pacote.trilha = JSON.parse(localStorage.getItem("naipe.trilha.v1") || "null"); } catch { /* sem trilha */ }
-    const nome = `CMA-backup-${(estado.nome || "aluno").normalize("NFD").replace(/[^\w]/g, "")}-${hojeISO()}.json`;
+    const nome = `Naipe-backup-${(estado.nome || "aluno").normalize("NFD").replace(/[^\w]/g, "")}-${hojeISO()}.json`;
     const texto = JSON.stringify(pacote, null, 2);
     let feito = false;
     try {
@@ -2110,7 +2110,7 @@
       if (bruto && bruto.trilha && typeof bruto.trilha === "object") var trilhaDoArquivo = bruto.trilha;
       if (!dados || typeof dados !== "object" || !Array.isArray(dados.sessoes)) throw new Error("formato");
     } catch {
-      avisar("Este arquivo não é um backup do CMA.");
+      avisar("Este arquivo não é um backup do Naipe.");
       return;
     }
     const n = dados.sessoes.length, f = Object.keys(dados.feitos || {}).length;
@@ -3074,8 +3074,13 @@
   renderTimer();
 
   // Atualiza o cronômetro e as datas ao voltar para o app
+  // (telas "vivas" não são redesenhadas: a lição em andamento, o exercício com o gravador
+  //  e as ferramentas com som ou modo gravação ficam exatamente como o aluno deixou)
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) { renderTimer(); renderTela(); }
+    if (document.hidden) return;
+    renderTimer();
+    const viva = ["ex", "fatiador", "ciclo", "dedilhado"].includes(rotaAtual.tela) || (rotaAtual.tela === "trilha" && rotaAtual.id);
+    if (!viva) renderTela();
   });
 
   // Ponte para o Treino do dia (treino.js): dados e funções do app que ele usa.
