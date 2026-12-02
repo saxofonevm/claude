@@ -35,6 +35,7 @@ const MaisPage = p(() => import('@/features/config/MaisPage'));
 const SobrePage = p(() => import('@/features/config/SobrePage'));
 const OnboardingPage = p(() => import('@/features/config/OnboardingPage'));
 const SaudePage = p(() => import('@/features/saude/SaudePage'));
+const CircularNavigationDemo = p(() => import('@/components/circular-navigation-demo'));
 
 function Carregando() {
   return (
@@ -68,6 +69,8 @@ function Guardiao({ children }: { children: ReactNode }) {
 const s = (el: ReactNode) => <Suspense fallback={<Carregando />}>{el}</Suspense>;
 
 const router = createBrowserRouter([
+  // demo do menu circular: tela inteira, fora do layout do app
+  { path: '/circular-navigation', element: s(<CircularNavigationDemo />) },
   {
     element: (
       <Guardiao>
