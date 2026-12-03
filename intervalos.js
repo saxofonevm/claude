@@ -129,6 +129,7 @@
   function mostrarResultado(certo, extra) {
     respondida = true; tentativas++;
     if (certo) { acertos++; seq++; } else seq = 0;
+    if (window.NaipeProgresso) window.NaipeProgresso.registrar("iv", certo ? 100 : 0);
     const k = cfg.lvl + cfg.modo; if (seq > (cfg.placar[k] || 0)) { cfg.placar[k] = seq; guardar(); }
     const ref = q.iv[q.dir === "desce" ? "desce" : "sobe"];
     $("feed").hidden = false;

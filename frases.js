@@ -488,6 +488,7 @@ function idle() {
 function tick() {
   if (!run) return; const now = ac.currentTime, segs = run.segs, ultimo = segs[segs.length - 1], endT = ultimo.end;
   if (now >= endT) {
+    if (fonte === "escalas" && run.escReg !== segs && window.NaipeProgresso) { run.escReg = segs; window.NaipeProgresso.registrar("esc", bpm.slow); }
     if (loop) { run.antigos = run.antigos.concat(segs.filter(x => x.confere && !x.avaliado)); subirAndamento(); run.segs = schedule(endT); }
     else if (!ultimo.confere || now >= endT + .45) { conferirPendentes(now, true); parar(); return; }
     else $("status").innerHTML = "Conferindo…";
@@ -546,6 +547,7 @@ function avaliar(s) {
     msg = `${ok} de ${alvo.length} notas certas${falta ? ` · ${falta} sem som` : ""}`;
   }
   resumo = msg; pintarResultados();
+  if (window.NaipeProgresso && alvo.length) window.NaipeProgresso.registrar(P.ritmo ? "rit" : fonte === "leitura" ? "lei" : "rep", ok / alvo.length * 100);
   if (construido) $("status").innerHTML = `Resultado · <span>${esc(msg)}</span>`;
 }
 function pintarResultados() {

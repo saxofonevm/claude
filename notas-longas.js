@@ -14,6 +14,7 @@
   try { cfg = { ...cfg, ...JSON.parse(localStorage.getItem(CHAVE) || "{}") }; } catch { /* sem armazenamento */ }
   const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(cfg)); } catch { /* sem armazenamento */ } };
   const sax = () => (app() && app().estado().sax === "Sib") ? "tenor" : "alto";
+  const PR = (k, v) => { if (window.NaipeProgresso) window.NaipeProgresso.registrar(k, v); };
   const METAS = [[8, "8 s", "facil"], [15, "15 s", "inter"], [30, "30 s", "avanc"]];
 
   let canalSom = null, mic = null, ligando = false, construido = false, gravando = false;
@@ -115,6 +116,7 @@
     const recAnt = cfg.rec[nome] || 0, recorde = dur > recAnt && (alvo === null || alvo === pc);
     if (recorde) cfg.rec[nome] = Math.round(dur * 10) / 10;
     cfg.total++; guardar();
+    PR("nl", dur); PR("nla", afinado * 100);
     const volume = cv < 0.18 ? "constante" : cv < 0.35 ? "oscilou um pouco" : "oscilou bastante";
     const tend = Math.abs(media) <= 6 ? "no centro" : media > 0 ? `puxando para cima (+${Math.round(media)})` : `puxando para baixo (${Math.round(media)})`;
     $("resultado").hidden = false;

@@ -174,6 +174,10 @@
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 2-6 2 3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span><strong>Notas longas</strong><small>Segure a nota: o app mostra a afinação e o tempo</small></span>
         </a>
+        <a class="btn-afinador btn-fatiador" id="btn-dinamica-inicio" href="#/dinamica">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17L21 7M3 17l18 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17L21 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/></svg></span>
+          <span><strong>Dinâmica</strong><small>Crescendo e diminuendo: siga a curva de volume</small></span>
+        </a>
         <a class="btn-afinador btn-fatiador" id="btn-escalas-inicio" href="#/frases/escalas">
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h4v-4h4v-4h4V7h4V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></span>
           <span><strong>Escalas e arpejos</strong><small>Todas as tonalidades, com digitação e andamento que sobe</small></span>
@@ -188,6 +192,10 @@
         <a class="btn-afinador btn-fatiador" id="btn-intervalos-inicio" href="#/intervalos">
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="16" r="2.3" fill="currentColor"/><circle cx="17" cy="7" r="2.3" fill="currentColor"/><path d="M9.3 15 15 8.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.6"/></svg></span>
           <span><strong>Intervalos</strong><small>Ouça e reconheça, ou toque o intervalo pedido</small></span>
+        </a>
+        <a class="btn-afinador btn-fatiador" id="btn-ouvido-inicio" href="#/tirar-de-ouvido">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 15.5c0-6 2.2-10 6-10a5 5 0 0 1 5 5c0 3.2-2.6 4-3.6 6-1 2-1.4 4-3.9 4C8.6 20.5 7 19 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 11a2.5 2.5 0 0 1 5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <span><strong>Tirar de ouvido</strong><small>O app toca a frase e você descobre as notas no sax</small></span>
         </a>
         <a class="btn-afinador btn-fatiador" id="btn-ciclo-inicio" href="#/ciclo">
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4M7 8v8M10 11v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13 9c1.5 1 1.5 5 0 6M15.5 7c2.7 2 2.7 8 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19.5" cy="12" r="1.6" fill="currentColor"/></svg></span>
@@ -240,6 +248,8 @@
 
     <!-- NOTAS LONGAS, INTERVALOS E IMPROVISO GUIADO -->
     <section id="tela-notas-longas" class="tela"><div id="notas-longas-conteudo"></div></section>
+    <section id="tela-dinamica" class="tela"><div id="dinamica-conteudo"></div></section>
+    <section id="tela-tirar-de-ouvido" class="tela"><div id="ouvido-conteudo"></div></section>
     <section id="tela-intervalos" class="tela"><div id="intervalos-conteudo"></div></section>
     <section id="tela-improviso" class="tela"><div id="improviso-conteudo"></div></section>
 
@@ -266,6 +276,7 @@
       <!-- 1. As práticas (o coração do Diário) -->
       <h2 class="diario-titulo"><span data-icone="diario"></span>Minhas práticas</h2>
       <div class="corpo-diario" id="diario-graficos"></div>
+      <div class="corpo-diario" id="diario-ferramentas"></div>
       <button class="btn largo contorno" id="btn-registrar" data-icone="mais">Registrar prática manualmente</button>
       <ul class="lista" id="lista-sessoes"></ul>
       <div class="vazio" id="diario-vazio">
@@ -678,5 +689,8 @@
   <script src="notas-longas.js"></script>
   <script src="intervalos.js"></script>
   <script src="improviso.js"></script>
+  <script src="progresso.js"></script>
+  <script src="dinamica.js"></script>
+  <script src="ouvido.js"></script>
 </body>
 </html>

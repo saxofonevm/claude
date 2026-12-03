@@ -2887,3 +2887,24 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
 /* Diário: título "Minhas práticas" no mesmo estilo dos outros blocos */
 .diario-titulo { display:flex; align-items:center; gap:8px; font-size:1.3rem; padding:0 16px; margin:18px 0 10px; }
 #tela-diario #btn-registrar { display:block; width:calc(100% - 32px); margin:0 16px 14px; }
+
+/* ---------- Dinâmica ---------- */
+.din-grafico { height: 190px; }
+.din-palco { position: relative; }
+.nl-legenda i.alvo { background: rgb(243 207 106 / .9); }
+#din-curvas .frs-chip small { font-weight: 500; opacity: .7; margin-left: 4px; }
+.din-conta { position: absolute; inset: 0; display: grid; place-items: center; font-size: 84px; font-weight: 800; color: var(--gold, #f3cf6a); text-shadow: 0 0 30px rgb(243 207 106 / .7); pointer-events: none; z-index: 2; }
+.din-dica-fixa { margin-top: 4px; }
+
+/* ---------- Tirar de ouvido ---------- */
+.ouv-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 4px; }
+.ouv-slot { min-width: 54px; height: 54px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; font-size: 17px; font-weight: 700; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--mute); }
+.ouv-slot.atual { box-shadow: inset 0 0 0 2px var(--gold, #f3cf6a), 0 0 18px rgb(243 207 106 / .35); color: var(--ink); }
+.ouv-slot.dada { color: var(--ink); background: rgb(255 255 255 / .1); }
+.ouv-slot.ok { color: #0b2a1c; background: #3dffa8; box-shadow: 0 0 16px rgb(61 255 168 / .45); }
+.ouv-slot.depois, .ouv-slot.dica-ok { color: #2a2000; background: #f3cf6a; }
+.ouv-slot.errou { box-shadow: inset 0 0 0 2px #ff7a3d; }
+.ouv-slot.revelada, .ouv-slot.dica { color: var(--ink); box-shadow: inset 0 0 0 1.5px #ff7a3d; }
+.ouv-ajuda { justify-content: center; margin-top: 10px; }
+.prog-ferr { margin-top: 12px; }
+.ferramentas-inicio > :nth-child(8)::before { animation-delay: -1.7s; }

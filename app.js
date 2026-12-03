@@ -368,7 +368,7 @@
 
   function lerRota() {
     const [, tela = "inicio", id = null] = location.hash.replace(/^#/, "").split("/");
-    const validas = ["inicio", "raizes", "raiz", "ex", "tocar", "metodos", "metodo", "diario", "ajustes", "trilha", "estudo", "fatiador", "ciclo", "dedilhado", "ferramentas", "estudos", "frases", "notas-longas", "intervalos", "improviso"];
+    const validas = ["inicio", "raizes", "raiz", "ex", "tocar", "metodos", "metodo", "diario", "ajustes", "trilha", "estudo", "fatiador", "ciclo", "dedilhado", "ferramentas", "estudos", "frases", "notas-longas", "intervalos", "improviso", "dinamica", "tirar-de-ouvido"];
     rotaAtual = validas.includes(tela) ? { tela, id: id && decodeURIComponent(id) } : { tela: "inicio", id: null };
     if (rotaAtual.tela === "raiz" && !RAIZ[rotaAtual.id]) rotaAtual = { tela: "raizes", id: null };
     if (rotaAtual.tela === "ex" && !EXERCICIO[rotaAtual.id]) rotaAtual = { tela: "raizes", id: null };
@@ -382,7 +382,7 @@
     const deUmPilar = rotaAtual.tela === "metodo" && typeof pilha !== "undefined" && /^#\/(raiz|ex)\//.test(pilha[pilha.length - 2] || "");
     const beta = !!window.NAIPE_BETA; // com as abas Teoria e Estudo, Métodos mora dentro de Pilares
     const abaTrilha = rotaAtual.tela === "trilha" && window.NaipeTrilha && window.NaipeTrilha.aba ? window.NaipeTrilha.aba(rotaAtual.id) : null;
-    const aba = abaTrilha || { raiz: "raizes", ex: "raizes", fatiador: "ferramentas", ciclo: "ferramentas", dedilhado: "ferramentas", frases: "ferramentas", "notas-longas": "ferramentas", intervalos: "ferramentas", improviso: "ferramentas", metodo: deUmPilar || beta ? "raizes" : "metodos", metodos: beta ? "raizes" : "metodos" }[rotaAtual.tela] || rotaAtual.tela;
+    const aba = abaTrilha || { raiz: "raizes", ex: "raizes", fatiador: "ferramentas", ciclo: "ferramentas", dedilhado: "ferramentas", frases: "ferramentas", "notas-longas": "ferramentas", dinamica: "ferramentas", "tirar-de-ouvido": "ferramentas", intervalos: "ferramentas", improviso: "ferramentas", metodo: deUmPilar || beta ? "raizes" : "metodos", metodos: beta ? "raizes" : "metodos" }[rotaAtual.tela] || rotaAtual.tela;
     const abaFinal = aba === "trilha" || aba === "estudo" ? "estudos" : aba;
     document.querySelectorAll(".abas a").forEach(a => a.classList.toggle("ativa", a.dataset.aba === abaFinal));
   }
@@ -403,6 +403,8 @@
       case "dedilhado": if (window.NaipeDedilhadoTela) window.NaipeDedilhadoTela.render(); break;
       case "frases": if (window.NaipeFrases) window.NaipeFrases.render(); break;
       case "notas-longas": if (window.NaipeNotasLongas) window.NaipeNotasLongas.render(); break;
+      case "dinamica": if (window.NaipeDinamica) window.NaipeDinamica.render(); break;
+      case "tirar-de-ouvido": if (window.NaipeOuvido) window.NaipeOuvido.render(); break;
       case "intervalos": if (window.NaipeIntervalos) window.NaipeIntervalos.render(); break;
       case "improviso": if (window.NaipeImproviso) window.NaipeImproviso.render(); break;
       case "trilha": if (window.NaipeTrilha) window.NaipeTrilha.render(rotaAtual.id); break;
@@ -1965,6 +1967,7 @@
   function renderDiario() {
     const rs = $("#resumo-semana"); if (rs) rs.innerHTML = htmlResumoSemana();
     $("#diario-graficos").innerHTML = htmlGraficosDiario();
+    const df = $("#diario-ferramentas"); if (df) df.innerHTML = window.NaipeProgresso ? window.NaipeProgresso.html() : "";
     const ordenadas = [...estado.sessoes].sort((a, b) => b.data.localeCompare(a.data) || b.id.localeCompare(a.id));
     $("#diario-vazio").hidden = ordenadas.length > 0;
     $("#lista-sessoes").innerHTML = ordenadas.map(s => {
@@ -2104,7 +2107,7 @@
       : `Você já tem ${estado.sessoes.length} práticas registradas. Salve uma cópia no Drive ou no WhatsApp para não perder nada.`;
   }
 
-  const EXTRAS_BACKUP = ["naipe.fatiador.v1", "naipe.ciclo.v1", "naipe.dedilhado.v1", "naipe.frases.v1", "naipe.notaslongas.v1", "naipe.intervalos.v1", "naipe.improviso.v1"];
+  const EXTRAS_BACKUP = ["naipe.fatiador.v1", "naipe.ciclo.v1", "naipe.dedilhado.v1", "naipe.frases.v1", "naipe.notaslongas.v1", "naipe.intervalos.v1", "naipe.improviso.v1", "naipe.dinamica.v1", "naipe.ouvido.v1", "naipe.progresso.v1"];
   async function fazerBackup() {
     const copia = { ...estado, timer: { inicio: null, acumulado: 0 }, ultimoBackup: hojeISO() };
     delete copia.backupAdiado;
@@ -2741,6 +2744,8 @@
     if (concluidos.length) l.push("", "✅ *Concluídos na semana:*", ...concluidos);
     if (andamentos.length) l.push("", "🎚 *Andamentos (atual de alvo):*", ...andamentos);
     if (atrasados.length) l.push("", "📅 *Prazos para remarcar:*", ...atrasados);
+    const ferr = window.NaipeProgresso ? window.NaipeProgresso.linhasRelatorio() : [];
+    if (ferr.length) l.push("", "🎯 *Ferramentas de prática (7 dias):*", ...ferr);
     if (anotacoes.length) l.push("", "💬 *Anotações:*", ...anotacoes);
     l.push("", `📈 *Percurso:* ${totalFeitos} de ${TOTAL_EXERCICIOS} exercícios (${pctTotal}%)`);
     if (!sessoes.length) l.push("", "Não registrei prática nesta semana.");
@@ -2898,7 +2903,7 @@
     [["Metrônomo", "Marcar o tempo do estudo", "#/ferramentas"], ["Afinador", "Afinação com o microfone", "#/ferramentas"],
      ["Notas longas", "Som, afinação e fôlego com o microfone", "#/notas-longas"], ["Escalas e arpejos", "Todas as tonalidades, com digitação", "#/frases/escalas"],
      ["Digitação do Sax", "As chaves de cada nota", "#/dedilhado"], ["Intervalos", "Ouvir, reconhecer e tocar intervalos", "#/intervalos"],
-     ["Ouça · Cante · Toque", "Percepção: ouvir, cantar e tocar a frase", "#/ciclo"], ["Naipe Frases", "Frases e trechos para tocar junto, por nível", "#/frases"],
+     ["Ouça · Cante · Toque", "Percepção: ouvir, cantar e tocar a frase", "#/ciclo"], ["Dinâmica", "Crescendo e diminuendo com o microfone", "#/dinamica"], ["Tirar de ouvido", "Descubra as notas da frase no sax", "#/tirar-de-ouvido"], ["Naipe Frases", "Frases e trechos para tocar junto, por nível", "#/frases"],
      ["Leitura à primeira vista", "Frases novas para ler", "#/frases/leitura"], ["Ritmo", "Leitura rítmica com o microfone", "#/frases/ritmo"],
      ["Fatiador", "Trecho em loop subindo o andamento", "#/fatiador"], ["Improviso guiado", "Desafios de improviso com a banda", "#/improviso"]
     ].forEach(([t, sub, href]) => itens.push({ tipo: "Ferramenta", t, sub, href }));
@@ -3137,7 +3142,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     renderTimer();
-    const viva = ["ex", "fatiador", "ciclo", "dedilhado", "frases", "notas-longas", "intervalos", "improviso"].includes(rotaAtual.tela) || (rotaAtual.tela === "trilha" && rotaAtual.id);
+    const viva = ["ex", "fatiador", "ciclo", "dedilhado", "frases", "notas-longas", "intervalos", "improviso", "dinamica", "tirar-de-ouvido"].includes(rotaAtual.tela) || (rotaAtual.tela === "trilha" && rotaAtual.id);
     if (!viva) renderTela();
   });
 
