@@ -2783,3 +2783,10 @@ body.fat-gravando .abas, body.fat-gravando .fat-aviso-ios { display: none !impor
   .frs-nota { font-size: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .frs-btn, .frs-nota.pop, .frs-palco.beat { animation: none; } #frs-keys .k { transition: none; } }
+
+/* Ferramentas: ícones dos cartões em dourado com brilho neon (no lugar do lilás) */
+.ferramentas-inicio :is(.btn-metronomo-ic, .btn-afinador-ic) {
+  background: linear-gradient(135deg, #fff0b8 0%, #f3cf6a 38%, #d9a12e 72%, #b9791a 100%);
+  color: #2a1a04;
+  box-shadow: 0 0 16px -2px rgb(255 205 90 / .75), 0 0 0 1px rgb(255 226 140 / .55), inset 0 1px 0 rgb(255 255 255 / .55);
+}
