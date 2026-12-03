@@ -368,7 +368,7 @@
 
   function lerRota() {
     const [, tela = "inicio", id = null] = location.hash.replace(/^#/, "").split("/");
-    const validas = ["inicio", "raizes", "raiz", "ex", "tocar", "metodos", "metodo", "diario", "ajustes", "trilha", "estudo", "fatiador", "ciclo", "dedilhado", "ferramentas", "estudos"];
+    const validas = ["inicio", "raizes", "raiz", "ex", "tocar", "metodos", "metodo", "diario", "ajustes", "trilha", "estudo", "fatiador", "ciclo", "dedilhado", "ferramentas", "estudos", "frases"];
     rotaAtual = validas.includes(tela) ? { tela, id: id && decodeURIComponent(id) } : { tela: "inicio", id: null };
     if (rotaAtual.tela === "raiz" && !RAIZ[rotaAtual.id]) rotaAtual = { tela: "raizes", id: null };
     if (rotaAtual.tela === "ex" && !EXERCICIO[rotaAtual.id]) rotaAtual = { tela: "raizes", id: null };
@@ -382,7 +382,7 @@
     const deUmPilar = rotaAtual.tela === "metodo" && typeof pilha !== "undefined" && /^#\/(raiz|ex)\//.test(pilha[pilha.length - 2] || "");
     const beta = !!window.NAIPE_BETA; // com as abas Teoria e Estudo, Métodos mora dentro de Pilares
     const abaTrilha = rotaAtual.tela === "trilha" && window.NaipeTrilha && window.NaipeTrilha.aba ? window.NaipeTrilha.aba(rotaAtual.id) : null;
-    const aba = abaTrilha || { raiz: "raizes", ex: "raizes", fatiador: "ferramentas", ciclo: "ferramentas", dedilhado: "ferramentas", metodo: deUmPilar || beta ? "raizes" : "metodos", metodos: beta ? "raizes" : "metodos" }[rotaAtual.tela] || rotaAtual.tela;
+    const aba = abaTrilha || { raiz: "raizes", ex: "raizes", fatiador: "ferramentas", ciclo: "ferramentas", dedilhado: "ferramentas", frases: "ferramentas", metodo: deUmPilar || beta ? "raizes" : "metodos", metodos: beta ? "raizes" : "metodos" }[rotaAtual.tela] || rotaAtual.tela;
     const abaFinal = aba === "trilha" || aba === "estudo" ? "estudos" : aba;
     document.querySelectorAll(".abas a").forEach(a => a.classList.toggle("ativa", a.dataset.aba === abaFinal));
   }
@@ -401,6 +401,7 @@
       case "fatiador": if (window.NaipeFatiador) window.NaipeFatiador.render(); break;
       case "ciclo": if (window.NaipeCiclo) window.NaipeCiclo.render(); break;
       case "dedilhado": if (window.NaipeDedilhadoTela) window.NaipeDedilhadoTela.render(); break;
+      case "frases": if (window.NaipeFrases) window.NaipeFrases.render(); break;
       case "trilha": if (window.NaipeTrilha) window.NaipeTrilha.render(rotaAtual.id); break;
       case "estudo": if (window.NaipeTrilha) window.NaipeTrilha.render(null, "estudo"); porDica(); break;
       case "estudos": if (window.NaipeTrilha) window.NaipeTrilha.render(null, "entrada"); break;
@@ -2100,7 +2101,7 @@
       : `Você já tem ${estado.sessoes.length} práticas registradas. Salve uma cópia no Drive ou no WhatsApp para não perder nada.`;
   }
 
-  const EXTRAS_BACKUP = ["naipe.fatiador.v1", "naipe.ciclo.v1", "naipe.dedilhado.v1"];
+  const EXTRAS_BACKUP = ["naipe.fatiador.v1", "naipe.ciclo.v1", "naipe.dedilhado.v1", "naipe.frases.v1"];
   async function fazerBackup() {
     const copia = { ...estado, timer: { inicio: null, acumulado: 0 }, ultimoBackup: hojeISO() };
     delete copia.backupAdiado;
@@ -3125,7 +3126,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     renderTimer();
-    const viva = ["ex", "fatiador", "ciclo", "dedilhado"].includes(rotaAtual.tela) || (rotaAtual.tela === "trilha" && rotaAtual.id);
+    const viva = ["ex", "fatiador", "ciclo", "dedilhado", "frases"].includes(rotaAtual.tela) || (rotaAtual.tela === "trilha" && rotaAtual.id);
     if (!viva) renderTela();
   });
 

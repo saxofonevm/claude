@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Noto+Music&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -185,6 +185,10 @@
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg></span>
           <span><strong>Digitação do Sax</strong><small>Veja as chaves de cada nota no sax</small></span>
         </a>
+        <a class="btn-afinador btn-fatiador" id="btn-frases-inicio" href="#/frases">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 12h18M3 16h18" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/><ellipse cx="7" cy="15" rx="2.2" ry="1.6" transform="rotate(-20 7 15)" fill="currentColor"/><ellipse cx="15" cy="11" rx="2.2" ry="1.6" transform="rotate(-20 15 11)" fill="currentColor"/><path d="M9 14.6V5.5l8-1.8v6.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Naipe Frases</strong><small>Frases e trechos para tocar junto, por nível</small></span>
+        </a>
       </div>
     </section>
 
@@ -201,6 +205,11 @@
     <!-- DEDILHADO NA TELA -->
     <section id="tela-dedilhado" class="tela">
       <div id="dedilhado-conteudo"></div>
+    </section>
+
+    <!-- NAIPE FRASES -->
+    <section id="tela-frases" class="tela">
+      <div id="frases-conteudo"></div>
     </section>
 
     <!-- MÉTODOS (biblioteca e detalhe de um método) -->
@@ -298,9 +307,9 @@
       <div class="cartao" id="cartao-acesso" hidden></div>
 
       <details class="cartao recolhe creditos-naipe">
-        <summary><span class="rec-ic" data-icone="nota"></span><span class="rec-txt"><strong>Créditos</strong><small>Sons do naipe rit e materiais</small></span><span class="rec-seta" data-icone="seta"></span></summary>
+        <summary><span class="rec-ic" data-icone="nota"></span><span class="rec-txt"><strong>Créditos</strong><small>Sons do naipe rit, do Naipe Frases e materiais</small></span><span class="rec-seta" data-icone="seta"></span></summary>
         <p class="mudo">Naipe, criado por Tiago Veloso. As gravações de instrumentos do naipe rit foram cedidas por estes autores:</p>
-        <ul class="creditos-lista"><li><strong>Piano de cauda</strong>: Salamander Grand Piano, de Alexander Holm <em>(CC BY 3.0)</em></li><li><strong>Baixo elétrico e guitarra limpa</strong>: Karoryfer Samples <em>(domínio público)</em></li><li><strong>Violão de aço</strong>: University of Iowa Electronic Music Studios <em>(uso livre)</em></li><li><strong>Órgão</strong>: VSCO 2 Community Edition, de Versilian Studios <em>(CC0)</em></li><li><strong>Sax alto, tenor e soprano, violão de nylon, harmônio, baixo acústico, fretless e com palheta, guitarra de jazz, pianos elétricos, sanfona, bandoneon, bateria e percussão</strong>: FluidR3_GM, de Frank Wen <em>(CC BY 3.0)</em></li></ul>
+        <ul class="creditos-lista"><li><strong>Piano de cauda</strong>: Salamander Grand Piano, de Alexander Holm <em>(CC BY 3.0)</em></li><li><strong>Baixo elétrico e guitarra limpa</strong>: Karoryfer Samples <em>(domínio público)</em></li><li><strong>Violão de aço</strong>: University of Iowa Electronic Music Studios <em>(uso livre)</em></li><li><strong>Órgão</strong>: VSCO 2 Community Edition, de Versilian Studios <em>(CC0)</em></li><li><strong>Sax alto, tenor e soprano, violão de nylon, harmônio, baixo acústico, fretless e com palheta, guitarra de jazz, pianos elétricos, sanfona, bandoneon, bateria e percussão</strong>: FluidR3_GM, de Frank Wen <em>(CC BY 3.0)</em></li><li><strong>Naipe Frases</strong>: Som do sax: amostras MusyngKite, de midi-js-soundfonts <em>(licença CC BY-SA 3.0)</em></li></ul>
         <p class="mudo">Arquivos reunidos dos projetos tonejs-instruments (Nicholas Brosowsky), Tonejs/audio, midi-js-soundfonts (Benjamin Gleitz) e webaudiofontdata (Sergey Surikov). Licença CC BY 3.0: creativecommons.org/licenses/by/3.0. Fontes de texto: Archivo, Figtree, Instrument Serif, JetBrains Mono e Outfit (Google Fonts, SIL Open Font License).</p>
       </details>
 
@@ -618,5 +627,6 @@
   <script src="ciclo.js"></script>
   <script src="dedilhado.js"></script>
   <script src="dedilhado-tela.js"></script>
+  <script src="frases.js"></script>
 </body>
 </html>

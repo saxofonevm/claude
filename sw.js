@@ -1,12 +1,14 @@
 // Service worker: permite usar o app offline.
 // Estratégia "rede primeiro": com internet, sempre busca a versão nova do servidor
 // (sem usar cópia velha do navegador); sem internet, usa a cópia salva.
-const CACHE = "cma-v163";
+const CACHE = "cma-v164";
+// Os mp3 do Naipe Frases ficam num cache separado, que não é apagado a cada versão nova do app
+const SONS = "naipe-frases-sons-v1";
 const ARQUIVOS = [
   "./",
   "index.html",
   "styles.css",
-  "app.js", "trilha.js", "repertorio.js", "mic.js", "treino.js", "conteudo/treinos.json", "materiais.js", "evolucao.js", "motor.js", "fatiador.js", "pauta.js", "ciclo.js", "conteudo/frases.json", "dedilhado.js", "dedilhado-tela.js", "conteudo/dedilhados.json",
+  "app.js", "trilha.js", "repertorio.js", "mic.js", "treino.js", "conteudo/treinos.json", "materiais.js", "evolucao.js", "motor.js", "fatiador.js", "pauta.js", "ciclo.js", "conteudo/frases.json", "dedilhado.js", "dedilhado-tela.js", "conteudo/dedilhados.json", "frases.js",
   "icones.js",
   "conteudo.js",
   "metodos.js",
@@ -34,7 +36,7 @@ self.addEventListener("install", ev => {
 self.addEventListener("activate", ev => {
   ev.waitUntil(
     caches.keys()
-      .then(chaves => Promise.all(chaves.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(chaves => Promise.all(chaves.filter(k => k !== CACHE && k !== SONS).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -46,6 +48,18 @@ self.addEventListener("fetch", ev => {
   if (req.method !== "GET" || (url.origin !== location.origin && !fonte)) return;
   if (fonte) {
     ev.respondWith(caches.open(CACHE).then(async cache => {
+      const salvo = await cache.match(req);
+      if (salvo) return salvo;
+      const resp = await fetch(req);
+      if (resp.ok) cache.put(req, resp.clone());
+      return resp;
+    }));
+    return;
+  }
+  // Sons do Naipe Frases (frases/sax/...mp3): não entram na instalação. Cada arquivo é guardado
+  // na primeira vez que é tocado e, dali em diante, vem do aparelho (funciona sem internet).
+  if (/\/frases\/sax\/.+\.mp3$/.test(url.pathname)) {
+    ev.respondWith(caches.open(SONS).then(async cache => {
       const salvo = await cache.match(req);
       if (salvo) return salvo;
       const resp = await fetch(req);
