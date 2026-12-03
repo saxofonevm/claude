@@ -160,7 +160,8 @@
         <h1>Ferramentas</h1>
         <p class="mudo">Tudo o que ajuda no estudo do dia a dia, num lugar só.</p>
       </header>
-      <div class="cartao ferramentas-inicio">
+      <h2 class="ferr-grupo"><span>Aquecer</span><small>som, afinação e dedos</small></h2>
+      <div class="cartao ferramentas-inicio ferr-aquecer">
         <button class="btn-metronomo" id="btn-metronomo-inicio" type="button">
           <span class="btn-metronomo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21L9.6 3.5h4.8L18 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path class="pendulo" d="M12 17L12 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle class="pendulo" cx="12" cy="9.5" r="1.7" fill="currentColor"/><path d="M8 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
           <span class="btn-metronomo-texto"><strong>Metrônomo</strong><small>Toque para marcar o tempo do estudo</small></span>
@@ -169,9 +170,24 @@
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 1.2 24 24"><path d="M4 16a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="agulha-mini" d="M12 16l3.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg></span>
           <span><strong>Afinador</strong><small>Confira a afinação com o microfone</small></span>
         </button>
-        <a class="btn-afinador btn-fatiador" id="btn-fatiador-inicio" href="#/fatiador">
-          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 15l3-3-3-3M18 12h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 0)"/></svg></span>
-          <span><strong>Fatiador</strong><small>Um trecho em loop, subindo o andamento aos poucos</small></span>
+        <a class="btn-afinador btn-fatiador" id="btn-notaslongas-inicio" href="#/notas-longas">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 2-6 2 3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Notas longas</strong><small>Segure a nota: o app mostra a afinação e o tempo</small></span>
+        </a>
+        <a class="btn-afinador btn-fatiador" id="btn-escalas-inicio" href="#/frases/escalas">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h4v-4h4v-4h4V7h4V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></span>
+          <span><strong>Escalas e arpejos</strong><small>Todas as tonalidades, com digitação e andamento que sobe</small></span>
+        </a>
+        <a class="btn-afinador btn-fatiador" id="btn-dedilhado-inicio" href="#/dedilhado">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg></span>
+          <span><strong>Digitação do Sax</strong><small>Veja as chaves de cada nota no sax</small></span>
+        </a>
+      </div>
+      <h2 class="ferr-grupo"><span>Ouvido</span><small>ouvir, cantar e reconhecer</small></h2>
+      <div class="cartao ferramentas-inicio ferr-ouvido">
+        <a class="btn-afinador btn-fatiador" id="btn-intervalos-inicio" href="#/intervalos">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="16" r="2.3" fill="currentColor"/><circle cx="17" cy="7" r="2.3" fill="currentColor"/><path d="M9.3 15 15 8.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.6"/></svg></span>
+          <span><strong>Intervalos</strong><small>Ouça e reconheça, ou toque o intervalo pedido</small></span>
         </a>
         <a class="btn-afinador btn-fatiador" id="btn-ciclo-inicio" href="#/ciclo">
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4M7 8v8M10 11v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13 9c1.5 1 1.5 5 0 6M15.5 7c2.7 2 2.7 8 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="19.5" cy="12" r="1.6" fill="currentColor"/></svg></span>
@@ -181,13 +197,28 @@
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
           <span><strong>Notas-alvo</strong><small>Em quais notas mirar em cada acorde, com a banda</small></span>
         </button>
-        <a class="btn-afinador btn-fatiador" id="btn-dedilhado-inicio" href="#/dedilhado">
-          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg></span>
-          <span><strong>Digitação do Sax</strong><small>Veja as chaves de cada nota no sax</small></span>
-        </a>
+      </div>
+      <h2 class="ferr-grupo"><span>Tocar e ler</span><small>frases, leitura, ritmo e improviso</small></h2>
+      <div class="cartao ferramentas-inicio ferr-tocar">
         <a class="btn-afinador btn-fatiador" id="btn-frases-inicio" href="#/frases">
           <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 12h18M3 16h18" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/><ellipse cx="7" cy="15" rx="2.2" ry="1.6" transform="rotate(-20 7 15)" fill="currentColor"/><ellipse cx="15" cy="11" rx="2.2" ry="1.6" transform="rotate(-20 15 11)" fill="currentColor"/><path d="M9 14.6V5.5l8-1.8v6.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span><strong>Naipe Frases</strong><small>Frases e trechos para tocar junto, por nível</small></span>
+        </a>
+        <a class="btn-afinador btn-fatiador" id="btn-leitura-inicio" href="#/frases/leitura">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg></span>
+          <span><strong>Leitura à primeira vista</strong><small>Uma frase nova a cada vez, para ler sem decorar</small></span>
+        </a>
+        <a class="btn-afinador btn-fatiador" id="btn-ritmo-inicio" href="#/frases/ritmo">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 17V6M12 17V6M18 17V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><circle cx="4.6" cy="17.4" r="1.9" fill="currentColor"/><circle cx="10.6" cy="17.4" r="1.9" fill="currentColor"/><circle cx="16.6" cy="17.4" r="1.9" fill="currentColor"/></svg></span>
+          <span><strong>Ritmo</strong><small>Leia o ritmo e toque: o app diz se adiantou ou atrasou</small></span>
+        </a>
+        <a class="btn-afinador btn-fatiador" id="btn-fatiador-inicio" href="#/fatiador">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 15l3-3-3-3M18 12h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 0)"/></svg></span>
+          <span><strong>Fatiador</strong><small>Um trecho em loop, subindo o andamento aos poucos</small></span>
+        </a>
+        <a class="btn-afinador btn-fatiador" id="btn-improviso-inicio" href="#/improviso">
+          <span class="btn-afinador-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.5L12 15l-1.8-4.5L5.5 9l4.7-1.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor"/></svg></span>
+          <span><strong>Improviso guiado</strong><small>Desafios curtos para improvisar com a banda</small></span>
         </a>
       </div>
     </section>
@@ -206,6 +237,11 @@
     <section id="tela-dedilhado" class="tela">
       <div id="dedilhado-conteudo"></div>
     </section>
+
+    <!-- NOTAS LONGAS, INTERVALOS E IMPROVISO GUIADO -->
+    <section id="tela-notas-longas" class="tela"><div id="notas-longas-conteudo"></div></section>
+    <section id="tela-intervalos" class="tela"><div id="intervalos-conteudo"></div></section>
+    <section id="tela-improviso" class="tela"><div id="improviso-conteudo"></div></section>
 
     <!-- NAIPE FRASES -->
     <section id="tela-frases" class="tela">
@@ -227,29 +263,10 @@
         <button class="btn primario pequeno" id="btn-registrar-2" data-icone="mais">Novo</button>
       </header>
       <section class="cartao resumo-semana" id="resumo-semana" aria-label="Resumo da semana"></section>
-      <section class="meus-materiais" aria-labelledby="mm-titulo">
-        <h2 id="mm-titulo"><span data-icone="pasta"></span>Meus materiais</h2>
-        <p class="mudo">O seu espaço: os seus arquivos, a sua evolução e os prazos.</p>
-        <div class="cartao meus-arquivos" id="meus-arquivos"></div>
-        <div class="cartao minha-evolucao" id="minha-evolucao"></div>
-        <details class="cartao recolhe">
-          <summary><span class="rec-ic" data-icone="calendario"></span><span class="rec-txt"><strong>Próximos prazos</strong><small id="prazos-resumo">Nenhum prazo</small></span><span class="rec-seta" data-icone="seta"></span></summary>
-          <ul class="lista-prazos" id="lista-prazos"></ul>
-          <p class="vazio-mini" id="prazos-vazio">Nenhum prazo definido. Abra um pilar ou um exercício e escolha a sua data: um compromisso com dia marcado ajuda a manter o foco.</p>
-        </details>
-        <details class="cartao recolhe">
-          <summary><span class="rec-ic" data-icone="alvo"></span><span class="rec-txt"><strong>Meta semanal</strong><small id="meta-texto"></small></span><span class="rec-seta" data-icone="seta"></span></summary>
-          <div class="barra grossa"><div class="barra-preenchida arco" id="meta-barra"></div></div>
-          <div class="semana" id="semana"></div>
-        </details>
-        <details class="cartao recolhe" id="cartao-relatorio">
-          <summary><span class="rec-ic" data-icone="diario"></span><span class="rec-txt"><strong>Relatório para o professor</strong><small>Envie o resumo da semana pelo WhatsApp</small></span><span class="rec-seta" data-icone="seta"></span></summary>
-          <p class="mudo" id="relatorio-dica">Envie o resumo dos seus últimos 7 dias pelo WhatsApp: minutos, pilares estudados, exercícios concluídos, andamentos e anotações.</p>
-          <button class="btn primario largo" id="btn-relatorio" type="button">Enviar relatório pelo WhatsApp</button>
-        </details>
-        <button class="btn largo contorno" id="btn-registrar" data-icone="mais">Registrar prática manualmente</button>
-      </section>
+      <!-- 1. As práticas (o coração do Diário) -->
+      <h2 class="diario-titulo"><span data-icone="diario"></span>Minhas práticas</h2>
       <div class="corpo-diario" id="diario-graficos"></div>
+      <button class="btn largo contorno" id="btn-registrar" data-icone="mais">Registrar prática manualmente</button>
       <ul class="lista" id="lista-sessoes"></ul>
       <div class="vazio" id="diario-vazio">
         <span class="vazio-notas" aria-hidden="true"><span data-icone="nota"></span><span data-icone="nota"></span><span data-icone="nota"></span></span>
@@ -257,6 +274,34 @@
         <p><strong>Nenhuma prática registrada.</strong></p>
         <p class="mudo">Use o cronômetro do Início ou toque em “Novo”. Anotar o que você estudou ajuda a perceber a sua evolução.</p>
       </div>
+
+      <!-- 2. Metas, prazos e relatório -->
+      <section class="meus-materiais diario-metas" aria-labelledby="dm-titulo">
+        <h2 id="dm-titulo"><span data-icone="alvo"></span>Metas e prazos</h2>
+        <details class="cartao recolhe">
+          <summary><span class="rec-ic" data-icone="alvo"></span><span class="rec-txt"><strong>Meta semanal</strong><small id="meta-texto"></small></span><span class="rec-seta" data-icone="seta"></span></summary>
+          <div class="barra grossa"><div class="barra-preenchida arco" id="meta-barra"></div></div>
+          <div class="semana" id="semana"></div>
+        </details>
+        <details class="cartao recolhe">
+          <summary><span class="rec-ic" data-icone="calendario"></span><span class="rec-txt"><strong>Próximos prazos</strong><small id="prazos-resumo">Nenhum prazo</small></span><span class="rec-seta" data-icone="seta"></span></summary>
+          <ul class="lista-prazos" id="lista-prazos"></ul>
+          <p class="vazio-mini" id="prazos-vazio">Nenhum prazo definido. Abra um pilar ou um exercício e escolha a sua data: um compromisso com dia marcado ajuda a manter o foco.</p>
+        </details>
+        <details class="cartao recolhe" id="cartao-relatorio">
+          <summary><span class="rec-ic" data-icone="diario"></span><span class="rec-txt"><strong>Relatório para o professor</strong><small>Envie o resumo da semana pelo WhatsApp</small></span><span class="rec-seta" data-icone="seta"></span></summary>
+          <p class="mudo" id="relatorio-dica">Envie o resumo dos seus últimos 7 dias pelo WhatsApp: minutos, pilares estudados, exercícios concluídos, andamentos e anotações.</p>
+          <button class="btn primario largo" id="btn-relatorio" type="button">Enviar relatório pelo WhatsApp</button>
+        </details>
+      </section>
+
+      <!-- 3. Materiais e evolução -->
+      <section class="meus-materiais" aria-labelledby="mm-titulo">
+        <h2 id="mm-titulo"><span data-icone="pasta"></span>Meus materiais</h2>
+        <p class="mudo">O seu espaço: os seus arquivos e as gravações da sua evolução.</p>
+        <div class="cartao meus-arquivos" id="meus-arquivos"></div>
+        <div class="cartao minha-evolucao" id="minha-evolucao"></div>
+      </section>
     </section>
 
     <!-- AJUSTES -->
@@ -627,6 +672,11 @@
   <script src="ciclo.js"></script>
   <script src="dedilhado.js"></script>
   <script src="dedilhado-tela.js"></script>
+  <script src="escuta.js"></script>
+  <script src="frases-gerador.js"></script>
   <script src="frases.js"></script>
+  <script src="notas-longas.js"></script>
+  <script src="intervalos.js"></script>
+  <script src="improviso.js"></script>
 </body>
 </html>

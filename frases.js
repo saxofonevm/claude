@@ -152,24 +152,45 @@ const raiz = () => document.querySelector(".frs");
 const ativa = () => /^#\/frases/.test(location.hash);
 
 // ---------- Ajustes da ferramenta (guardados neste aparelho; entram no backup) ----------
-let cfg = { lvl: "facil", idx: 0, mode: "reel", names: false, metro: true, inst: null };
+let cfg = { lvl: "facil", idx: 0, mode: "reel", names: false, metro: true, inst: null, mic: true, subir: false, f: {} };
 try { cfg = { ...cfg, ...JSON.parse(localStorage.getItem(CHAVE) || "{}") }; } catch { /* sem armazenamento */ }
 const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(cfg)); } catch { /* sem armazenamento */ } };
 // Padrão: o sax dos Ajustes do app (Mi♭ = alto, Si♭ = tenor). O soprano fica aqui nos ajustes da ferramenta.
 const instDoApp = () => { const s = app() && app().estado().sax; return s === "Sib" ? "-14" : "-9"; };
 const instAtual = () => cfg.inst || instDoApp();
 
-let lvl = LV[cfg.lvl] ? cfg.lvl : "facil", idx = +cfg.idx || 0;
-let mode = cfg.mode || "reel", useLetters = !!cfg.names, metro = cfg.metro !== false, loop = false;
+// ---------- Fontes: a mesma tela serve para as frases por nível, escalas, leitura e ritmo ----------
+const NIVS = ["facil", "inter", "avanc"];
+const MODOS_PADRAO = [["reel", "Cheio → Estudo"], ["estudo", "Só estudo"], ["repete", "Escuta e repete"]];
+const FONTES = {
+  niveis: { marca: "<b>Naipe</b> Frases", diario: "Naipe Frases", segs: ["Fácil", "Intermediário", "Avançado"], modos: MODOS_PADRAO, modo: "reel" },
+  escalas: { marca: "<b>Escalas</b> e arpejos", diario: "Escalas e arpejos", segs: ["Maiores", "Menores", "Arpejos"], modos: MODOS_PADRAO, modo: "estudo" },
+  leitura: { marca: "<b>Leitura</b> à 1ª vista", diario: "Leitura à primeira vista", segs: ["Fácil", "Intermediário", "Avançado"], modos: [["leia", "Leia e confira"], ["estudo", "Só estudo"], ["repete", "Escuta e repete"]], modo: "leia" },
+  ritmo: { marca: "<b>Ritmo</b>", diario: "Ritmo", segs: ["Fácil", "Intermediário", "Avançado"], modos: [["leia", "Leia e confira"], ["repete", "Escuta e repete"], ["estudo", "Ouvir"]], modo: "leia" }
+};
+const G = () => window.NaipeFrasesGerador;
+const E = () => window.NaipeEscuta;
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let fonte = "niveis";
+const fonteDaRota = () => { const f = (location.hash.split("/")[2] || "").split("?")[0]; return FONTES[f] ? f : "niveis"; };
+const fcfg = f => cfg.f[f] || (cfg.f[f] = f === "niveis" ? { lvl: LV[cfg.lvl] ? cfg.lvl : "facil", idx: +cfg.idx || 0, mode: cfg.mode || "reel" } : { lvl: "facil", idx: 0, mode: FONTES[f].modo });
+const sorteio = () => fonte === "leitura" || fonte === "ritmo";
+const SORTEADAS = { leitura: { facil: [], inter: [], avanc: [] }, ritmo: { facil: [], inter: [], avanc: [] } }, ESCALAS = {};
+function lista() {
+  if (fonte === "niveis") return LV[lvl].ph;
+  if (fonte === "escalas") return ESCALAS[lvl] || (ESCALAS[lvl] = G().escalas(lvl));
+  const l = SORTEADAS[fonte][lvl]; if (!l.length) l.push(G()[fonte](lvl)); return l;
+}
+let lvl = "facil", idx = 0, mic = null, resumo = "";
+let mode = "reel", useLetters = !!cfg.names, metro = cfg.metro !== false, loop = false;
 let P = null, notes = [], bpm = { full: 80, slow: 60 }, sel = 0;
 let ac = null, master = null, run = null, loading = false, cur = null, construido = false, gravando = false;
 
 /* ---------- tela ---------- */
-const MODOS = [["reel", "Cheio → Estudo"], ["estudo", "Só estudo"], ["repete", "Escuta e repete"]];
 function html() {
   return `<div class="frs" data-lv="facil">
-  <div class="frs-top"><a class="frs-voltar" href="#/ferramentas" aria-label="Voltar para Ferramentas">‹ Ferramentas</a><div class="frs-marca"><b>Naipe</b> Frases</div><button type="button" class="frs-gravar" id="frs-grav" aria-label="Modo gravação: tela limpa para gravar vídeo">● Gravar</button></div>
-  <div class="frs-seg" id="frs-lvl" role="group" aria-label="Nível">${Object.keys(LV).map(k => `<button type="button" data-l="${k}"><i></i>${LV[k].n}</button>`).join("")}</div>
+  <div class="frs-top"><a class="frs-voltar" href="#/ferramentas" aria-label="Voltar para Ferramentas">‹ Ferramentas</a><div class="frs-marca" id="frs-marca"><b>Naipe</b> Frases</div><button type="button" class="frs-gravar" id="frs-grav" aria-label="Modo gravação: tela limpa para gravar vídeo">● Gravar</button></div>
+  <div class="frs-seg" id="frs-lvl" role="group" aria-label="Nível">${NIVS.map((k, i) => `<button type="button" data-l="${k}"><i></i>${FONTES.niveis.segs[i]}</button>`).join("")}</div>
   <div class="frs-pick">
     <button type="button" class="frs-nav" id="frs-prev" aria-label="Frase anterior">‹</button>
     <select id="frs-sel" aria-label="Escolher frase"></select>
@@ -226,12 +247,17 @@ function html() {
         <button type="button" class="frs-chip" id="frs-loop" aria-pressed="false">Repetir</button>
         <button type="button" class="frs-chip" id="frs-names" aria-pressed="false">C D E</button>
       </div>
+      <div class="frs-row">
+        <button type="button" class="frs-chip" id="frs-mic" aria-pressed="true">Conferir com o microfone</button>
+        <button type="button" class="frs-chip" id="frs-subir" aria-pressed="false">Subir +4 BPM a cada volta</button>
+      </div>
+      <p class="frs-lbl">No “Sua vez”, o microfone confere as notas (ou o ritmo) e pinta a partitura: verde certo, laranja errado, cinza sem som. Para o Subir andamento, ligue também o Repetir.</p>
       <p class="frs-lbl">Som do sax: amostras MusyngKite, de midi-js-soundfonts (licença CC BY-SA 3.0).</p>
     </div>
   </div>
   <div class="frs-dock" id="frs-dock">
     <div class="frs-dockin">
-      <div class="frs-chips" id="frs-modes" role="group" aria-label="Modo">${MODOS.map(([m, t]) => `<button type="button" class="frs-chip" data-m="${m}">${t}</button>`).join("")}</div>
+      <div class="frs-chips" id="frs-modes" role="group" aria-label="Modo"></div>
       <div class="frs-playrow">
         <button type="button" class="frs-btn" id="frs-play">Tocar</button>
         <button type="button" class="frs-adj" id="frs-openS" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></g><g fill="currentColor"><circle cx="7" cy="5" r="2.6"/><circle cx="13" cy="10" r="2.6"/><circle cx="8" cy="15" r="2.6"/></g></svg>Ajustes</button>
@@ -243,19 +269,30 @@ function html() {
 
 const nomeFrase = p => (p.r ? "Trecho de " : "") + p.t;
 function fillSel() {
-  const ph = LV[lvl].ph, op = (p, i) => `<option value="${i}">${String(i + 1).padStart(2, "0")} · ${p.r ? "Trecho de " : ""}${p.t}</option>`;
-  $("sel").innerHTML = `<optgroup label="Trechos de músicas conhecidas">${ph.map((p, i) => p.r ? op(p, i) : "").join("")}</optgroup><optgroup label="Frases Naipe">${ph.map((p, i) => p.r ? "" : op(p, i)).join("")}</optgroup>`;
+  const ph = lista(), grupos = [];
+  ph.forEach((p, i) => {
+    const g = fonte === "niveis" ? (p.r ? "Trechos de músicas conhecidas" : "Frases Naipe") : p.grupo;
+    let gr = grupos.find(x => x.g === g); if (!gr) grupos.push(gr = { g, itens: [] });
+    gr.itens.push(`<option value="${i}">${String(i + 1).padStart(2, "0")} · ${esc(nomeFrase(p))}</option>`);
+  });
+  if (fonte === "niveis") grupos.sort((a, b) => (a.g.startsWith("Trechos") ? 0 : 1) - (b.g.startsWith("Trechos") ? 0 : 1));
+  $("sel").innerHTML = grupos.map(g => `<optgroup label="${esc(g.g)}">${g.itens.join("")}</optgroup>`).join("") + (sorteio() ? `<option value="novo">＋ Sortear outra</option>` : "");
 }
 function setLevel(k) {
-  lvl = k; cfg.lvl = k; guardar(); raiz().dataset.lv = k;
+  lvl = k; fcfg(fonte).lvl = k; guardar(); raiz().dataset.lv = k;
   document.querySelectorAll("#frs-lvl button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === k));
   fillSel();
 }
 function setPhrase(i) {
-  stop(); const ph = LV[lvl].ph; idx = (i + ph.length) % ph.length; cfg.idx = idx; guardar(); P = ph[idx]; notes = parse(P.n);
+  stop(); let ph = lista();
+  if (sorteio() && i >= ph.length) { ph.push(G()[fonte](lvl)); fillSel(); i = ph.length - 1; }
+  idx = (i + ph.length) % ph.length; fcfg(fonte).idx = idx; guardar(); P = ph[idx]; notes = parse(P.n); resumo = "";
   bpm = { full: P.f, slow: P.s }; $("bFull").value = bpm.full; $("bSlow").value = bpm.slow; $("sel").value = idx;
-  $("sub").innerHTML = `<span class="frs-badge">${LV[lvl].n}</span>${P.r ? `<b class="frs-tr">Trecho de ${P.t}</b> · ${P.c} · ` : `${P.g} · `}${P.k} · ${P.m}/4${P.sw ? " · swing" : ""}`;
-  sel = notes.findIndex(n => !n.rest); draw(); idle();
+  const badge = `<span class="frs-badge">${FONTES[fonte].segs[NIVS.indexOf(lvl)]}</span>`;
+  $("sub").innerHTML = badge + (fonte === "niveis"
+    ? `${P.r ? `<b class="frs-tr">Trecho de ${P.t}</b> · ${P.c} · ` : `${P.g} · `}${P.k} · ${P.m}/4${P.sw ? " · swing" : ""}`
+    : `<b class="frs-tr">${esc(P.g === "Leitura" || P.g === "Ritmo" ? P.t : P.g)}</b> · ${esc(P.k)} · ${P.m}/4`);
+  sel = notes.findIndex(n => !n.rest); if (sel < 0) sel = 0; draw(); idle();
 }
 function accOf(n) { return n.acc > 0 ? "♯" : n.acc < 0 ? "♭" : ""; }
 function show(i) {
@@ -326,7 +363,7 @@ function draw() {
     if (acc) o += `<text x="${n.x - 20}" y="${n.y + 7}" font-size="22" font-weight="700" font-family="'Noto Music',serif" fill="${ink}">${acc}</text>`;
     for (let l = 28; l >= n.dn; l -= 2) { const y = n.y + (n.dn - l) * sp / 2; o += `<line x1="${n.x - 9}" x2="${n.x + 9}" y1="${y}" y2="${y}" stroke="${ink}"/>`; }
     for (let l = 40; l <= n.dn; l += 2) { const y = n.y - (l - n.dn) * sp / 2; o += `<line x1="${n.x - 9}" x2="${n.x + 9}" y1="${y}" y2="${y}" stroke="${ink}"/>`; }
-    o += `<ellipse class="nh${n.dur >= 2 ? " vazada" : ""}" data-i="${n.i}" cx="${n.x}" cy="${n.y}" rx="5.4" ry="3.9" transform="rotate(-20 ${n.x} ${n.y})"/>`;
+    o += `<ellipse class="nh${n.dur >= 2 ? " vazada" : ""}${n.res ? " r-" + n.res : ""}" data-i="${n.i}" cx="${n.x}" cy="${n.y}" rx="5.4" ry="3.9" transform="rotate(-20 ${n.x} ${n.y})"/>`;
     if ([.75, 1.5, 3].includes(n.dur)) o += `<circle cx="${n.x + 10}" cy="${n.y - ((n.dn % 2) ? 0 : 3)}" r="1.8" fill="${ink}"/>`;
   });
   const groups = {}; notes.forEach(n => { n.solo = 0; if (n.rest) return; if (n.dur < 1) { const g = Math.floor(n.start + 1e-9); (groups[g] = groups[g] || []).push(n); } else n.solo = 1; });
@@ -387,7 +424,8 @@ function click(t, acc) { const g = ac.createGain(); g.connect(master); g.gain.se
 function sw(x) { const f = Math.floor(x + 1e-9), r = x - f; return P.sw && Math.abs(r - .5) < 1e-6 ? f + 2 / 3 : x; }
 function plan() {
   const c = b => ({ c: 1, bpm: b }), p = (b, l, a) => ({ bpm: b, l, a });
-  if (mode === "estudo") return [c(bpm.slow), p(bpm.slow, "Estudo", 1)];
+  if (mode === "estudo") return [c(bpm.slow), p(bpm.slow, fonte === "ritmo" ? "Ouça" : "Estudo", 1)];
+  if (mode === "leia") return [c(bpm.slow), p(bpm.slow, "Sua vez: leia", 0), c(bpm.slow), p(bpm.slow, "Confira", 1)];
   if (mode === "repete") return [c(bpm.slow), p(bpm.slow, "Escuta", 1), c(bpm.slow), p(bpm.slow, "Sua vez", 0)];
   return [c(bpm.full), p(bpm.full, "Andamento cheio", 1), c(bpm.slow), p(bpm.slow, "Estudo", 1)];
 }
@@ -397,7 +435,9 @@ function schedule(t) {
   segs.forEach(s => { const b = 60 / s.bpm; s.t0 = t; s.b = b;
     if (s.c) { s.n = cn; for (let k = 0; k < cn; k++) click(t + k * b, k % (P.m === 3 ? 3 : 2) === 0); s.end = t + cn * b; }
     else { if (s.a) notes.forEach(n => { if (!n.rest) tone(n.midi, t + n.ms * b, (n.me - n.ms) * b); });
-      if (metro) for (let k = 0; k < total; k++) click(t + k * b, k % P.m === 0); s.end = t + total * b; }
+      if (s.a === 0 && conferir()) { s.confere = true; s.frames = []; s.ataques = []; }
+      // no Ritmo, o "Sua vez" fica sem clique quando o microfone confere (o clique confundiria a escuta)
+      if (metro && !(s.confere && P.ritmo)) for (let k = 0; k < total; k++) click(t + k * b, k % P.m === 0); s.end = t + total * b; }
     t = s.end; });
   return segs;
 }
@@ -416,8 +456,16 @@ async function start() {
     if (!ativa()) { idle(); return; }
     if (!BUF[k]) app() && app().avisar("Sem internet: o som do sax não carregou. Vai tocar com um som simples.");
   }
+  if (conferir() && plan().some(x => x.a === 0) && !mic) {
+    $("status").innerHTML = "Ligando o <span>microfone</span>…"; $("play").disabled = true;
+    try { mic = await E().ligar(aoQuadro); }
+    catch (err) { cfg.mic = false; guardar(); tog("mic", false); app() && app().avisar((window.NaipeMic ? window.NaipeMic.mensagem(err).titulo : "Microfone indisponível") + ". Segue sem conferir."); }
+    $("play").disabled = false;
+    if (!ativa()) { if (mic) { mic.desligar(); mic = null; } idle(); return; }
+  }
+  notes.forEach(n => { n.res = null; }); resumo = ""; pintarResultados();
   master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination);
-  run = { segs: schedule(ac.currentTime + .15), desde: Date.now(), frase: nomeFrase(P) };
+  run = { segs: schedule(ac.currentTime + .15), desde: Date.now(), frase: FONTES[fonte].diario + " · " + nomeFrase(P), antigos: [] };
   $("play").textContent = "Parar"; $("play").classList.add("stop");
   M.telaAcesa("frases", true);
   requestAnimationFrame(tick);
@@ -426,6 +474,7 @@ function stop() {
   if (master) { try { master.gain.setValueAtTime(0, ac.currentTime); master.disconnect(); } catch { /* já parado */ } master = null; }
   if (run) contarTempo();
   run = null;
+  if (mic) { mic.desligar(); mic = null; }
   if (MT()) { MT().soltarSom("frases"); MT().telaAcesa("frases", gravando); }
   if (!construido) return;
   $("count").classList.remove("show"); $("play").textContent = "Tocar"; $("play").classList.remove("stop"); idle();
@@ -434,11 +483,16 @@ function stop() {
 function parar(oferecer = true) { stop(); if (oferecer) oferecerDiario(); }
 function idle() {
   if (!construido) return;
-  $("status").innerHTML = `Pronto · <span>${mode === "reel" ? bpm.full : bpm.slow} BPM</span>`; moveCur(-20, 0);
+  $("status").innerHTML = resumo ? `Resultado · <span>${esc(resumo)}</span>` : `Pronto · <span>${mode === "reel" ? bpm.full : bpm.slow} BPM</span>`; moveCur(-20, 0);
 }
 function tick() {
-  if (!run) return; const now = ac.currentTime, segs = run.segs, endT = segs[segs.length - 1].end;
-  if (now >= endT) { if (loop) { run.segs = schedule(endT); } else { parar(); return; } }
+  if (!run) return; const now = ac.currentTime, segs = run.segs, ultimo = segs[segs.length - 1], endT = ultimo.end;
+  if (now >= endT) {
+    if (loop) { run.antigos = run.antigos.concat(segs.filter(x => x.confere && !x.avaliado)); subirAndamento(); run.segs = schedule(endT); }
+    else if (!ultimo.confere || now >= endT + .45) { conferirPendentes(now, true); parar(); return; }
+    else $("status").innerHTML = "Conferindo…";
+  }
+  conferirPendentes(now);
   const s = run.segs.find(x => now >= x.t0 && now < x.end);
   if (s) {
     if (s.c) { $("count").textContent = Math.min(s.n, Math.floor((now - s.t0) / s.b) + 1); $("count").classList.add("show"); $("status").innerHTML = `Contagem · <span>${s.bpm} BPM</span>`; }
@@ -448,6 +502,64 @@ function tick() {
       moveCur(nx && nx.sys === n.sys ? n.x + (nx.x - n.x) * fr : n.x + fr * 14, n.sys); }
   }
   requestAnimationFrame(tick);
+}
+
+/* ---------- Conferência pelo microfone (o "Sua vez" do Leia e confira e do Escuta e repete) ---------- */
+const conferir = () => !!cfg.mic && !!E();
+function aoQuadro(fr) {
+  if (!run || !ac) return;
+  const t = fr.t - E().latencia(ac);
+  run.segs.concat(run.antigos).forEach(s => {
+    if (!s.confere || s.avaliado || t < s.t0 - .05 || t > s.end + .3) return;
+    s.frames.push({ t, midi: fr.midi, rms: fr.rms });
+    if (!s.det) s.det = E().detectorDeAtaques(a => s.ataques.push(a));
+    s.det({ t, rms: fr.rms });
+  });
+}
+function conferirPendentes(now, forca) {
+  run.segs.concat(run.antigos).forEach(s => { if (s.confere && !s.avaliado && (forca || now > s.end + .4)) avaliar(s); });
+}
+function avaliar(s) {
+  s.avaliado = true;
+  const alvo = notes.filter(n => !n.rest); let ok = 0, msg;
+  if (P.ritmo) {
+    const usados = new Set(), tol = Math.max(.07, .12 * s.b), janela = Math.max(.18, .45 * s.b);
+    let cedo = 0, tarde = 0, falta = 0;
+    alvo.forEach(n => {
+      const T = s.t0 + n.ms * s.b; let melhor = -1, dm = 1e9;
+      s.ataques.forEach((a, i) => { if (usados.has(i)) return; const d = a - T; if (Math.abs(d) < Math.abs(dm) && Math.abs(d) <= janela) { dm = d; melhor = i; } });
+      if (melhor < 0) { n.res = "falta"; falta++; return; }
+      usados.add(melhor);
+      if (Math.abs(dm) <= tol) { n.res = "ok"; ok++; } else if (dm < 0) { n.res = "cedo"; cedo++; } else { n.res = "tarde"; tarde++; }
+    });
+    const extra = s.ataques.length - usados.size;
+    msg = `${ok} de ${alvo.length} no tempo${cedo ? ` · ${cedo} adiantou` : ""}${tarde ? ` · ${tarde} atrasou` : ""}${falta ? ` · ${falta} faltou` : ""}${extra > 0 ? ` · ${extra} a mais` : ""}`;
+  } else {
+    const desl = +instAtual(); let falta = 0;
+    alvo.forEach(n => {
+      const a = s.t0 + n.ms * s.b, b = s.t0 + n.me * s.b, w = b - a, ini = a + Math.min(.25 * w, .12), fim = b - Math.min(.1 * w, .05);
+      const fr = s.frames.filter(f => f.t >= ini && f.t <= fim && f.midi !== null && f.rms > .015);
+      if (fr.length < 2) { n.res = "falta"; falta++; return; }
+      const certos = fr.filter(f => ((((f.midi - desl) - n.midi) % 12) + 12) % 12 === 0).length;
+      if (certos / fr.length >= .4) { n.res = "ok"; ok++; } else n.res = "erro";
+    });
+    msg = `${ok} de ${alvo.length} notas certas${falta ? ` · ${falta} sem som` : ""}`;
+  }
+  resumo = msg; pintarResultados();
+  if (construido) $("status").innerHTML = `Resultado · <span>${esc(msg)}</span>`;
+}
+function pintarResultados() {
+  if (!construido) return;
+  document.querySelectorAll("#frs-staff .nh").forEach(e => {
+    const n = notes[+e.dataset.i]; e.classList.remove("r-ok", "r-erro", "r-falta", "r-cedo", "r-tarde");
+    if (n && n.res) e.classList.add("r-" + n.res);
+  });
+}
+function subirAndamento() {
+  if (!cfg.subir) return;
+  bpm.slow = Math.min(Math.max(bpm.full, bpm.slow), bpm.slow + 4);
+  if (bpm.slow > bpm.full) bpm.full = bpm.slow;
+  $("bSlow").value = bpm.slow; $("bFull").value = bpm.full;
 }
 
 /* ---------- Diário: tempo estudado na ferramenta ---------- */
@@ -460,11 +572,11 @@ async function oferecerDiario() {
   const min = estudado / 60000;
   if (min < 1 || !app()) return;
   const frases = [...porFrase.entries()].sort((a, b) => b[1] - a[1]).map(([f]) => f);
-  const nome = "Naipe Frases · " + (frases.length > 2 ? `${frases.slice(0, 2).join(", ")} e mais ${frases.length - 2}` : frases.join(", "));
+  const nome = frases.length > 2 ? `${frases.slice(0, 2).join("; ")} e mais ${frases.length - 2}` : frases.join("; ");
   estudado = 0; porFrase.clear();
   const m = Math.max(1, Math.round(min));
   if (gravando) modoGravacao(false);
-  const ok = await app().confirmar("Registrar no Diário?", `Você estudou ${m} min no Naipe Frases (${frases.join(", ")}). Quer registrar essa prática no Diário?`, `Registrar ${m} min`);
+  const ok = await app().confirmar("Registrar no Diário?", `Você estudou ${m} min (${nome}). Quer registrar essa prática no Diário?`, `Registrar ${m} min`);
   if (ok) app().registrarPratica(m, nome);
 }
 
@@ -485,12 +597,12 @@ function modoGravacao(sim) {
 
 /* ---------- controles ---------- */
 function tog(id, v) { $(id).setAttribute("aria-pressed", v); }
-function setMode(m) { mode = m; cfg.mode = m; guardar(); document.querySelectorAll("#frs-modes .frs-chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m)); if (!run) idle(); }
+function setMode(m) { mode = m; fcfg(fonte).mode = m; guardar(); document.querySelectorAll("#frs-modes .frs-chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m)); if (!run) idle(); }
 function openS() { $("sheet").hidden = false; $("closeS").focus(); }
 function closeS() { $("sheet").hidden = true; $("openS").focus(); }
 function ligar() {
   $("lvl").addEventListener("click", e => { const bt = e.target.closest("button"); const k = bt && bt.dataset.l; if (k) { setLevel(k); setPhrase(0); } });
-  $("sel").addEventListener("change", () => setPhrase(+$("sel").value));
+  $("sel").addEventListener("change", () => setPhrase($("sel").value === "novo" ? lista().length : +$("sel").value));
   $("prev").addEventListener("click", () => setPhrase(idx - 1));
   $("next").addEventListener("click", () => setPhrase(idx + 1));
   $("play").addEventListener("click", () => run ? parar() : start());
@@ -498,6 +610,8 @@ function ligar() {
   document.querySelectorAll(".frs-step button").forEach(b => b.addEventListener("click", () => { const k = b.dataset.b; bpm[k] = Math.max(40, Math.min(260, bpm[k] + +b.dataset.d)); $(k === "full" ? "bFull" : "bSlow").value = bpm[k]; if (!run) idle(); }));
   $("metro").addEventListener("click", () => { metro = !metro; cfg.metro = metro; guardar(); tog("metro", metro); });
   $("loop").addEventListener("click", () => { loop = !loop; tog("loop", loop); });
+  $("mic").addEventListener("click", () => { cfg.mic = !cfg.mic; guardar(); tog("mic", cfg.mic); });
+  $("subir").addEventListener("click", () => { cfg.subir = !cfg.subir; guardar(); tog("subir", cfg.subir); if (cfg.subir && !loop) { loop = true; tog("loop", true); } });
   $("names").addEventListener("click", () => { useLetters = !useLetters; cfg.names = useLetters; guardar(); tog("names", useLetters); show(sel); });
   $("inst").addEventListener("change", () => { const v = $("inst").value; cfg.inst = v === instDoApp() ? null : v; guardar(); stop(); prefetch(INST[v]); });
   $("staff").addEventListener("click", e => { const i = e.target.dataset && e.target.dataset.i; if (i !== undefined && !run) { sel = +i; show(sel); const n = notes[sel]; moveCur(n.x, n.sys); } });
@@ -512,16 +626,27 @@ function ligar() {
   addEventListener("resize", () => { if (ativa()) draw(); });
 }
 
+function aplicarFonte() {
+  const F = FONTES[fonte], fc = fcfg(fonte);
+  raiz().dataset.fonte = fonte;
+  $("marca").innerHTML = F.marca;
+  document.querySelectorAll("#frs-lvl button").forEach((b, i) => { b.innerHTML = `<i></i>${F.segs[i]}`; });
+  $("modes").innerHTML = F.modos.map(([m, t]) => `<button type="button" class="frs-chip" data-m="${m}">${t}</button>`).join("");
+  setMode(F.modos.some(x => x[0] === fc.mode) ? fc.mode : F.modo);
+  setLevel(NIVS.includes(fc.lvl) ? fc.lvl : "facil");
+  setPhrase(Math.max(0, Math.min(fc.idx || 0, lista().length - 1)));
+}
 function render() {
   const el = document.getElementById("frases-conteudo"); if (!el) return;
+  const f = fonteDaRota();
   if (!construido) {
     el.innerHTML = html(); construido = true; ligar();
-    tog("metro", metro); tog("names", useLetters); setMode(mode); setLevel(lvl);
+    tog("metro", metro); tog("names", useLetters); tog("mic", cfg.mic); tog("subir", cfg.subir);
     $("inst").value = instAtual();
-    setPhrase(Math.min(idx, LV[lvl].ph.length - 1));
+    fonte = f; aplicarFonte();
   } else {
+    if (f !== fonte) { parar(false); fonte = f; aplicarFonte(); }
     if (!run) $("inst").value = instAtual(); // segue o sax dos Ajustes do app, se a pessoa não escolheu outro aqui
-    requestAnimationFrame(draw);
   }
   prefetch(INST[instAtual()]); // baixa só o instrumento escolhido, já ao abrir a ferramenta
   requestAnimationFrame(draw);
@@ -534,5 +659,5 @@ window.addEventListener("hashchange", () => {
 });
 if (ativa()) render();
 
-window.NaipeFrases = { render, parar: () => parar(false), estado: () => ({ tocando: !!run, nivel: lvl, frase: P && nomeFrase(P), inst: INST[instAtual()], estudado, carregado: Object.keys(BUF) }) };
+window.NaipeFrases = { render, parar: () => parar(false), _teste: () => ({ notes, run, inst: +instAtual(), P, resumo }), estado: () => ({ tocando: !!run, nivel: lvl, frase: P && nomeFrase(P), inst: INST[instAtual()], estudado, carregado: Object.keys(BUF) }) };
 })();

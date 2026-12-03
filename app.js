@@ -368,7 +368,7 @@
 
   function lerRota() {
     const [, tela = "inicio", id = null] = location.hash.replace(/^#/, "").split("/");
-    const validas = ["inicio", "raizes", "raiz", "ex", "tocar", "metodos", "metodo", "diario", "ajustes", "trilha", "estudo", "fatiador", "ciclo", "dedilhado", "ferramentas", "estudos", "frases"];
+    const validas = ["inicio", "raizes", "raiz", "ex", "tocar", "metodos", "metodo", "diario", "ajustes", "trilha", "estudo", "fatiador", "ciclo", "dedilhado", "ferramentas", "estudos", "frases", "notas-longas", "intervalos", "improviso"];
     rotaAtual = validas.includes(tela) ? { tela, id: id && decodeURIComponent(id) } : { tela: "inicio", id: null };
     if (rotaAtual.tela === "raiz" && !RAIZ[rotaAtual.id]) rotaAtual = { tela: "raizes", id: null };
     if (rotaAtual.tela === "ex" && !EXERCICIO[rotaAtual.id]) rotaAtual = { tela: "raizes", id: null };
@@ -382,7 +382,7 @@
     const deUmPilar = rotaAtual.tela === "metodo" && typeof pilha !== "undefined" && /^#\/(raiz|ex)\//.test(pilha[pilha.length - 2] || "");
     const beta = !!window.NAIPE_BETA; // com as abas Teoria e Estudo, Métodos mora dentro de Pilares
     const abaTrilha = rotaAtual.tela === "trilha" && window.NaipeTrilha && window.NaipeTrilha.aba ? window.NaipeTrilha.aba(rotaAtual.id) : null;
-    const aba = abaTrilha || { raiz: "raizes", ex: "raizes", fatiador: "ferramentas", ciclo: "ferramentas", dedilhado: "ferramentas", frases: "ferramentas", metodo: deUmPilar || beta ? "raizes" : "metodos", metodos: beta ? "raizes" : "metodos" }[rotaAtual.tela] || rotaAtual.tela;
+    const aba = abaTrilha || { raiz: "raizes", ex: "raizes", fatiador: "ferramentas", ciclo: "ferramentas", dedilhado: "ferramentas", frases: "ferramentas", "notas-longas": "ferramentas", intervalos: "ferramentas", improviso: "ferramentas", metodo: deUmPilar || beta ? "raizes" : "metodos", metodos: beta ? "raizes" : "metodos" }[rotaAtual.tela] || rotaAtual.tela;
     const abaFinal = aba === "trilha" || aba === "estudo" ? "estudos" : aba;
     document.querySelectorAll(".abas a").forEach(a => a.classList.toggle("ativa", a.dataset.aba === abaFinal));
   }
@@ -402,6 +402,9 @@
       case "ciclo": if (window.NaipeCiclo) window.NaipeCiclo.render(); break;
       case "dedilhado": if (window.NaipeDedilhadoTela) window.NaipeDedilhadoTela.render(); break;
       case "frases": if (window.NaipeFrases) window.NaipeFrases.render(); break;
+      case "notas-longas": if (window.NaipeNotasLongas) window.NaipeNotasLongas.render(); break;
+      case "intervalos": if (window.NaipeIntervalos) window.NaipeIntervalos.render(); break;
+      case "improviso": if (window.NaipeImproviso) window.NaipeImproviso.render(); break;
       case "trilha": if (window.NaipeTrilha) window.NaipeTrilha.render(rotaAtual.id); break;
       case "estudo": if (window.NaipeTrilha) window.NaipeTrilha.render(null, "estudo"); porDica(); break;
       case "estudos": if (window.NaipeTrilha) window.NaipeTrilha.render(null, "entrada"); break;
@@ -2101,7 +2104,7 @@
       : `Você já tem ${estado.sessoes.length} práticas registradas. Salve uma cópia no Drive ou no WhatsApp para não perder nada.`;
   }
 
-  const EXTRAS_BACKUP = ["naipe.fatiador.v1", "naipe.ciclo.v1", "naipe.dedilhado.v1", "naipe.frases.v1"];
+  const EXTRAS_BACKUP = ["naipe.fatiador.v1", "naipe.ciclo.v1", "naipe.dedilhado.v1", "naipe.frases.v1", "naipe.notaslongas.v1", "naipe.intervalos.v1", "naipe.improviso.v1"];
   async function fazerBackup() {
     const copia = { ...estado, timer: { inicio: null, acumulado: 0 }, ultimoBackup: hojeISO() };
     delete copia.backupAdiado;
@@ -2266,7 +2269,7 @@
       <ol class="ed-passos">
         <li class="ed-passo${f.aq ? " feito" : ""}">${check("aq", "aquecimento")}
           <button class="ed-acao" type="button" data-ed-afinador>
-            <span class="ed-ic">${icone("afinador")}</span><span class="ed-texto"><small>1 · Aquecimento</small><strong>Notas longas com o afinador</strong><span>5 minutos de som cheio e afinado</span></span>${icone("seta", "ed-seta")}</button></li>
+            <span class="ed-ic">${icone("afinador")}</span><span class="ed-texto"><small>1 · Aquecimento</small><strong>Notas longas</strong><span>5 minutos de som cheio e afinado: o app mostra a afinação e o tempo</span></span>${icone("seta", "ed-seta")}</button></li>
         <li class="ed-passo destaque${f.ex ? " feito" : ""}" style="${ex.estilo}">${check("ex", "exercício")}
           <a class="ed-acao" href="${ex.href}">
             <span class="ed-ic ilus-caixa">${ex.ilus}</span><span class="ed-texto"><small>2 · ${escapar(ex.sobre)}</small><strong>${escapar(ex.titulo)}</strong><span>${escapar(ex.sub)}</span></span>${icone("seta", "ed-seta")}</a></li>
@@ -2285,7 +2288,7 @@
       marcarPasso(k, !atual);
       return;
     }
-    if (ev.target.closest("[data-ed-afinador]")) { abrirAfinador(); return; }
+    if (ev.target.closest("[data-ed-afinador]")) { location.hash = "#/notas-longas"; return; } // as notas longas agora têm ferramenta própria (marca o aquecimento com 1 min)
     if (ev.target.closest("[data-ed-radio]")) { tocarRadio(); marcarPasso("tc"); return; }
     if (ev.target.closest('[data-ed-marca="tc"]')) setTimeout(() => marcarPasso("tc"), 300);
   });
@@ -2891,6 +2894,14 @@
     }
     for (const k of Object.keys(LIVROS)) itens.push({ tipo: "Método", t: LIVROS[k].titulo, sub: LIVROS[k].autor || "Material de apoio", href: `#/metodo/${k}` });
     for (const i of INDICACOES) itens.push({ tipo: "Assunto", t: i.assunto, sub: `${LIVROS[i.livro].autor || LIVROS[i.livro].titulo} · ${i.onde}`, href: `#/metodo/${i.livro}`, raiz: RAMO[i.ramo]?.raiz });
+    // Ferramentas (aba Ferramentas)
+    [["Metrônomo", "Marcar o tempo do estudo", "#/ferramentas"], ["Afinador", "Afinação com o microfone", "#/ferramentas"],
+     ["Notas longas", "Som, afinação e fôlego com o microfone", "#/notas-longas"], ["Escalas e arpejos", "Todas as tonalidades, com digitação", "#/frases/escalas"],
+     ["Digitação do Sax", "As chaves de cada nota", "#/dedilhado"], ["Intervalos", "Ouvir, reconhecer e tocar intervalos", "#/intervalos"],
+     ["Ouça · Cante · Toque", "Percepção: ouvir, cantar e tocar a frase", "#/ciclo"], ["Naipe Frases", "Frases e trechos para tocar junto, por nível", "#/frases"],
+     ["Leitura à primeira vista", "Frases novas para ler", "#/frases/leitura"], ["Ritmo", "Leitura rítmica com o microfone", "#/frases/ritmo"],
+     ["Fatiador", "Trecho em loop subindo o andamento", "#/fatiador"], ["Improviso guiado", "Desafios de improviso com a banda", "#/improviso"]
+    ].forEach(([t, sub, href]) => itens.push({ tipo: "Ferramenta", t, sub, href }));
     for (const t of TOCAR) itens.push({ tipo: "Play-along", t: t.t, sub: t.g, href: urlPasta(t.id), externo: true, pago: true });
     for (const it of itens) it.chave = semAcento(`${it.t} ${it.sub} ${it.tipo}`);
     return itens;
@@ -2902,7 +2913,7 @@
     if (q.length < 2) { alvo.innerHTML = `<p class="vazio-mini">Digite pelo menos 2 letras: um exercício, uma música, um saxofonista, um assunto…</p>`; return; }
     const partes = q.split(/\s+/);
     const achados = INDICE_BUSCA.filter(it => partes.every(p => it.chave.includes(p)) && !(it.pago && temBloqueio()));
-    const ordem = ["Exercício", "Pilar", "Dica", "Play-along", "Ouvir", "Assunto", "Método"];
+    const ordem = ["Ferramenta", "Exercício", "Pilar", "Dica", "Play-along", "Ouvir", "Assunto", "Método"];
     achados.sort((a, b) => ordem.indexOf(a.tipo) - ordem.indexOf(b.tipo) || (semAcento(a.t).startsWith(q) ? -1 : 0));
     alvo.innerHTML = achados.length ? achados.slice(0, 40).map(it => {
       const bloqueado = it.raiz && !liberada(it.raiz) && it.tipo !== "Pilar";
@@ -3126,7 +3137,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     renderTimer();
-    const viva = ["ex", "fatiador", "ciclo", "dedilhado", "frases"].includes(rotaAtual.tela) || (rotaAtual.tela === "trilha" && rotaAtual.id);
+    const viva = ["ex", "fatiador", "ciclo", "dedilhado", "frases", "notas-longas", "intervalos", "improviso"].includes(rotaAtual.tela) || (rotaAtual.tela === "trilha" && rotaAtual.id);
     if (!viva) renderTela();
   });
 
@@ -3141,6 +3152,7 @@
     andamentoAtual: exId => estado.andamentos[exId] || EXERCICIO[exId]?.ex.andamento?.inicial || 0,
     salvarAndamento: (exId, bpm) => salvarAndamento(exId, bpm),
     definirSax: sax => { estado.sax = sax; salvar(); },
+    marcarAquecimento: () => marcarPasso("aq"),
     registrarPratica: (minutos, notas) => {
       const antes = resumoMetas();
       estado.sessoes.push({ id: novoId(), data: hojeISO(), minutos: Math.max(1, Math.round(minutos)), raizId: null, exercicioId: null, avaliacao: null, notas: notas || "" });
