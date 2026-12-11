@@ -47,6 +47,8 @@
     try { r = await window.NaipeMic.analisador(stream, opcoes.proprio ? null : ctxMotor, 2048); }
     catch (e) { stream.getTracks().forEach(t => t.stop()); throw e; }
     const { ctx, an, fonte } = r;
+    let ajustes = {};
+    try { const tr = stream.getAudioTracks()[0]; ajustes = (tr && tr.getSettings && tr.getSettings()) || {}; } catch { /* sem suporte */ }
     const buf = new Float32Array(an.fftSize);
     let vivo = true, timer = 0;
     const passo = () => {
@@ -61,6 +63,7 @@
     passo();
     return {
       ctx,
+      ajustes,
       desligar() {
         vivo = false; clearTimeout(timer);
         try { fonte.disconnect(); } catch { /* já solto */ }
