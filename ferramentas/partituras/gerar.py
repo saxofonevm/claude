@@ -442,9 +442,9 @@ def caderno_ornamentos():
 
     # Choro e jazz
     s += r"\pageBreak" + "\n" + secao("6 · Enfeites do choro e do jazz")
-    s += texto("Glissando: deslize entre duas notas sem cortar o som. Fall (caída): a nota escorrega para baixo no fim. Scoop: a nota entra um pouco abaixo e sobe até a altura certa. Ghost note (nota entre parênteses): quase sem som, só a língua encostando.")
-    s += pauta("Glissando, fall e scoop", r"g'2 \glissando d''2 g''2 \bendAfter #-4 r2 "
-               r"e''2^\markup \italic \fontsize #-2 scoop c''2 "
+    s += texto("Glissando: deslize entre duas notas sem cortar o som. Fall (caída): a nota escorrega para baixo no fim. Apojatura: a notinha rápida antes da nota principal, quase junto com ela. Ghost note (nota entre parênteses): quase sem som, só a língua encostando.")
+    s += pauta("Glissando, fall e apojatura", r"g'2 \glissando d''2 g''2 \bendAfter #-4 r2 "
+               r"\acciaccatura dis''8 e''2^\markup \italic \fontsize #-2 apojatura c''2 "
                r"c''8 \parenthesize d''8 e''8 \parenthesize f''8 g''2", "", "", "")
     s += pauta("Exercício 23 · estudo de ornamentos no choro (Tiago Veloso)",
                r"\key g \major \time 2/4 \acciaccatura cis''16 d''8 b'16 g' \acciaccatura fis''16 g''8 d''16 b' a'8\prall b'16 c'' d''8 e''16 fis'' "

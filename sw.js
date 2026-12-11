@@ -1,7 +1,7 @@
 // Service worker: permite usar o app offline.
 // Estratégia "rede primeiro": com internet, sempre busca a versão nova do servidor
 // (sem usar cópia velha do navegador); sem internet, usa a cópia salva.
-const CACHE = "cma-v171";
+const CACHE = "cma-v172";
 // Os mp3 do Naipe Frases ficam num cache separado, que não é apagado a cada versão nova do app
 const SONS = "naipe-frases-sons-v1";
 const ARQUIVOS = [

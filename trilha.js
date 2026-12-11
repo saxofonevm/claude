@@ -373,7 +373,7 @@
       ["ornamentos-tv", "4 · Grupeto · pág. 4", "O grupeto em cada grau da escala. Exercícios 13 a 17.", [56, 88]],
       ["ornamentos-tv", "5 · Trinado · pág. 5", "Trinado medido e depois livre, em cada grau. Exercícios 18 a 22.", [56, 80]],
       ["ornamentos-tv", "6 · Estudo no choro · pág. 6", "Exercício 23: apojaturas, mordentes, grupeto e trinado num estudo de choro.", [56, 88]],
-      ["ornamentos-tv", "6 · Estudo no jazz · pág. 6", "Exercício 24: glissando, fall, scoop e ghost notes num estudo de jazz.", [72, 120]],
+      ["ornamentos-tv", "6 · Estudo no jazz · pág. 6", "Exercício 24: glissando, fall, apojatura e ghost notes num estudo de jazz.", [72, 120]],
     ] },
     // ----- Módulo 3 (meses 7 a 9): os cadernos do Naipe -----
     somart: { nome: "Som", gira: true, dica: "Use o afinador nas notas longas e grave um trecho por semana. O som melhora quando você se ouve.", itens: [

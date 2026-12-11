@@ -324,7 +324,7 @@ window.CMA_METODOS = {
     ["modos-tv", "Partes 1 a 3 · pág. 1–3", "Os sete modos gregos: relativos, sobre o Dó e em terças", "melodia-escalas"],
     ["modos-tv", "Parte 4 · pág. 4–12", "Cada modo grego nos 12 tons", "melodia-escalas"],
     ["ornamentos-tv", "Seções 1 a 5 · pág. 1–5", "Apojatura breve e longa, mordentes, grupeto e trinado: escrita e execução", "orn-classicos"],
-    ["ornamentos-tv", "Seção 6 · pág. 6", "Glissando, fall, scoop e ghost notes; estudos de choro e de jazz", "orn-popular"],
+    ["ornamentos-tv", "Seção 6 · pág. 6", "Glissando, fall, apojatura e ghost notes; estudos de choro e de jazz", "orn-popular"],
     ["escalas-tv", "pág. 1–6", "Escalas maiores e menores (natural, harmônica e melódica) em toda a extensão, nos 12 tons", "melodia-escalas"],
     ["escalas-tv", "pág. 7–8", "Escalas maiores em terças nos 12 tons", "melodia-intervalos"],
     ["escalas-jazz-tv", "pág. 1–2", "Cromática, tons inteiros e diminutas", "melodia-escalas"],

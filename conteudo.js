@@ -1047,9 +1047,9 @@ window.CMA = {
         {
           id: "orn-popular",
           titulo: "Ornamentos do jazz e da música popular",
-          descricao: "Bend, scoop, fall, glissando, growl e subtone. (As ghost notes estão em Articulações.)",
+          descricao: "Bend, apojatura, fall, glissando, growl e subtone. (As ghost notes estão em Articulações.)",
           referencias: [
-            { titulo: "Efeitos no sax", detalhe: "Bend, fall e scoop", busca: "saxophone bend scoop fall lesson" },
+            { titulo: "Efeitos no sax", detalhe: "Bend, fall e apojatura", busca: "saxophone bend fall grace note lesson" },
             { titulo: "Ben Webster · My Romance", detalhe: "Subtone: o som soprado e aveludado", busca: "Ben Webster My Romance" },
             { titulo: "King Curtis · Soul Serenade", detalhe: "Growl e efeitos do R&B", busca: "King Curtis Soul Serenade" },
             { titulo: "Growl e subtone", detalhe: "Como fazer cada efeito", busca: "saxophone growl subtone lesson" }
@@ -1057,11 +1057,11 @@ window.CMA = {
           exercicios: [
             {
               id: "orn-04",
-              titulo: "Bend, scoop e fall",
+              titulo: "Bend, apojatura e fall",
               andamento: { inicial: 60, alvo: 90 },
               passos: [
-                "Bend: comece a nota abaixo e suba até a afinação com a embocadura",
-                "Scoop: entre na nota 'por baixo' rapidamente",
+                "Bend: o sinal em U vem antes da nota. Ataque a nota, deixe ela descer com a embocadura e volte para a afinação",
+                "Apojatura: a notinha antes da nota principal é rápida, quase junto com ela; articule só a notinha e passe para a principal com o dedo",
                 "Fall: termine a nota caindo; aplique cada efeito em uma frase de blues"
               ],
               partituras: [{ src: "conteudo/partituras/t04-enfeites.png" }]
